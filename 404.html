@@ -6,29 +6,19 @@
   <title>Loading...</title>
   <style>
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #090d16; color: #f8fafc;
     }
     #status {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      font-size: 1rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; height: 100%; font-size: 1rem; text-align: center; padding: 20px;
     }
-    iframe {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
+    a.home-link {
+      color: #38bdf8; text-decoration: none; font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.4); padding: 8px 16px; border-radius: 10px;
     }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: none; }
   </style>
 </head>
 <body>
@@ -36,11 +26,10 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCegqGOL58owqh4v_F49UibFg3R-ubQ8sUbSSoUJxwudlb9MvkzzRtxTBxCqYb_Uplzg/exec";
-    const REPO_BASE = "/URL"; // Must match your repo name
+    const REPO_BASE = "/url";
 
     async function loadRoute() {
       const statusEl = document.getElementById("status");
-
       let rawPath = window.location.pathname;
       if (REPO_BASE && rawPath.toLowerCase().startsWith(REPO_BASE.toLowerCase())) {
         rawPath = rawPath.slice(REPO_BASE.length);
@@ -48,7 +37,7 @@
       const slug = decodeURIComponent(rawPath).replace(/^\/+|\/+$/g, "");
 
       if (!slug) {
-        statusEl.textContent = "No path specified.";
+        window.location.replace(`${REPO_BASE}/`);
         return;
       }
 
@@ -58,11 +47,14 @@
 
         if (!data.found || !data.url) {
           document.title = "Not Found";
-          statusEl.textContent = `No link found for "${slug}".`;
+          statusEl.innerHTML = `
+            <div>No link found for "<strong>${slug.replace(/</g, "&lt;")}</strong>".</div>
+            <a class="home-link" href="${REPO_BASE}/">← Back to Hub</a>
+          `;
           return;
         }
 
-        document.title = slug;
+        document.title = data.title || slug;
 
         const frame = document.createElement("iframe");
         frame.src = data.url;
@@ -73,7 +65,10 @@
         document.body.appendChild(frame);
       } catch (err) {
         document.title = "Error";
-        statusEl.textContent = "Could not load destination.";
+        statusEl.innerHTML = `
+          <div>Could not load destination.</div>
+          <a class="home-link" href="${REPO_BASE}/">← Back to Hub</a>
+        `;
         console.error(err);
       }
     }
