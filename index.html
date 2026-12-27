@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul's Hub</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-glow: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+                 radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 45%);
+      --surface: rgba(20, 27, 45, 0.78);
+      --surface-hover: rgba(30, 41, 68, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.5);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --pill-bg: rgba(15, 23, 42, 0.85);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-glow: radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.12), transparent 45%),
+                 radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.12), transparent 45%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(2, 132, 199, 0.5);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --pill-bg: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 28px 18px 60px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .theme-btn:hover { border-color: var(--border-hover); }
+    .theme-btn:active { transform: scale(0.96); }
+
+    /* Hero & Search */
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 110px 14px 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: var(--border-hover); }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .count-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Direct Jump Box & Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 42px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+    }
+
+    .jump-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      height: 156px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border: 1px solid var(--border);
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" id="brandBadge">R</div>
+        <div>
+          <div class="brand-title" id="siteTitle">Rahul's App Hub</div>
+          <div class="brand-sub" id="siteSubtitle">Games, tools & quick links</div>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+    </header>
+
+    <section class="hero">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search apps or type a hidden path (e.g. WMS) and press Enter..."
+          autocomplete="off"
+        />
+        <span class="kbd-hint">Press Enter ↵</span>
+      </div>
+
+      <div class="filters">
+        <div class="chip-group" id="categoryChips"></div>
+        <span class="count-label" id="countLabel">Loading...</span>
+      </div>
+    </section>
+
+    <main class="grid" id="cardsGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script>
+    // ================= CONFIGURATION =================
+    const SITE_CONFIG = {
+      badge: "R",
+      title: "Rahul's App Hub",
+      subtitle: "Games, tools & masked shortcuts",
+      repoBase: "/url", // Must match your GitHub repo name (lowercase)
+      scriptUrl: "https://script.google.com/macros/s/AKfycbyCegqGOL58owqh4v_F49UibFg3R-ubQ8sUbSSoUJxwudlb9MvkzzRtxTBxCqYb_Uplzg/exec"
+    };
+
+    // Optional: Pin local HTML apps hosted inside this repo for instant load
+    // (Any matching Path from your Google Sheet will merge without duplicating)
+    const PINNED_APPS = [
+      // Example:
+      // { path: "record", title: "Record Hub", category: "Tools", icon: "📁", type: "local" }
+    ];
+    // =================================================
+
+    let allItems = [...PINNED_APPS];
+    let activeCategory = "All";
+    let toastTimer = null;
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function routeHref(path) {
+      const clean = String(path).replace(/^\/+/, "");
+      return `${SITE_CONFIG.repoBase}/${encodeURIComponent(clean)}`;
+    }
+
+    function fullUrl(path) {
+      return `${window.location.origin}${routeHref(path)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyLink(e, path) {
+      e.preventDefault();
+      e.stopPropagation();
+      const url = fullUrl(path);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast(`Copied ${url}`));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("hub_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+      updateThemeBtn(saved);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("hub_theme", next);
+      updateThemeBtn(next);
+    }
+
+    function updateThemeBtn(theme) {
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function getFilteredItems() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return allItems.filter(item => {
+        const catMatch = activeCategory === "All" || item.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.path.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(allItems.map(i => i.category))];
+      if (!cats.includes(activeCategory)) activeCategory = "All";
+      const wrap = document.getElementById("categoryChips");
+      wrap.innerHTML = cats.map(c =>
+        `<button class="chip ${c === activeCategory ? "active" : ""}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const q = document.getElementById("searchInput").value.trim();
+      const filtered = getFilteredItems();
+
+      document.getElementById("countLabel").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "app" : "apps"}`;
+
+      if (filtered.length === 0) {
+        if (q) {
+          const cleanSlug = q.replace(/^\/+|\/+$/g, "");
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:1.05rem; font-weight:700;">No public card matches "${esc(q)}"</div>
+              <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
+                If this is a hidden shortcut in your Google Sheet, you can jump to it directly:
+              </div>
+              <a class="jump-btn" href="${routeHref(cleanSlug)}">
+                Open ${esc(SITE_CONFIG.repoBase)}/${esc(cleanSlug)} →
+              </a>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:1.05rem; font-weight:700;">No apps listed yet</div>
+              <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
+                Add rows to your Google Sheet (or PINNED_APPS in index.html) to display them here.
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <a class="card" href="${routeHref(item.path)}">
+          <div>
+            <div class="card-head">
+              <div class="card-icon">${esc(item.icon || "🔗")}</div>
+              <span class="tag">${esc(item.category || "Apps")}</span>
+            </div>
+            <div class="card-title">${esc(item.title)}</div>
+            <div class="card-path">${esc(SITE_CONFIG.repoBase)}/${esc(item.path)}</div>
+          </div>
+          <div class="card-foot">
+            <span>Launch →</span>
+            <button class="copy-btn" onclick="copyLink(event, '${esc(item.path)}')">Copy URL</button>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    async function loadDirectory() {
+      try {
+        const res = await fetch(`${SITE_CONFIG.scriptUrl}?list=1`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items)) {
+          const map = new Map();
+          PINNED_APPS.forEach(item => map.set(item.path.toLowerCase(), item));
+          data.items.forEach(item => map.set(item.path.toLowerCase(), item));
+          allItems = Array.from(map.values());
+        }
+      } catch (err) {
+        console.warn("Could not fetch sheet list, showing pinned apps only.", err);
+      }
+      renderCategories();
+      renderCards();
+    }
+
+    // Initialize UI
+    document.getElementById("brandBadge").textContent = SITE_CONFIG.badge;
+    document.getElementById("siteTitle").textContent = SITE_CONFIG.title;
+    document.getElementById("siteSubtitle").textContent = SITE_CONFIG.subtitle;
+    document.title = SITE_CONFIG.title;
+
+    initTheme();
+    loadDirectory();
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", renderCards);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const q = searchInput.value.trim();
+      if (!q) return;
+      const filtered = getFilteredItems();
+      if (filtered.length > 0) {
+        window.location.href = routeHref(filtered[0].path);
+      } else {
+        window.location.href = routeHref(q.replace(/^\/+|\/+$/g, ""));
+      }
+    });
+  </script>
+</body>
+</html>
