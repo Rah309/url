@@ -3,75 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Personal Hub</title>
+  <title>Vehicle Hub</title>
   <style>
     :root {
-      --primary: #0f172a;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --success: #15803d;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #334155;
-      --muted: #64748b;
-      --ring: rgba(79, 70, 229, 0.22);
-      --bottom-nav-h: 64px;
+      --primary: #0f172a; --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef2ff;
+      --danger: #dc2626; --danger-bg: #fef2f2; --danger-border: #fecaca;
+      --success: #15803d; --success-bg: #f0fdf4; --success-border: #bbf7d0;
+      --warn: #b45309; --warn-bg: #fffbeb; --warn-border: #fde68a;
+      --bg: #f1f5f9; --surface: #ffffff; --border: #e2e8f0;
+      --text: #334155; --muted: #64748b; --ring: rgba(79, 70, 229, 0.22); --bottom-nav-h: 64px;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* Landing / Setup */
-    .center-wrap {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 1rem; background: linear-gradient(150deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .auth-card {
-      width: 100%; max-width: 460px; background: var(--surface); border-radius: 18px; padding: 1.5rem;
-      box-shadow: 0 20px 25px -5px rgba(15,23,42,0.08); border: 1px solid var(--border);
-    }
+    .center-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: linear-gradient(150deg, #f8fafc 0%, #e2e8f0 100%); }
+    .auth-card { width: 100%; max-width: 460px; background: var(--surface); border-radius: 18px; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(15,23,42,0.08); border: 1px solid var(--border); }
     .auth-card h1 { margin: 0 0 0.25rem; font-size: 1.4rem; color: var(--primary); }
     .auth-sub { margin: 0 0 1.15rem; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 
-    .seg-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: #f1f5f9;
-      padding: 0.3rem; border-radius: 11px; margin-bottom: 1.25rem;
-    }
-    .seg-tab {
-      border: none; background: transparent; padding: 0.65rem 0.5rem; border-radius: 8px;
-      font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer;
-    }
+    .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: #f1f5f9; padding: 0.3rem; border-radius: 11px; margin-bottom: 1.25rem; }
+    .seg-tab { border: none; background: transparent; padding: 0.65rem 0.5rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer; }
     .seg-tab.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
 
-    /* Forms */
     .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
     .field label { font-size: 0.76rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
-    input, select, textarea {
-      width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px;
-      font-size: 16px; background: var(--surface); color: var(--text); min-height: 44px;
-    }
+    input, select, textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; background: var(--surface); color: var(--text); min-height: 44px; }
     input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; accent-color: var(--accent); cursor: pointer; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
     textarea { resize: vertical; min-height: 76px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid transparent;
-      font-size: 0.88rem; font-weight: 600; cursor: pointer; min-height: 42px; transition: all 0.15s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid transparent; font-size: 0.88rem; font-weight: 600; cursor: pointer; min-height: 42px; transition: all 0.15s; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-success { background: var(--success); color: #fff; }
@@ -81,34 +44,10 @@
     .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
     .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.78rem; min-height: 34px; border-radius: 8px; }
     .btn-block { width: 100%; }
-    .btn-link { background: none; border: none; color: var(--accent); font-size: 0.84rem; font-weight: 600; cursor: pointer; padding: 0.25rem; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Filter Pills Strip */
-    .pills-row {
-      display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; margin-bottom: 0.85rem;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    }
-    .pills-row::-webkit-scrollbar { display: none; }
-    .pill {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
-    }
-    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pill.pill-alert { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .pill.pill-alert.active { background: var(--danger); color: #fff; border-color: var(--danger); }
-
-    .date-bar {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
-      margin-bottom: 0.85rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border);
-    }
-    .date-bar select, .date-bar input[type="date"] {
-      width: auto; min-height: 38px; padding: 0.42rem 0.65rem; font-size: 0.86rem;
-    }
     .custom-dates { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 
-    /* Warranty Result Box */
     .w-result { border-radius: 12px; padding: 1rem; margin-top: 1rem; border: 1.5px solid; }
     .w-result.stop { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
     .w-result.go { background: var(--success-bg); border-color: #22c55e; color: #14532d; }
@@ -118,68 +57,26 @@
     .w-hist-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
     .w-hist-row:last-child { border-bottom: none; }
 
-    /* Header & Nav */
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
-    .topbar-inner {
-      max-width: 1140px; margin: 0 auto; padding: 0.65rem 1rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-    }
+    .topbar-inner { max-width: 1140px; margin: 0 auto; padding: 0.65rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
     .brand { font-weight: 800; font-size: 1.1rem; color: var(--primary); display: flex; align-items: center; gap: 0.4rem; }
     .brand span { color: var(--accent); }
     .user-chip { font-size: 0.74rem; background: var(--accent-soft); color: var(--accent); padding: 0.18rem 0.5rem; border-radius: 999px; font-weight: 700; }
     .nav-tabs { display: flex; gap: 0.3rem; background: #f1f5f9; padding: 0.25rem; border-radius: 10px; }
-    .nav-tab {
-      border: none; background: transparent; padding: 0.48rem 0.9rem; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
+    .nav-tab { border: none; background: transparent; padding: 0.48rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--muted); cursor: pointer; }
     .nav-tab.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .topbar-actions { display: flex; gap: 0.4rem; align-items: center; }
 
-    /* Mobile Bottom Nav & FAB */
-    .bottom-nav {
-      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(4, 1fr); gap: 0.25rem;
-      box-shadow: 0 -4px 16px rgba(15,23,42,0.06);
-    }
-    .bnav-btn {
-      border: none; background: transparent; padding: 0.45rem 0.25rem; border-radius: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
-      font-size: 0.72rem; font-weight: 700; color: var(--muted); cursor: pointer;
-    }
+    .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--border); padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom)); grid-template-columns: repeat(3, 1fr); gap: 0.25rem; box-shadow: 0 -4px 16px rgba(15,23,42,0.06); }
+    .bnav-btn { border: none; background: transparent; padding: 0.45rem 0.25rem; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.72rem; font-weight: 700; color: var(--muted); cursor: pointer; }
     .bnav-btn .ico { font-size: 1.15rem; line-height: 1; }
     .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
 
-    .fab {
-      display: none; position: fixed; right: 1rem; bottom: calc(var(--bottom-nav-h) + 0.9rem + env(safe-area-inset-bottom));
-      width: 54px; height: 54px; border-radius: 50%; border: none; background: var(--accent); color: #fff;
-      font-size: 1.7rem; font-weight: 600; line-height: 1; cursor: pointer; z-index: 28;
-      box-shadow: 0 10px 24px rgba(79,70,229,0.42); align-items: center; justify-content: center;
-    }
-
+    .fab { display: none; position: fixed; right: 1rem; bottom: calc(var(--bottom-nav-h) + 0.9rem + env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 1.7rem; font-weight: 600; line-height: 1; cursor: pointer; z-index: 28; box-shadow: 0 10px 24px rgba(79,70,229,0.42); align-items: center; justify-content: center; }
     .container { max-width: 1140px; margin: 1rem auto; padding: 0 1rem 3rem; }
 
-    /* Stats & Banners */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 0.9rem; }
     .stats-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .inv-card.bill-unpaid { border-left: 4px solid var(--danger); background: #fffafa; border-color: var(--danger-border); }
-    .inv-card.bill-partial { border-left: 4px solid var(--warn); background: #fffdf5; border-color: var(--warn-border); }
-    .split-list { border: 1px solid var(--border); border-radius: 10px; max-height: 190px; overflow-y: auto; margin-bottom: 0.85rem; }
-    .split-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.86rem; }
-    .split-item:last-child { border-bottom: none; }
-    .split-item:hover { background: #f8fafc; }
-    .split-preview { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.8rem; margin-bottom: 0.9rem; font-size: 0.82rem; }
-    .split-prev-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.22rem 0; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .spinning svg { animation: spin 0.85s linear infinite; }
-    @media (max-width: 768px) {
-      .topbar-inner { padding: 0.55rem 0.7rem; gap: 0.4rem; flex-wrap: nowrap; }
-      .brand { font-size: 0.98rem; min-width: 0; overflow: hidden; }
-      .user-chip { max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .topbar-actions { gap: 0.3rem; flex-shrink: 0; }
-      .topbar-actions .icon-btn { width: 32px; height: 32px; }
-    }
     .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
     .stat-label { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; gap: 0.3rem; }
     .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-top: 0.2rem; }
@@ -187,10 +84,7 @@
     .stat-val.warn { color: var(--warn); }
     .stat-val.success { color: var(--success); }
 
-    .alert-strip {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem;
-      border-radius: 12px; padding: 0.75rem 0.95rem; margin-bottom: 0.85rem; font-size: 0.85rem;
-    }
+    .alert-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem; border-radius: 12px; padding: 0.75rem 0.95rem; margin-bottom: 0.85rem; font-size: 0.85rem; }
     .alert-strip.danger { background: var(--danger-bg); border: 1.5px solid var(--danger); color: #7f1d1d; }
     .alert-strip.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #78350f; }
 
@@ -198,14 +92,8 @@
     .toolbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
     .toolbar-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     .toolbar input, .toolbar select { width: auto; min-width: 145px; padding: 0.46rem 0.75rem; font-size: 0.88rem; min-height: 38px; }
+    .bulk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: var(--accent-soft); border: 1px solid #c7d2fe; border-radius: 10px; padding: 0.6rem 0.85rem; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--primary); }
 
-    .bulk-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
-      background: var(--accent-soft); border: 1px solid #c7d2fe; border-radius: 10px;
-      padding: 0.6rem 0.85rem; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--primary);
-    }
-
-    /* Desktop Table + Mobile Cards */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
     th, td { padding: 0.62rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
@@ -215,10 +103,7 @@
     tr.row-review td { background: #fff7ed; }
 
     .mob-cards { display: none; flex-direction: column; gap: 0.7rem; }
-    .m-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 0.88rem; background: var(--surface);
-      display: flex; flex-direction: column; gap: 0.45rem;
-    }
+    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 0.88rem; background: var(--surface); display: flex; flex-direction: column; gap: 0.45rem; }
     .m-card.card-review { background: #fff7ed; border-color: #fb923c; border-width: 1.5px; }
     .m-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
     .m-card-left { display: flex; align-items: flex-start; gap: 0.6rem; }
@@ -226,22 +111,10 @@
     .m-card-meta { font-size: 0.79rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
     .m-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.45rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
-    .tick-done {
-      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
-      border-radius: 50%; background: var(--success-bg); color: var(--success); font-weight: 800; font-size: 0.82rem;
-      border: 1px solid var(--success-border); flex-shrink: 0;
-    }
-    .tick-partial {
-      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
-      border-radius: 50%; background: var(--warn-bg); color: var(--warn); font-weight: 800; font-size: 0.82rem;
-      border: 1px solid var(--warn-border); flex-shrink: 0;
-    }
-    .approver-tag {
-      display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 700;
-      color: #4338ca; background: #eef2ff; border: 1px solid #c7d2fe; padding: 0.1rem 0.45rem; border-radius: 6px;
-    }
+    .tick-done { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--success-bg); color: var(--success); font-weight: 800; font-size: 0.82rem; border: 1px solid var(--success-border); flex-shrink: 0; }
+    .tick-partial { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--warn-bg); color: var(--warn); font-weight: 800; font-size: 0.82rem; border: 1px solid var(--warn-border); flex-shrink: 0; }
+    .approver-tag { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 700; color: #4338ca; background: #eef2ff; border: 1px solid #c7d2fe; padding: 0.1rem 0.45rem; border-radius: 6px; }
 
-    /* Badges */
     .badge { display: inline-flex; align-items: center; gap: 0.22rem; padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
     .badge-paid { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
     .badge-partial { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
@@ -252,27 +125,27 @@
     .badge-w-ok { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
     .badge-review { background: var(--danger); color: #ffffff; }
 
-    /* Bill Cards */
     .inv-card { border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem; margin-bottom: 0.8rem; background: var(--surface); }
+    .inv-card.bill-unpaid { border-left: 4px solid var(--danger); background: #fffafa; border-color: var(--danger-border); }
+    .inv-card.bill-partial { border-left: 4px solid var(--warn); background: #fffdf5; border-color: var(--warn-border); }
     .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
     .inv-title { font-size: 1rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
     .inv-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.75rem; background: #f8fafc; padding: 0.6rem 0.75rem; border-radius: 10px; font-size: 0.82rem; }
     .inv-nums strong { display: block; font-size: 0.98rem; margin-top: 0.1rem; }
     .inv-detail { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border); }
 
-    /* SVG Icons & Icon Buttons */
+    .split-list { border: 1px solid var(--border); border-radius: 10px; max-height: 190px; overflow-y: auto; margin-bottom: 0.85rem; }
+    .split-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.86rem; }
+    .split-item:last-child { border-bottom: none; }
+    .split-item:hover { background: #f8fafc; }
+    .split-preview { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.8rem; margin-bottom: 0.9rem; font-size: 0.82rem; }
+    .split-prev-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.22rem 0; }
+
     .svg-ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; pointer-events: none; flex-shrink: 0; }
     .act-group { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: nowrap; }
-    .icon-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
-      width: 34px; height: 34px; padding: 0; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: all 0.15s; flex-shrink: 0;
-    }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; width: 34px; height: 34px; padding: 0; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
     .icon-btn:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--primary); }
     .icon-btn.wide { width: auto; padding: 0 0.55rem; font-size: 0.76rem; font-weight: 700; }
-    .icon-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .icon-btn.primary:hover { background: var(--accent-hover); }
     .icon-btn.success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
     .icon-btn.success:hover { background: var(--success); color: #fff; }
     .icon-btn.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
@@ -280,87 +153,28 @@
     .icon-btn.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .icon-btn.danger:hover { background: var(--danger); color: #fff; }
     .icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning svg { animation: spin 0.85s linear infinite; }
 
-    /* Password Input with Eye Toggle */
     .pwd-wrap { position: relative; display: flex; align-items: center; }
     .pwd-wrap input { padding-right: 2.85rem; }
-    .pwd-eye-btn {
-      position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
-      width: 36px; height: 36px; border: none; background: transparent; color: var(--muted);
-      border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .pwd-eye-btn { position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: none; background: transparent; color: var(--muted); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .pwd-eye-btn:hover { background: #f1f5f9; color: var(--accent); }
-
-    /* Organized Vault Cards */
-    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
-    .vault-card {
-      border: 1px solid var(--border); border-radius: 14px; padding: 1rem; background: var(--surface);
-      display: flex; flex-direction: column; gap: 0.7rem;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.04); transition: box-shadow 0.15s, border-color 0.15s;
-    }
-    .vault-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 16px rgba(15,23,42,0.06); }
-    .vault-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; }
-    .vault-head-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
-    .vault-avatar {
-      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.92rem; letter-spacing: 0.02em;
-    }
-    .vault-title-wrap { min-width: 0; }
-    .vault-svc { font-size: 0.98rem; font-weight: 800; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .vault-sub { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.15rem; flex-wrap: wrap; }
-    .vault-field {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 0.5rem 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-    }
-    .vault-field-main { min-width: 0; flex: 1; }
-    .vault-field-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.12rem; }
-    .vault-field-val { font-size: 0.87rem; color: var(--primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .vault-field-val.revealed { white-space: normal; word-break: break-all; }
-    .vault-note {
-      font-size: 0.8rem; color: var(--text); background: #fffbeb; border-left: 3px solid #f59e0b;
-      padding: 0.45rem 0.65rem; border-radius: 6px; line-height: 1.4;
-    }
-    .vault-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.74rem; color: var(--muted);
-    }
-    .vault-url-link { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--accent); text-decoration: none; font-weight: 600; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .vault-url-link:hover { text-decoration: underline; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; word-break: break-all; }
 
-    /* Alerts & Toast */
     .msg-box { padding: 0.7rem 0.85rem; border-radius: 10px; font-size: 0.85rem; margin-bottom: 0.9rem; line-height: 1.45; }
     .msg-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
     .msg-warn { background: var(--warn-bg); color: #92400e; border: 1px solid var(--warn-border); }
     .msg-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
     .msg-info { background: var(--accent-soft); color: #3730a3; border: 1px solid #c7d2fe; }
-
-    .toast {
-      position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--primary); color: #fff;
-      padding: 0.72rem 1.1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15,23,42,0.25); z-index: 100; max-width: 340px;
-    }
+    .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--primary); color: #fff; padding: 0.72rem 1.1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(15,23,42,0.25); z-index: 100; max-width: 340px; }
     .toast.err { background: var(--danger); }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.48); display: flex;
-      align-items: center; justify-content: center; padding: 1rem; z-index: 60;
-    }
-    .modal {
-      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
-      background: var(--surface); border-radius: 16px; padding: 1.35rem;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28);
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.48); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 60; }
+    .modal { width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; background: var(--surface); border-radius: 16px; padding: 1.35rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); }
     .modal h2 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--primary); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.1rem; }
 
-    .conn-bar {
-      display: flex; align-items: center; justify-content: space-between; margin-top: 1.15rem;
-      padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
-    }
-    .dot-ok { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 0.35rem; }
     .empty { text-align: center; padding: 1.65rem 1rem; color: var(--muted); font-size: 0.9rem; }
     .check-row { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.65rem 0.75rem; background: #fffbeb; border: 1px solid var(--warn-border); border-radius: 10px; margin-bottom: 0.9rem; cursor: pointer; }
     .check-row span { font-size: 0.86rem; font-weight: 600; color: #78350f; line-height: 1.35; }
@@ -370,34 +184,19 @@
       .nav-tabs { display: none; }
       .bottom-nav { display: grid; }
       .fab.show-fab { display: flex; }
-      .container { padding: 0 0.75rem calc(var(--bottom-nav-h) + 4.5rem); margin-top: 0.75rem; }
-      .desktop-table { display: none; }
-      .mob-cards { display: flex; }
-      .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 0.9rem; }
-    .stats-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .inv-card.bill-unpaid { border-left: 4px solid var(--danger); background: #fffafa; border-color: var(--danger-border); }
-    .inv-card.bill-partial { border-left: 4px solid var(--warn); background: #fffdf5; border-color: var(--warn-border); }
-    .split-list { border: 1px solid var(--border); border-radius: 10px; max-height: 190px; overflow-y: auto; margin-bottom: 0.85rem; }
-    .split-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.86rem; }
-    .split-item:last-child { border-bottom: none; }
-    .split-item:hover { background: #f8fafc; }
-    .split-preview { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.8rem; margin-bottom: 0.9rem; font-size: 0.82rem; }
-    .split-prev-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.22rem 0; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .spinning svg { animation: spin 0.85s linear infinite; }
-    @media (max-width: 768px) {
       .topbar-inner { padding: 0.55rem 0.7rem; gap: 0.4rem; flex-wrap: nowrap; }
       .brand { font-size: 0.98rem; min-width: 0; overflow: hidden; }
       .user-chip { max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .topbar-actions { gap: 0.3rem; flex-shrink: 0; }
       .topbar-actions .icon-btn { width: 32px; height: 32px; }
-    }
+      .container { padding: 0 0.75rem calc(var(--bottom-nav-h) + 4.5rem); margin-top: 0.75rem; }
+      .desktop-table { display: none; }
+      .mob-cards { display: flex; }
       .stats-grid .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .form-grid { grid-template-columns: 1fr; gap: 0; }
       .toolbar { flex-direction: column; align-items: stretch; }
       .toolbar-group { width: 100%; }
       .toolbar input, .toolbar select { flex: 1; min-width: 120px; width: 100%; }
-      .date-bar select { flex: 1; }
       .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal { border-radius: 18px 18px 0 0; max-height: 92vh; padding: 1.25rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom)); }
       .toast { bottom: calc(var(--bottom-nav-h) + 0.75rem); left: 0.75rem; right: 0.75rem; max-width: none; text-align: center; }
@@ -405,32 +204,14 @@
   </style>
 </head>
 <body>
-
-  <!-- Shared vehicle autocomplete pool -->
   <datalist id="veh-datalist"></datalist>
 
-  <!-- VIEW 1: BACKEND URL SETUP (Always blank without login) -->
-  <div id="view-setup" class="center-wrap hidden">
-    <div class="auth-card">
-      <h1>Connect Backend</h1>
-      <p class="auth-sub">Paste your App URL here... </p>
-      <div id="setup-err" class="msg-box msg-err hidden"></div>
-      <div class="field">
-        <label for="setup-url">Backend URL</label>
-        <input type="url" id="setup-url" autocomplete="off" placeholder="https://yourapp.com/api">
-      </div>
-      <button class="btn btn-primary btn-block" id="btn-save-url">Save &amp; Test Connection</button>
-      <div style="margin-top:0.85rem;text-align:center;">
-        <button class="btn-link hidden" id="btn-cancel-url">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIEW 2: PUBLIC LANDING -->
+  <!-- VIEW 1: PUBLIC LANDING -->
   <div id="view-landing" class="center-wrap hidden">
     <div class="auth-card">
-      <h1>Personal Hub</h1>
-      <p class="auth-sub">Check vehicle history instantly, or sign in to manage entries.</p>
+      <h1>Vehicle Hub</h1>
+      <p class="auth-sub">Check vehicle warranty history instantly, or sign in to manage repairs and bills.</p>
+      <div id="config-warn" class="msg-box msg-err hidden"></div>
 
       <div class="seg-tabs">
         <button class="seg-tab active" id="seg-check">Warranty Check</button>
@@ -452,34 +233,27 @@
         <div id="login-err" class="msg-box msg-err hidden"></div>
         <form id="form-login">
           <div class="field"><label for="login-user">Username</label><input type="text" id="login-user" autocomplete="username" required></div>
-          <div class="field"><label for="login-pass">Password</label><div class="pwd-wrap"><input type="password" id="login-pass" autocomplete="current-password" required><button type="button" class="pwd-eye-btn" data-toggle-input="login-pass" title="Show/Hide Password" aria-label="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+          <div class="field"><label for="login-pass">Password</label><div class="pwd-wrap"><input type="password" id="login-pass" autocomplete="current-password" required><button type="button" class="pwd-eye-btn" data-toggle-input="login-pass" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
           <button type="submit" class="btn btn-primary btn-block" id="btn-login">Sign In</button>
         </form>
-      </div>
-
-      <div class="conn-bar">
-        <span><span class="dot-ok"></span>Backend Connected</span>
-        <button class="btn-link" id="btn-change-url-pub">Change URL</button>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 3: MAIN APP -->
+  <!-- VIEW 2: MAIN APP -->
   <div id="view-app" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">Personal<span>Hub</span> <span id="hdr-user" class="user-chip" style="cursor:pointer;" title="Change My Login Password"></span></div>
+        <div class="brand">Vehicle<span>Hub</span> <span id="hdr-user" class="user-chip" style="cursor:pointer;" title="Change My Login Password"></span></div>
         <nav class="nav-tabs">
           <button class="nav-tab" data-tab="check">Warranty Check</button>
           <button class="nav-tab active" data-tab="repairs">Repairs</button>
           <button class="nav-tab" data-tab="bills">Bills &amp; Pay</button>
-          <button class="nav-tab" data-tab="vault">Vault</button>
         </nav>
         <div class="topbar-actions">
           <button class="icon-btn hidden" id="btn-team" title="Team Users" aria-label="Team Users"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
           <button class="icon-btn" id="btn-my-pass" title="Change My Login Password" aria-label="Change My Login Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
           <button class="icon-btn" id="btn-refresh" title="Sync from Google Sheet" aria-label="Sync"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
-          <button class="icon-btn" id="btn-settings" title="Backend URL" aria-label="Backend URL"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
           <button class="icon-btn danger" id="btn-logout" title="Sign Out" aria-label="Sign Out"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
         </div>
       </div>
@@ -506,7 +280,6 @@
         <div id="older-unpaid-rep-banner" class="alert-strip warn hidden"></div>
 
         <div class="panel">
-          <!-- Search Bar + 3 Dropdowns -->
           <div class="toolbar">
             <div class="toolbar-group" style="flex:1;">
               <input type="text" id="rep-search" placeholder="Search vehicle, work, approver..." style="flex:1.4;min-width:170px;">
@@ -542,20 +315,12 @@
               <thead>
                 <tr>
                   <th style="width:34px;"><input type="checkbox" id="rep-select-all"></th>
-                  <th>Date</th>
-                  <th>Vehicle</th>
-                  <th>Zone</th>
-                  <th>Work Details</th>
-                  <th>Status</th>
-                  <th class="num">Amount</th>
-                  <th>Bill</th>
-                  <th>Actions</th>
+                  <th>Date</th><th>Vehicle</th><th>Zone</th><th>Work Details</th><th>Status</th><th class="num">Amount</th><th>Bill</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody id="repairs-tbody"></tbody>
             </table>
           </div>
-
           <div id="repairs-cards" class="mob-cards"></div>
           <div id="rep-load-more" class="load-more-wrap hidden"></div>
         </div>
@@ -605,78 +370,21 @@
           </div>
           <div class="table-wrap desktop-table">
             <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Bill</th>
-                  <th>Mode</th>
-                  <th>Remark</th>
-                  <th class="num">Amount</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Bill</th><th>Mode</th><th>Remark</th><th class="num">Amount</th></tr></thead>
               <tbody id="payments-tbody"></tbody>
             </table>
           </div>
           <div id="payments-cards" class="mob-cards"></div>
         </div>
       </section>
-
-      <!-- TAB: PASSWORD VAULT -->
-      <section id="tab-vault" class="hidden">
-        <div id="vault-init" class="panel hidden" style="max-width:460px;margin:0 auto;">
-          <h2 style="margin-top:0;color:var(--primary);">Create Your Private Vault</h2>
-          <p class="auth-sub" style="margin-bottom:1rem;">Your vault is encrypted and visible only to your account. Your <strong>Master Password</strong> is never sent to Backend.</p>
-          <div id="vault-init-err" class="msg-box msg-err hidden"></div>
-          <form id="form-vault-init">
-            <div class="field"><label for="v-init-p1">Master Password (min 8 chars)</label><div class="pwd-wrap"><input type="password" id="v-init-p1" required minlength="8"><button type="button" class="pwd-eye-btn" data-toggle-input="v-init-p1" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-            <div class="field"><label for="v-init-p2">Confirm Master Password</label><div class="pwd-wrap"><input type="password" id="v-init-p2" required minlength="8"><button type="button" class="pwd-eye-btn" data-toggle-input="v-init-p2" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-            <div class="field"><label for="v-init-hint">Password Hint (Optional)</label><input type="text" id="v-init-hint" maxlength="140" placeholder="e.g. First bike + college hostel (stored unencrypted)"></div>
-            <button type="submit" class="btn btn-primary btn-block" id="btn-v-init">Create Vault Key</button>
-          </form>
-        </div>
-
-        <div id="vault-lock" class="panel hidden" style="max-width:440px;margin:0 auto;">
-          <h2 style="margin-top:0;color:var(--primary);">Unlock Private Vault</h2>
-          <p class="auth-sub" style="margin-bottom:1rem;">Enter your Master Password to decrypt your saved passwords on this device.</p>
-          <div id="vault-lock-err" class="msg-box msg-err hidden"></div>
-          <form id="form-vault-unlock">
-            <div class="field"><label for="v-unlock-pass">Master Password</label><div class="pwd-wrap"><input type="password" id="v-unlock-pass" required><button type="button" class="pwd-eye-btn" data-toggle-input="v-unlock-pass" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-            <button type="submit" class="btn btn-primary btn-block" id="btn-v-unlock">Unlock Vault</button>
-          </form>
-          <div id="vault-hint-wrap" class="hidden" style="margin-top:0.85rem;text-align:center;">
-            <button type="button" class="btn-link" id="btn-toggle-hint">Show Password Hint</button>
-            <div id="vault-hint-box" class="msg-box msg-info hidden" style="margin-top:0.5rem;margin-bottom:0;text-align:left;"></div>
-          </div>
-        </div>
-
-        <div id="vault-open" class="hidden">
-          <div class="panel">
-            <div class="toolbar">
-              <div class="toolbar-group">
-                <input type="text" id="v-search" placeholder="Search service or username...">
-                <select id="v-filter-cat"><option value="">All Categories</option></select>
-              </div>
-              <div class="toolbar-group">
-                <button class="icon-btn" id="btn-v-security" title="Vault Password &amp; Hint" aria-label="Vault Password &amp; Hint"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
-                <button class="btn btn-secondary" id="btn-v-lock" title="Lock Vault"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Lock</span></button>
-                <button class="btn btn-primary" id="btn-add-pwd">+ Add Password</button>
-              </div>
-            </div>
-            <div id="vault-list" class="vault-grid"></div>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <!-- Mobile Quick Add Repair FAB -->
     <button class="fab show-fab" id="fab-add-repair" title="Add Repair">+</button>
 
-    <!-- MOBILE BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="bnav-btn" data-tab="check"><span class="ico">🔍</span>Check</button>
       <button class="bnav-btn active" data-tab="repairs"><span class="ico">🔧</span>Repairs</button>
       <button class="bnav-btn" data-tab="bills"><span class="ico">🧾</span>Bills</button>
-      <button class="bnav-btn" data-tab="vault"><span class="ico">🔑</span>Vault</button>
     </nav>
   </div>
 
@@ -687,45 +395,26 @@
 (() => {
   'use strict';
 
-  const URL_KEY = 'ph_backend_url';
-  const TOKEN_KEY = 'ph_token_v2';
-  const USER_KEY = 'ph_user_v2';
-  const FIN_CACHE_KEY = 'ph_fin_cache_v22';
-  const VAULT_SENTINEL = 'VAULT_VERIFIED_V1';
-  const PBKDF2_ITERS = 310000;
+  // ==================== HARDCODED VEHICLE BACKEND URL ====================
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzQq-1BPHt06o_91MPsGVmGfLQv1rf5l6-VFJNeXm7_JBdB1gD2pfkv276ucs-R3yOySA/exec';
+  // =======================================================================
+
+  const TOKEN_KEY = 'vh_token_v2';
+  const USER_KEY = 'vh_user_v2';
+  const FIN_CACHE_KEY = 'vh_fin_cache_v22';
   const PAGE_SIZE = 40;
 
   const state = {
-    backendUrl: localStorage.getItem(URL_KEY) || '',
     token: sessionStorage.getItem(TOKEN_KEY) || '',
     user: (() => { try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); } catch { return null; } })(),
     activeTab: 'repairs',
     warrantyMonths: 3,
-    repairs: [],
-    payments: [],
-    invoices: [],
-    // Filters (default: Last 6 Months)
-    datePreset: '3m',
-    dateFrom: '',
-    dateTo: '',
-    repStatus: 'all',
-    billStatus: 'all',
-    repLimit: PAGE_SIZE,
-    selectedRepairs: new Set(),
-    expandedBills: new Set(),
-    vaultLoaded: false,
-    vaultSalt: '',
-    vaultCheck: '',
-    vaultHint: '',
-    vaultKey: null,
-    rawVaultEntries: [],
-    decryptedVault: [],
-    revealedPwdIds: new Set()
+    repairs: [], payments: [], invoices: [],
+    datePreset: '3m', dateFrom: '', dateTo: '',
+    repStatus: 'all', billStatus: 'all', repLimit: PAGE_SIZE,
+    selectedRepairs: new Set(), expandedBills: new Set()
   };
 
-  // =========================================================================
-  // HELPERS
-  // =========================================================================
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const fmtNum = (n) => Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -733,8 +422,7 @@
   const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmtDate = (iso) => {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return String(iso || '');
-    return `${m[3]}-${MONTHS_SHORT[parseInt(m[2], 10) - 1] || m[2]}-${m[1]}`;
+    return m ? `${m[3]}-${MONTHS_SHORT[parseInt(m[2], 10) - 1] || m[2]}-${m[1]}` : String(iso || '');
   };
   const todayIso = () => {
     const d = new Date();
@@ -743,24 +431,12 @@
   function addMonthsIso(iso, months) {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return '';
-    const y = +m[1], mo = +m[2] - 1, d = +m[3];
-    const tm = mo + months;
-    const ty = y + Math.floor(tm / 12);
-    const tmo = ((tm % 12) + 12) % 12;
+    const y = +m[1], mo = +m[2] - 1, d = +m[3], tm = mo + months;
+    const ty = y + Math.floor(tm / 12), tmo = ((tm % 12) + 12) % 12;
     const maxD = new Date(Date.UTC(ty, tmo + 1, 0)).getUTCDate();
     return `${ty}-${String(tmo + 1).padStart(2, '0')}-${String(Math.min(d, maxD)).padStart(2, '0')}`;
   }
-  function diffDaysIso(a, b) {
-    return Math.max(0, Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000));
-  }
-  const safeHref = (u) => {
-    const s = String(u || '').trim();
-    if (!s) return '';
-    try {
-      const p = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s);
-      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
-    } catch { return ''; }
-  };
+  const diffDaysIso = (a, b) => Math.max(0, Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000));
 
   function getActiveDateRange() {
     const today = todayIso();
@@ -799,36 +475,19 @@
     if (!navigator.clipboard) { toast('Clipboard unavailable.', true); return; }
     navigator.clipboard.writeText(t).then(() => toast(label)).catch(() => toast('Copy failed.', true));
   }
-  function genPassword(len = 16) {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_+=';
-    return Array.from(crypto.getRandomValues(new Uint32Array(len)), x => chars[x % chars.length]).join('');
-  }
 
   const ICO = {
     eye: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
-    copy: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     edit: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
     share: '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
     chevDown: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>',
     chevUp: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>',
     unlink: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18.84 12.25l1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M5.16 11.75l-1.72 1.71a5 5 0 0 0 7.07 7.07l1.72-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
-    ext: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
     check: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
     shield: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
   };
-
-  function vaultAvatarStyle(name) {
-    const palettes = [
-      ['#eef2ff', '#4338ca'], ['#ecfdf5', '#047857'], ['#fef3c7', '#b45309'],
-      ['#fce7f3', '#be185d'], ['#e0f2fe', '#0369a1'], ['#f3e8ff', '#7e22ce']
-    ];
-    let h = 0;
-    const s = String(name || 'V');
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % palettes.length;
-    return `background:${palettes[h][0]};color:${palettes[h][1]};`;
-  }
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-toggle-input]');
@@ -838,48 +497,19 @@
     const reveal = inp.type === 'password';
     inp.type = reveal ? 'text' : 'password';
     btn.innerHTML = reveal ? ICO.eyeOff : ICO.eye;
-    btn.title = reveal ? 'Hide Password' : 'Show Password';
   });
-
-  // =========================================================================
-  // WEB CRYPTO API (AES-256-GCM)
-  // =========================================================================
-  const te = new TextEncoder(), td = new TextDecoder();
-  const toB64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); };
-  const fromB64 = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-  const makeSalt = () => 'salt1:' + toB64(crypto.getRandomValues(new Uint8Array(16)));
-
-  async function deriveKey(masterPass, storedSalt) {
-    if (!window.crypto || !crypto.subtle) throw new Error('Web Crypto requires HTTPS (GitHub Pages) or localhost.');
-    const base = await crypto.subtle.importKey('raw', te.encode(masterPass), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: fromB64(storedSalt.replace(/^salt1:/, '')), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
-      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-    );
-  }
-  async function encField(plain, key) {
-    if (!plain) return '';
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(plain));
-    return `enc1:${toB64(iv)}:${toB64(new Uint8Array(ct))}`;
-  }
-  async function decField(payload, key) {
-    if (!payload) return '';
-    if (!payload.startsWith('enc1:')) return payload;
-    const [, iv, ct] = payload.split(':');
-    return td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(iv) }, key, fromB64(ct)));
-  }
 
   // =========================================================================
   // API CLIENT
   // =========================================================================
-  async function api(action, payload = {}, overrideUrl = null) {
-    const url = overrideUrl || state.backendUrl;
-    if (!url) throw new Error('Backend URL not configured.');
+  async function api(action, payload = {}) {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(BACKEND_URL)) {
+      throw new Error('Set your Apps Script /exec URL in BACKEND_URL inside index.html.');
+    }
     const body = { action, ...payload };
     if (state.token && !['login', 'ping', 'checkVehicle'].includes(action)) body.token = state.token;
 
-    const res = await fetch(url, {
+    const res = await fetch(BACKEND_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body),
@@ -888,7 +518,7 @@
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); } catch {
-      throw new Error('Unexpected backend response. Check that your URL ends with /exec and access is set to Anyone.');
+      throw new Error('Unexpected backend response. Verify the deployed /exec URL and Anyone access.');
     }
     if (data.authError && action !== 'login') {
       doLocalLogout();
@@ -904,14 +534,8 @@
   // VIEWS & NAVIGATION
   // =========================================================================
   function showView(name) {
-    $('view-setup').classList.toggle('hidden', name !== 'setup');
     $('view-landing').classList.toggle('hidden', name !== 'landing');
     $('view-app').classList.toggle('hidden', name !== 'app');
-    if (name === 'setup') {
-      $('setup-url').value = ''; // Always blank so stored URL cannot be copied
-      $('btn-cancel-url').classList.toggle('hidden', !state.backendUrl);
-      showMsg($('setup-err'), '');
-    }
     if (name === 'app' && state.user) {
       $('hdr-user').textContent = state.user.displayName || state.user.username;
       $('btn-team').classList.toggle('hidden', state.user.role !== 'admin');
@@ -927,18 +551,16 @@
   }
 
   function doLocalLogout() {
-    state.token = ''; state.user = null; state.vaultKey = null; state.vaultLoaded = false; state.vaultHint = '';
-    state.decryptedVault = []; state.revealedPwdIds.clear();
+    state.token = ''; state.user = null;
     sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(USER_KEY); sessionStorage.removeItem(FIN_CACHE_KEY);
-    showView(state.backendUrl ? 'landing' : 'setup');
+    showView('landing');
   }
 
   function switchTab(tab) {
     state.activeTab = tab;
     document.querySelectorAll('.nav-tab, .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    ['check', 'repairs', 'bills', 'vault'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+    ['check', 'repairs', 'bills'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
     $('fab-add-repair').classList.toggle('show-fab', tab === 'repairs');
-    if (tab === 'vault' && !state.vaultLoaded) loadVault();
   }
 
   function syncDateControls() {
@@ -950,10 +572,8 @@
     if (isCustom) {
       if (!state.dateFrom) state.dateFrom = addMonthsIso(todayIso(), -3);
       if (!state.dateTo) state.dateTo = todayIso();
-      $('rep-date-from').value = state.dateFrom;
-      $('bill-date-from').value = state.dateFrom;
-      $('rep-date-to').value = state.dateTo;
-      $('bill-date-to').value = state.dateTo;
+      $('rep-date-from').value = state.dateFrom; $('bill-date-from').value = state.dateFrom;
+      $('rep-date-to').value = state.dateTo; $('bill-date-to').value = state.dateTo;
     }
   }
 
@@ -962,14 +582,13 @@
   $('modal-root').addEventListener('click', (e) => { if (e.target === $('modal-root')) closeModal(); });
 
   // =========================================================================
-  // WARRANTY ENGINE & MANUAL ENTRY CONFLICT AUDIT
+  // WARRANTY ENGINE & FINANCE RENDERING
   // =========================================================================
   function getConflictMap(billStatusMap) {
     const conflicts = new Map();
     const sorted = state.repairs.map((r, idx) => ({ r, idx })).sort((a, b) =>
       (a.r.date || '9999-99-99').localeCompare(b.r.date || '9999-99-99') ||
-      (a.r.createdAt || '').localeCompare(b.r.createdAt || '') ||
-      a.idx - b.idx
+      (a.r.createdAt || '').localeCompare(b.r.createdAt || '') || a.idx - b.idx
     );
     const lastByVeh = {};
     for (const { r } of sorted) {
@@ -977,11 +596,10 @@
       if (!vNorm) continue;
       const prev = lastByVeh[vNorm];
       const billInfo = r.invoiceId ? billStatusMap.get(r.invoiceId) : null;
-      const isPaidOrPartial = Boolean(billInfo && billInfo.locked);
-
+      const isLocked = Boolean(billInfo && billInfo.locked);
       if (prev && prev.date && r.date) {
         const until = addMonthsIso(prev.date, state.warrantyMonths);
-        if (r.date <= until && Number(r.amount) > 0 && r.warrantyStatus !== 'Approved Exception' && !isPaidOrPartial) {
+        if (r.date <= until && Number(r.amount) > 0 && r.warrantyStatus !== 'Approved Exception' && !isLocked) {
           conflicts.set(r.entryId, { prevDate: prev.date, prevDetails: prev.details, until });
         }
       }
@@ -992,54 +610,18 @@
 
   function renderWarrantyHtml(res) {
     if (!res.found) {
-      return `
-        <div class="w-result go">
-          <div class="w-title">✓ GO AHEAD — No Prior Record</div>
-          <div class="w-detail">No repair history found for <strong>${esc(res.query)}</strong>. Eligible for normal billing.</div>
-        </div>
-      `;
+      return `<div class="w-result go"><div class="w-title">✓ GO AHEAD — No Prior Record</div><div class="w-detail">No repair history found for <strong>${esc(res.query)}</strong>. Eligible for normal billing.</div></div>`;
     }
     const r = res.lastRepair;
     const histHtml = res.history && res.history.length > 1 ? `
-      <div class="w-hist">
-        <div style="font-weight:700;margin-bottom:0.25rem;">Recent History:</div>
-        ${res.history.map(h => `
-          <div class="w-hist-row">
-            <span><strong>${esc(fmtDate(h.date))}</strong> • ${esc(h.details)}</span>
-            <span style="white-space:nowrap;opacity:0.85;">${esc(h.warrantyStatus === 'Under Warranty' ? 'Warranty' : h.warrantyStatus === 'Approved Exception' ? 'Approved' : 'Standard')}</span>
-          </div>
-        `).join('')}
-      </div>
-    ` : '';
+      <div class="w-hist"><div style="font-weight:700;margin-bottom:0.25rem;">Recent History:</div>
+        ${res.history.map(h => `<div class="w-hist-row"><span><strong>${esc(fmtDate(h.date))}</strong> • ${esc(h.details)}</span><span style="white-space:nowrap;opacity:0.85;">${esc(h.warrantyStatus === 'Under Warranty' ? 'Warranty' : h.warrantyStatus === 'Approved Exception' ? 'Approved' : 'Standard')}</span></div>`).join('')}
+      </div>` : '';
 
     if (res.underWarranty) {
-      return `
-        <div class="w-result stop">
-          <div class="w-title">⚠ UNDER 3-MONTH WARRANTY — DO NOT PAY</div>
-          <div class="w-detail">
-            <div><strong>Vehicle:</strong> ${esc(r.vehicleNo)}${r.zone ? ' (Zone ' + esc(r.zone) + ')' : ''}</div>
-            <div><strong>Last Repair Date:</strong> ${esc(fmtDate(r.date))}</div>
-            <div><strong>Work Done:</strong> ${esc(r.details)}</div>
-            <div style="margin-top:0.35rem;"><strong>Warranty Valid Until:</strong> ${esc(fmtDate(res.warrantyUntil))} (${res.daysRemaining} day${res.daysRemaining === 1 ? '' : 's'} left)</div>
-            <div style="margin-top:0.3rem;font-size:0.82rem;">Manual approval is required during entry if this is a different fault.</div>
-          </div>
-          ${histHtml}
-        </div>
-      `;
+      return `<div class="w-result stop"><div class="w-title">⚠ UNDER 3-MONTH WARRANTY — DO NOT PAY</div><div class="w-detail"><div><strong>Vehicle:</strong> ${esc(r.vehicleNo)}${r.zone ? ' (Zone ' + esc(r.zone) + ')' : ''}</div><div><strong>Last Repair Date:</strong> ${esc(fmtDate(r.date))}</div><div><strong>Work Done:</strong> ${esc(r.details)}</div><div style="margin-top:0.35rem;"><strong>Warranty Valid Until:</strong> ${esc(fmtDate(res.warrantyUntil))} (${res.daysRemaining} day${res.daysRemaining === 1 ? '' : 's'} left)</div><div style="margin-top:0.3rem;font-size:0.82rem;">Manual approval is required during entry if this is a different fault.</div></div>${histHtml}</div>`;
     }
-
-    return `
-      <div class="w-result go">
-        <div class="w-title">✓ GO AHEAD — Out of Warranty</div>
-        <div class="w-detail">
-          <div><strong>Vehicle:</strong> ${esc(r.vehicleNo)}${r.zone ? ' (Zone ' + esc(r.zone) + ')' : ''}</div>
-          <div><strong>Last Repair Date:</strong> ${esc(fmtDate(r.date))}</div>
-          <div><strong>Last Work:</strong> ${esc(r.details)}</div>
-          <div style="margin-top:0.3rem;">Warranty expired on <strong>${esc(fmtDate(res.warrantyUntil))}</strong>. Cleared for billing.</div>
-        </div>
-        ${histHtml}
-      </div>
-    `;
+    return `<div class="w-result go"><div class="w-title">✓ GO AHEAD — Out of Warranty</div><div class="w-detail"><div><strong>Vehicle:</strong> ${esc(r.vehicleNo)}${r.zone ? ' (Zone ' + esc(r.zone) + ')' : ''}</div><div><strong>Last Repair Date:</strong> ${esc(fmtDate(r.date))}</div><div><strong>Last Work:</strong> ${esc(r.details)}</div><div style="margin-top:0.3rem;">Warranty expired on <strong>${esc(fmtDate(res.warrantyUntil))}</strong>. Cleared for billing.</div></div>${histHtml}</div>`;
   }
 
   function checkVehicleLocal(query) {
@@ -1048,15 +630,10 @@
     if (matches.length === 0 && qNorm.length >= 4) matches = state.repairs.filter(r => normVeh(r.vehicleNo).endsWith(qNorm));
     if (matches.length === 0) return { found: false, query };
     matches.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.entryId.localeCompare(a.entryId));
-    const latest = matches[0];
-    const today = todayIso();
+    const latest = matches[0], today = todayIso();
     const warrantyUntil = addMonthsIso(latest.date, state.warrantyMonths);
     const underWarranty = Boolean(latest.date && today <= warrantyUntil);
-    return {
-      found: true, query, underWarranty, warrantyUntil,
-      daysRemaining: underWarranty ? diffDaysIso(today, warrantyUntil) : 0,
-      lastRepair: latest, history: matches.slice(0, 5)
-    };
+    return { found: true, query, underWarranty, warrantyUntil, daysRemaining: underWarranty ? diffDaysIso(today, warrantyUntil) : 0, lastRepair: latest, history: matches.slice(0, 5) };
   }
 
   function findPriorWarranty(vehicleNo, dateIso, excludeId = '') {
@@ -1066,29 +643,19 @@
       .filter(r => normVeh(r.vehicleNo) === vNorm && r.entryId !== excludeId && r.date && r.date <= dateIso)
       .sort((a, b) => b.date.localeCompare(a.date));
     if (prior.length === 0) return null;
-    const prev = prior[0];
-    const until = addMonthsIso(prev.date, state.warrantyMonths);
+    const prev = prior[0], until = addMonthsIso(prev.date, state.warrantyMonths);
     return { prev, until, underWarranty: dateIso <= until };
   }
 
-  // =========================================================================
-  // FINANCE DATA & RENDERING
-  // =========================================================================
   function persistFinCache() {
-    try {
-      sessionStorage.setItem(FIN_CACHE_KEY, JSON.stringify({
-        repairs: state.repairs, payments: state.payments, invoices: state.invoices, warrantyMonths: state.warrantyMonths
-      }));
-    } catch {}
+    try { sessionStorage.setItem(FIN_CACHE_KEY, JSON.stringify({ repairs: state.repairs, payments: state.payments, invoices: state.invoices, warrantyMonths: state.warrantyMonths })); } catch {}
   }
-
   function restoreFinCache() {
     try {
       const raw = sessionStorage.getItem(FIN_CACHE_KEY);
       if (!raw) return false;
       const d = JSON.parse(raw);
-      state.repairs = d.repairs || []; state.payments = d.payments || [];
-      state.invoices = d.invoices || []; state.warrantyMonths = d.warrantyMonths || 3;
+      state.repairs = d.repairs || []; state.payments = d.payments || []; state.invoices = d.invoices || []; state.warrantyMonths = d.warrantyMonths || 3;
       renderAllFinance();
       return true;
     } catch { return false; }
@@ -1097,92 +664,49 @@
   async function loadFinance(force = false, silent = false) {
     try {
       const data = await api('getFinanceData', { force });
-      state.repairs = data.repairs || [];
-      state.payments = data.payments || [];
-      state.invoices = data.invoices || [];
-      state.warrantyMonths = data.warrantyMonths || 3;
+      state.repairs = data.repairs || []; state.payments = data.payments || []; state.invoices = data.invoices || []; state.warrantyMonths = data.warrantyMonths || 3;
       persistFinCache();
       renderAllFinance();
       return true;
-    } catch (err) {
-      if (!silent) toast(err.message, true);
-      return false;
-    }
+    } catch (err) { if (!silent) toast(err.message, true); return false; }
   }
 
   function buildBillSummaries() {
     const map = new Map();
-    state.invoices.forEach(inv => {
-      map.set(inv.invoiceId, {
-        invoiceId: inv.invoiceId, label: inv.label || 'Unnamed Bill', notes: inv.notes || '',
-        createdAt: inv.createdAt || '', repairs: [], payments: [], billed: 0, paid: 0
-      });
-    });
+    state.invoices.forEach(inv => map.set(inv.invoiceId, { invoiceId: inv.invoiceId, label: inv.label || 'Unnamed Bill', notes: inv.notes || '', createdAt: inv.createdAt || '', repairs: [], payments: [], billed: 0, paid: 0 }));
     state.repairs.forEach(r => {
       if (!r.invoiceId) return;
-      if (!map.has(r.invoiceId)) {
-        map.set(r.invoiceId, { invoiceId: r.invoiceId, label: r.invoiceId, notes: '', createdAt: r.date || '', repairs: [], payments: [], billed: 0, paid: 0 });
-      }
-      const b = map.get(r.invoiceId);
-      b.repairs.push(r);
-      b.billed += Number(r.amount) || 0;
+      if (!map.has(r.invoiceId)) map.set(r.invoiceId, { invoiceId: r.invoiceId, label: r.invoiceId, notes: '', createdAt: r.date || '', repairs: [], payments: [], billed: 0, paid: 0 });
+      const b = map.get(r.invoiceId); b.repairs.push(r); b.billed += Number(r.amount) || 0;
     });
     state.payments.forEach(p => {
       if (!p.invoiceId) return;
-      if (!map.has(p.invoiceId)) {
-        map.set(p.invoiceId, { invoiceId: p.invoiceId, label: p.invoiceId, notes: '', createdAt: p.date || '', repairs: [], payments: [], billed: 0, paid: 0 });
-      }
-      const b = map.get(p.invoiceId);
-      b.payments.push(p);
-      b.paid += Number(p.amount) || 0;
+      if (!map.has(p.invoiceId)) map.set(p.invoiceId, { invoiceId: p.invoiceId, label: p.invoiceId, notes: '', createdAt: p.date || '', repairs: [], payments: [], billed: 0, paid: 0 });
+      const b = map.get(p.invoiceId); b.payments.push(p); b.paid += Number(p.amount) || 0;
     });
     return Array.from(map.values()).map(b => {
       const balance = Math.round((b.billed - b.paid) * 100) / 100;
       const locked = b.payments.length > 0;
       let status = 'Empty';
-      if (b.billed > 0 || b.paid > 0) {
-        if (balance <= 0) status = 'Paid';
-        else if (b.paid > 0) status = 'Partial';
-        else status = 'Unpaid';
-      }
-      const dates = [
-        ...b.payments.map(p => String(p.date || '').slice(0, 10)),
-        ...b.repairs.map(r => String(r.date || '').slice(0, 10)),
-        String(b.createdAt || '').slice(0, 10)
-      ].filter(Boolean).sort();
-      const latestDate = dates.length ? dates[dates.length - 1] : '';
-      return { ...b, balance, locked, status, latestDate };
+      if (b.billed > 0 || b.paid > 0) status = balance <= 0 ? 'Paid' : b.paid > 0 ? 'Partial' : 'Unpaid';
+      const dates = [...b.payments.map(p => String(p.date || '').slice(0, 10)), ...b.repairs.map(r => String(r.date || '').slice(0, 10)), String(b.createdAt || '').slice(0, 10)].filter(Boolean).sort();
+      return { ...b, balance, locked, status, latestDate: dates.length ? dates[dates.length - 1] : '' };
     });
   }
-
-  function getBillMap() {
-    const m = new Map();
-    buildBillSummaries().forEach(b => m.set(b.invoiceId, b));
-    return m;
-  }
-
+  function getBillMap() { const m = new Map(); buildBillSummaries().forEach(b => m.set(b.invoiceId, b)); return m; }
   function billMatchesRange(b, range) {
     if (!range.from && !range.to) return true;
-    if (b.payments.some(p => inDateRange(p.date, range))) return true;
-    if (b.repairs.some(r => inDateRange(r.date, range))) return true;
-    return inDateRange(b.createdAt, range);
+    return b.payments.some(p => inDateRange(p.date, range)) || b.repairs.some(r => inDateRange(r.date, range)) || inDateRange(b.createdAt, range);
   }
-
   function updateVehicleDatalist() {
-    const vehs = Array.from(new Set(state.repairs.map(r => r.vehicleNo).filter(Boolean))).sort();
-    $('veh-datalist').innerHTML = vehs.map(v => `<option value="${esc(v)}">`).join('');
+    $('veh-datalist').innerHTML = Array.from(new Set(state.repairs.map(r => r.vehicleNo).filter(Boolean))).sort().map(v => `<option value="${esc(v)}">`).join('');
   }
 
   function renderAllFinance() {
     syncDateControls();
     updateVehicleDatalist();
-    const billMap = getBillMap();
-    const conflicts = getConflictMap(billMap);
-    const selectable = new Set(
-      state.repairs
-        .filter(r => !(r.invoiceId && billMap.get(r.invoiceId)?.locked) && !conflicts.has(r.entryId))
-        .map(r => r.entryId)
-    );
+    const billMap = getBillMap(), conflicts = getConflictMap(billMap);
+    const selectable = new Set(state.repairs.filter(r => !(r.invoiceId && billMap.get(r.invoiceId)?.locked) && !conflicts.has(r.entryId)).map(r => r.entryId));
     state.selectedRepairs.forEach(id => { if (!selectable.has(id)) state.selectedRepairs.delete(id); });
     renderRepairs(billMap, conflicts);
     renderBills(billMap);
@@ -1206,18 +730,11 @@
   function renderRepairs(billMap, conflicts) {
     const range = getActiveDateRange();
     const repairsInRange = state.repairs.filter(r => inDateRange(r.date, range));
-    const paymentsInRange = state.payments.filter(p => inDateRange(p.date, range));
-
-    // Stats scoped strictly to selected date range
     const unbilledAmt = repairsInRange.filter(r => !r.invoiceId).reduce((s, r) => s + (Number(r.amount) || 0), 0);
     const touchedBillIds = new Set(repairsInRange.map(r => r.invoiceId).filter(Boolean));
     let unpaidBilledBal = 0;
-    touchedBillIds.forEach(id => {
-      const b = billMap.get(id);
-      if (b && b.balance > 0) unpaidBilledBal += b.balance;
-    });
+    touchedBillIds.forEach(id => { const b = billMap.get(id); if (b && b.balance > 0) unpaidBilledBal += b.balance; });
     const pendingPayable = Math.round((unbilledAmt + unpaidBilledBal) * 100) / 100;
-    const paidInRange = paymentsInRange.reduce((s, p) => s + (Number(p.amount) || 0), 0);
 
     $('repairs-stats').className = 'stats-grid cols-2';
     $('repairs-stats').innerHTML = `
@@ -1225,67 +742,39 @@
       <div class="stat-card"><div class="stat-label"><span>Unbilled</span><span>${esc(range.label)}</span></div><div class="stat-val accent">${fmtNum(unbilledAmt)}</div></div>
     `;
 
-    // Review banner (always scans all-time so conflicts are never missed)
     const revBanner = $('review-banner');
     if (conflicts.size > 0) {
       revBanner.classList.remove('hidden');
-      revBanner.innerHTML = `
-        <div><strong>⚠ ${conflicts.size} repair${conflicts.size === 1 ? '' : 's'} within 3-month warranty need${conflicts.size === 1 ? 's' : ''} review.</strong> Approve or mark ₹0 Free before billing.</div>
-        <button class="btn btn-danger btn-sm" id="btn-show-conflicts">Show Flagged (${conflicts.size})</button>
-      `;
+      revBanner.innerHTML = `<div><strong>⚠ ${conflicts.size} repair${conflicts.size === 1 ? '' : 's'} within 3-month warranty need${conflicts.size === 1 ? 's' : ''} review.</strong> Approve or mark ₹0 Free before billing.</div><button class="btn btn-danger btn-sm" id="btn-show-conflicts">Show Flagged (${conflicts.size})</button>`;
       $('btn-show-conflicts').onclick = () => { state.repStatus = 'review'; state.repLimit = PAGE_SIZE; renderAllFinance(); };
-    } else {
-      revBanner.classList.add('hidden');
-    }
+    } else revBanner.classList.add('hidden');
 
-    // Highlight ONLY older UNBILLED entries on Repairs tab (already-billed unpaid bills are highlighted on Bills & Pay)
-    const olderUnbilled = (range.from || range.to) ? state.repairs.filter(r =>
-      !inDateRange(r.date, range) && !r.invoiceId && (Number(r.amount) > 0 || conflicts.has(r.entryId))
-    ) : [];
+    const olderUnbilled = (range.from || range.to) ? state.repairs.filter(r => !inDateRange(r.date, range) && !r.invoiceId && (Number(r.amount) > 0 || conflicts.has(r.entryId))) : [];
     const oldBanner = $('older-unpaid-rep-banner');
     if (olderUnbilled.length > 0 && state.repStatus !== 'review') {
       oldBanner.classList.remove('hidden');
-      oldBanner.innerHTML = `
-        <div><strong>&#128204; ${olderUnbilled.length} unbilled repair${olderUnbilled.length === 1 ? '' : 's'}</strong> exist before <strong>${esc(range.label)}</strong>.</div>
-        <button class="btn btn-warn btn-sm" id="btn-view-old-unpaid">View All Unbilled</button>
-      `;
+      oldBanner.innerHTML = `<div><strong>📌 ${olderUnbilled.length} unbilled repair${olderUnbilled.length === 1 ? '' : 's'}</strong> exist before <strong>${esc(range.label)}</strong>.</div><button class="btn btn-warn btn-sm" id="btn-view-old-unpaid">View All Unbilled</button>`;
       $('btn-view-old-unpaid').onclick = () => { state.datePreset = 'all'; state.repStatus = 'unbilled'; state.repLimit = PAGE_SIZE; renderAllFinance(); };
-    } else {
-      oldBanner.classList.add('hidden');
-    }
+    } else oldBanner.classList.add('hidden');
 
-    // Status dropdown
     const statusOpts = [
-      { id: 'all', label: 'All Status' },
-      { id: 'unpaid', label: 'Unpaid' },
-      { id: 'unbilled', label: 'Unbilled' },
-      { id: 'billed', label: 'Billed' },
-      { id: 'paid', label: '✓ Paid' },
-      { id: 'warranty', label: 'Warranty (₹0)' }
+      { id: 'all', label: 'All Status' }, { id: 'unpaid', label: 'Unpaid' }, { id: 'unbilled', label: 'Unbilled' },
+      { id: 'billed', label: 'Billed' }, { id: 'paid', label: '✓ Paid' }, { id: 'warranty', label: 'Warranty (₹0)' }
     ];
     if (conflicts.size > 0) statusOpts.unshift({ id: 'review', label: `⚠ Review (${conflicts.size})` });
     const stSel = $('rep-status-select');
     stSel.innerHTML = statusOpts.map(p => `<option value="${p.id}">${esc(p.label)}</option>`).join('');
     stSel.value = statusOpts.some(p => p.id === state.repStatus) ? state.repStatus : 'all';
 
-    // Bill dropdown
-    const sel = $('rep-filter-bill');
-    const prev = sel.value;
-    sel.innerHTML = `<option value="">All Bills</option>` +
-      state.invoices.map(i => `<option value="${esc(i.invoiceId)}">${esc(i.label)}</option>`).join('');
+    const sel = $('rep-filter-bill'), prev = sel.value;
+    sel.innerHTML = `<option value="">All Bills</option>` + state.invoices.map(i => `<option value="${esc(i.invoiceId)}">${esc(i.label)}</option>`).join('');
     if (state.invoices.some(i => i.invoiceId === prev)) sel.value = prev;
 
-    const q = $('rep-search').value.trim().toLowerCase();
-    const bf = sel.value;
-
+    const q = $('rep-search').value.trim().toLowerCase(), bf = sel.value;
     const rows = state.repairs.filter(r => {
       const b = r.invoiceId ? billMap.get(r.invoiceId) : null;
-      const isConf = conflicts.has(r.entryId);
-      const isPaid = Boolean(b && b.status === 'Paid');
-
-      // Review filter shows all-time conflicts; others respect active date range (unless filtering by specific bill)
+      const isConf = conflicts.has(r.entryId), isPaid = Boolean(b && b.status === 'Paid');
       if (state.repStatus !== 'review' && !bf && !inDateRange(r.date, range)) return false;
-
       if (state.repStatus === 'review' && !isConf) return false;
       if (state.repStatus === 'unpaid' && (isPaid || r.warrantyStatus === 'Under Warranty')) return false;
       if (state.repStatus === 'unbilled' && r.invoiceId) return false;
@@ -1293,129 +782,48 @@
       if (state.repStatus === 'paid' && !isPaid) return false;
       if (state.repStatus === 'warranty' && r.warrantyStatus !== 'Under Warranty') return false;
       if (bf && r.invoiceId !== bf) return false;
-
       const bLabel = b ? b.label : '';
       if (q && !`${r.vehicleNo} ${r.zone} ${r.details} ${r.warrantyNote} ${r.warrantyApprovedBy} ${bLabel}`.toLowerCase().includes(q)) return false;
       return true;
     }).sort((a, b) => {
-      const ca = conflicts.has(a.entryId) ? 0 : 1;
-      const cb = conflicts.has(b.entryId) ? 0 : 1;
-      if (ca !== cb) return ca - cb;
-      return (b.date || '').localeCompare(a.date || '') || b.entryId.localeCompare(a.entryId);
+      const d = (conflicts.has(a.entryId) ? 0 : 1) - (conflicts.has(b.entryId) ? 0 : 1);
+      return d !== 0 ? d : (b.date || '').localeCompare(a.date || '') || b.entryId.localeCompare(a.entryId);
     });
 
     const visibleRows = rows.slice(0, state.repLimit);
 
-    // Desktop Table
     $('repairs-tbody').innerHTML = visibleRows.length ? visibleRows.map(r => {
       const b = r.invoiceId ? billMap.get(r.invoiceId) : null;
-      const isFinal = Boolean(b && b.locked);
-      const isFullPaid = Boolean(b && b.status === 'Paid');
-      const conf = conflicts.get(r.entryId);
-      const bLabel = b ? b.label : '';
+      const isFinal = Boolean(b && b.locked), isFullPaid = Boolean(b && b.status === 'Paid');
+      const conf = conflicts.get(r.entryId), bLabel = b ? b.label : '';
       const otherApprover = r.warrantyStatus === 'Approved Exception' && r.warrantyApprovedBy && r.warrantyApprovedBy !== state.user?.username && state.user?.role !== 'admin';
-
-      const leftCell = isFinal
-        ? `<span class="${isFullPaid ? 'tick-done' : 'tick-partial'}" title="${isFullPaid ? 'Paid' : 'Partial Payment'}">✓</span>`
-        : conf
-          ? `<span title="Resolve warranty review first">⚠</span>`
-          : `<input type="checkbox" class="rep-chk" data-id="${esc(r.entryId)}" ${state.selectedRepairs.has(r.entryId) ? 'checked' : ''}>`;
-
+      const leftCell = isFinal ? `<span class="${isFullPaid ? 'tick-done' : 'tick-partial'}">✓</span>` : conf ? `<span title="Resolve warranty review first">⚠</span>` : `<input type="checkbox" class="rep-chk" data-id="${esc(r.entryId)}" ${state.selectedRepairs.has(r.entryId) ? 'checked' : ''}>`;
       const noteLine = conf
         ? `<div style="font-size:0.75rem;color:var(--danger);font-weight:600;">Prior: ${esc(fmtDate(conf.prevDate))} (${esc(conf.prevDetails)}) • Warranty till ${esc(fmtDate(conf.until))}</div>`
-        : (r.warrantyNote || r.warrantyApprovedBy)
-          ? `<div style="font-size:0.75rem;color:var(--muted);margin-top:0.15rem;">${esc(r.warrantyNote)}${renderApproverHtml(r)}</div>`
-          : '';
-
+        : (r.warrantyNote || r.warrantyApprovedBy) ? `<div style="font-size:0.75rem;color:var(--muted);margin-top:0.15rem;">${esc(r.warrantyNote)}${renderApproverHtml(r)}</div>` : '';
       const actionsHtml = isFinal
         ? `<span class="badge ${isFullPaid ? 'badge-paid' : 'badge-partial'}">✓ ${isFullPaid ? 'Paid' : 'Partial'}</span>`
         : conf
-          ? `<div class="act-group">
-               <button class="icon-btn success" data-act="rev-approve" data-id="${esc(r.entryId)}" title="Approve Exception">${ICO.check}</button>
-               <button class="icon-btn warn" data-act="rev-free" data-id="${esc(r.entryId)}" title="Mark &#8377;0 Warranty">${ICO.shield}</button>
-               <button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete Repair">${ICO.trash}</button>
-             </div>`
-          : `<div class="act-group">
-               ${otherApprover ? '' : `<button class="icon-btn" data-act="edit-repair" data-id="${esc(r.entryId)}" title="Edit Repair">${ICO.edit}</button>`}
-               <button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete Repair">${ICO.trash}</button>
-             </div>`;
-
-      return `
-        <tr class="${conf ? 'row-review' : ''}">
-          <td>${leftCell}</td>
-          <td style="white-space:nowrap;">${esc(fmtDate(r.date))}</td>
-          <td><strong>${esc(r.vehicleNo)}</strong></td>
-          <td>${esc(r.zone)}</td>
-          <td>${esc(r.details)}${noteLine}</td>
-          <td>${repairStatusBadge(r, b, conf)}</td>
-          <td class="num"><strong>${fmtNum(r.amount)}</strong></td>
-          <td>${bLabel ? `<span class="badge badge-bill">${esc(bLabel)}</span>` : '<span style="color:var(--muted);font-size:0.78rem;">—</span>'}</td>
-          <td style="white-space:nowrap;">${actionsHtml}</td>
-        </tr>
-      `;
+          ? `<div class="act-group"><button class="icon-btn success" data-act="rev-approve" data-id="${esc(r.entryId)}" title="Approve Exception">${ICO.check}</button><button class="icon-btn warn" data-act="rev-free" data-id="${esc(r.entryId)}" title="Mark ₹0 Warranty">${ICO.shield}</button><button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete">${ICO.trash}</button></div>`
+          : `<div class="act-group">${otherApprover ? '' : `<button class="icon-btn" data-act="edit-repair" data-id="${esc(r.entryId)}" title="Edit">${ICO.edit}</button>`}<button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete">${ICO.trash}</button></div>`;
+      return `<tr class="${conf ? 'row-review' : ''}"><td>${leftCell}</td><td style="white-space:nowrap;">${esc(fmtDate(r.date))}</td><td><strong>${esc(r.vehicleNo)}</strong></td><td>${esc(r.zone)}</td><td>${esc(r.details)}${noteLine}</td><td>${repairStatusBadge(r, b, conf)}</td><td class="num"><strong>${fmtNum(r.amount)}</strong></td><td>${bLabel ? `<span class="badge badge-bill">${esc(bLabel)}</span>` : '<span style="color:var(--muted);font-size:0.78rem;">—</span>'}</td><td style="white-space:nowrap;">${actionsHtml}</td></tr>`;
     }).join('') : `<tr><td colspan="9" class="empty">No repair entries in ${esc(range.label)} for this filter.</td></tr>`;
 
-    // Mobile Cards
     $('repairs-cards').innerHTML = visibleRows.length ? visibleRows.map(r => {
       const b = r.invoiceId ? billMap.get(r.invoiceId) : null;
-      const isFinal = Boolean(b && b.locked);
-      const isFullPaid = Boolean(b && b.status === 'Paid');
-      const conf = conflicts.get(r.entryId);
-      const bLabel = b ? b.label : '';
+      const isFinal = Boolean(b && b.locked), isFullPaid = Boolean(b && b.status === 'Paid');
+      const conf = conflicts.get(r.entryId), bLabel = b ? b.label : '';
       const otherApprover = r.warrantyStatus === 'Approved Exception' && r.warrantyApprovedBy && r.warrantyApprovedBy !== state.user?.username && state.user?.role !== 'admin';
-
-      const leftEl = isFinal
-        ? `<span class="${isFullPaid ? 'tick-done' : 'tick-partial'}">✓</span>`
-        : conf
-          ? `<span style="font-size:1.1rem;">⚠</span>`
-          : `<input type="checkbox" class="rep-chk" data-id="${esc(r.entryId)}" ${state.selectedRepairs.has(r.entryId) ? 'checked' : ''}>`;
-
-      return `
-        <div class="m-card ${conf ? 'card-review' : ''}">
-          <div class="m-card-top">
-            <div class="m-card-left">
-              ${leftEl}
-              <div>
-                <div style="font-weight:800;color:var(--primary);font-size:0.98rem;">Vehicle ${esc(r.vehicleNo)} ${r.zone ? `<span style="font-weight:500;color:var(--muted);font-size:0.82rem;">• Zone ${esc(r.zone)}</span>` : ''}</div>
-                <div style="font-size:0.88rem;color:var(--text);margin-top:0.15rem;">${esc(r.details)}</div>
-                ${conf ? `<div style="font-size:0.77rem;color:var(--danger);font-weight:600;margin-top:0.2rem;">Within 3m of ${esc(fmtDate(conf.prevDate))} (${esc(conf.prevDetails)})</div>` : ''}
-                ${!conf && (r.warrantyNote || r.warrantyApprovedBy) ? `<div style="font-size:0.77rem;color:var(--muted);margin-top:0.2rem;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center;">${r.warrantyNote ? `<span>${esc(r.warrantyNote)}</span>` : ''}${renderApproverHtml(r)}</div>` : ''}
-              </div>
-            </div>
-            <div class="m-card-amt">${fmtNum(r.amount)}</div>
-          </div>
-          <div class="m-card-meta">
-            <span>📅 ${esc(fmtDate(r.date))}</span>
-            ${repairStatusBadge(r, b, conf)}
-            ${bLabel ? `<span class="badge badge-bill">${esc(bLabel)}</span>` : ''}
-          </div>
-          <div class="m-card-foot">
-            <span style="font-size:0.73rem;color:var(--muted);">${r.createdBy ? 'Entry: ' + esc(r.createdBy) : ''}</span>
-            <div class="act-group">
-              ${isFinal
-                ? `<span class="badge ${isFullPaid ? 'badge-paid' : 'badge-partial'}">✓ ${isFullPaid ? 'Paid' : 'Partial'}</span>`
-                : conf
-                  ? `<button class="icon-btn success" data-act="rev-approve" data-id="${esc(r.entryId)}" title="Approve Exception">${ICO.check}</button>
-                     <button class="icon-btn warn" data-act="rev-free" data-id="${esc(r.entryId)}" title="Mark &#8377;0 Warranty">${ICO.shield}</button>
-                     <button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete Repair">${ICO.trash}</button>`
-                  : `${otherApprover ? '' : `<button class="icon-btn" data-act="edit-repair" data-id="${esc(r.entryId)}" title="Edit Repair">${ICO.edit}</button>`}
-                     <button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete Repair">${ICO.trash}</button>`}
-            </div>
-          </div>
-        </div>
-      `;
+      const leftEl = isFinal ? `<span class="${isFullPaid ? 'tick-done' : 'tick-partial'}">✓</span>` : conf ? `<span style="font-size:1.1rem;">⚠</span>` : `<input type="checkbox" class="rep-chk" data-id="${esc(r.entryId)}" ${state.selectedRepairs.has(r.entryId) ? 'checked' : ''}>`;
+      return `<div class="m-card ${conf ? 'card-review' : ''}"><div class="m-card-top"><div class="m-card-left">${leftEl}<div><div style="font-weight:800;color:var(--primary);font-size:0.98rem;">Vehicle ${esc(r.vehicleNo)} ${r.zone ? `<span style="font-weight:500;color:var(--muted);font-size:0.82rem;">• Zone ${esc(r.zone)}</span>` : ''}</div><div style="font-size:0.88rem;color:var(--text);margin-top:0.15rem;">${esc(r.details)}</div>${conf ? `<div style="font-size:0.77rem;color:var(--danger);font-weight:600;margin-top:0.2rem;">Within 3m of ${esc(fmtDate(conf.prevDate))} (${esc(conf.prevDetails)})</div>` : ''}${!conf && (r.warrantyNote || r.warrantyApprovedBy) ? `<div style="font-size:0.77rem;color:var(--muted);margin-top:0.2rem;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center;">${r.warrantyNote ? `<span>${esc(r.warrantyNote)}</span>` : ''}${renderApproverHtml(r)}</div>` : ''}</div></div><div class="m-card-amt">${fmtNum(r.amount)}</div></div><div class="m-card-meta"><span>📅 ${esc(fmtDate(r.date))}</span>${repairStatusBadge(r, b, conf)}${bLabel ? `<span class="badge badge-bill">${esc(bLabel)}</span>` : ''}</div><div class="m-card-foot"><span style="font-size:0.73rem;color:var(--muted);">${r.createdBy ? 'Entry: ' + esc(r.createdBy) : ''}</span><div class="act-group">${isFinal ? `<span class="badge ${isFullPaid ? 'badge-paid' : 'badge-partial'}">✓ ${isFullPaid ? 'Paid' : 'Partial'}</span>` : conf ? `<button class="icon-btn success" data-act="rev-approve" data-id="${esc(r.entryId)}" title="Approve">${ICO.check}</button><button class="icon-btn warn" data-act="rev-free" data-id="${esc(r.entryId)}" title="₹0 Warranty">${ICO.shield}</button><button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete">${ICO.trash}</button>` : `${otherApprover ? '' : `<button class="icon-btn" data-act="edit-repair" data-id="${esc(r.entryId)}" title="Edit">${ICO.edit}</button>`}<button class="icon-btn danger" data-act="del-repair" data-id="${esc(r.entryId)}" title="Delete">${ICO.trash}</button>`}</div></div></div>`;
     }).join('') : `<div class="empty">No repair entries in ${esc(range.label)} for this filter.</div>`;
 
-    // Pagination "Load More"
     const lm = $('rep-load-more');
     if (rows.length > visibleRows.length) {
       lm.classList.remove('hidden');
       lm.innerHTML = `<button class="btn btn-secondary btn-sm" id="btn-more-rep">Load More (${rows.length - visibleRows.length} remaining)</button>`;
       $('btn-more-rep').onclick = () => { state.repLimit += PAGE_SIZE; renderAllFinance(); };
-    } else {
-      lm.classList.add('hidden');
-    }
-
+    } else lm.classList.add('hidden');
     updateBulkBar();
   }
 
@@ -1440,23 +848,15 @@
       <div class="stat-card"><div class="stat-label"><span>Balance Due</span><span>${esc(range.label)}</span></div><div class="stat-val ${tBal > 0 ? 'warn' : 'success'}">${fmtNum(tBal)}</div></div>
     `;
 
-    // Older unpaid bills safety-net
     const olderPendingBills = (range.from || range.to) ? allBills.filter(b => !billMatchesRange(b, range) && b.balance > 0) : [];
     const oldBillBanner = $('older-unpaid-bill-banner');
     if (olderPendingBills.length > 0) {
       oldBillBanner.classList.remove('hidden');
-      oldBillBanner.innerHTML = `
-        <div><strong>📌 ${olderPendingBills.length} unpaid bill${olderPendingBills.length === 1 ? '' : 's'}</strong> exist outside <strong>${esc(range.label)}</strong>.</div>
-        <button class="btn btn-warn btn-sm" id="btn-view-old-bills">View All Unpaid Bills</button>
-      `;
+      oldBillBanner.innerHTML = `<div><strong>📌 ${olderPendingBills.length} unpaid bill${olderPendingBills.length === 1 ? '' : 's'}</strong> exist outside <strong>${esc(range.label)}</strong>.</div><button class="btn btn-warn btn-sm" id="btn-view-old-bills">View All Unpaid Bills</button>`;
       $('btn-view-old-bills').onclick = () => { state.datePreset = 'all'; state.billStatus = 'unpaid'; renderAllFinance(); };
-    } else {
-      oldBillBanner.classList.add('hidden');
-    }
+    } else oldBillBanner.classList.add('hidden');
 
-    // Sync Bill Status dropdown
     $('bill-status-select').value = state.billStatus;
-
     const visibleBills = billsInRange.filter(b => {
       if (state.billStatus === 'unpaid') return b.status === 'Unpaid' || b.status === 'Partial';
       if (state.billStatus === 'paid') return b.status === 'Paid';
@@ -1472,104 +872,21 @@
       const badgeCls = 'badge-' + b.status.toLowerCase();
       const cardCls = b.status === 'Unpaid' ? ' bill-unpaid' : b.status === 'Partial' ? ' bill-partial' : '';
       const statusText = (b.status === 'Paid' || b.status === 'Partial') ? `✓ ${b.status}` : b.status;
-      const open = state.expandedBills.has(b.invoiceId);
-      const canPay = b.balance > 0 && b.billed > 0;
-      return `
-        <div class="inv-card${cardCls}">
-          <div class="inv-head">
-            <div>
-              <div class="inv-title">${esc(b.label)} <span class="badge ${badgeCls}">${esc(statusText)}</span></div>
-              ${b.notes ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">${esc(b.notes)}</div>` : ''}
-            </div>
-            <div class="act-group">
-              ${canPay ? `<button class="btn btn-primary btn-sm" data-act="pay-bill" data-id="${esc(b.invoiceId)}" data-bal="${b.balance}">+ Pay</button>` : ''}
-              <button class="icon-btn wide" data-act="toggle-bill" data-id="${esc(b.invoiceId)}" title="${open ? 'Hide Details' : 'View Details'}">${open ? ICO.chevUp : ICO.chevDown}<span>${b.repairs.length}R/${b.payments.length}P</span></button>
-              <button class="icon-btn" data-act="copy-bill" data-id="${esc(b.invoiceId)}" title="Copy Bill Summary">${ICO.share}</button>
-              ${!b.locked ? `<button class="icon-btn danger" data-act="del-bill" data-id="${esc(b.invoiceId)}" title="Delete Bill">${ICO.trash}</button>` : ''}
-            </div>
-          </div>
-          <div class="inv-nums">
-            <div><span style="color:var(--muted);">Billed</span><strong>${fmtNum(b.billed)}</strong></div>
-            <div><span style="color:var(--muted);">Paid</span><strong style="color:var(--success);">${fmtNum(b.paid)}</strong></div>
-            <div><span style="color:var(--muted);">Balance</span><strong style="color:${b.balance > 0 ? 'var(--warn)' : 'var(--success)'};">${fmtNum(b.balance)}</strong></div>
-          </div>
-          ${open ? `
-            <div class="inv-detail">
-              <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Linked Repairs</div>
-              ${b.repairs.length ? b.repairs.map(r => `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
-                  <div>
-                    <strong>${esc(r.vehicleNo)}</strong> • ${esc(fmtDate(r.date))} — ${esc(r.details)}${renderApproverHtml(r)}
-                  </div>
-                  <div style="display:flex;align-items:center;gap:0.5rem;white-space:nowrap;">
-                    <strong>${fmtNum(r.amount)}</strong>
-                    ${!b.locked ? `<button class="icon-btn" data-act="unlink-rep" data-id="${esc(r.entryId)}" title="Unlink from Bill">${ICO.unlink}</button>` : ''}
-                  </div>
-                </div>
-              `).join('') : '<div style="font-size:0.84rem;color:var(--muted);">No repairs linked yet.</div>'}
-
-              <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin:0.85rem 0 0.4rem;">Payments Recorded</div>
-              ${b.payments.length ? b.payments.map(p => `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
-                  <div><strong>${esc(fmtDate(p.date))}</strong>${p.mode ? ' • ' + esc(p.mode) : ''}${p.remark ? ' — ' + esc(p.remark) : ''}</div>
-                  <strong style="color:var(--success);white-space:nowrap;">✓ ${fmtNum(p.amount)}</strong>
-                </div>
-              `).join('') : '<div style="font-size:0.84rem;color:var(--muted);">No payments recorded yet.</div>'}
-            </div>
-          ` : ''}
-        </div>
-      `;
+      const open = state.expandedBills.has(b.invoiceId), canPay = b.balance > 0 && b.billed > 0;
+      return `<div class="inv-card${cardCls}"><div class="inv-head"><div><div class="inv-title">${esc(b.label)} <span class="badge ${badgeCls}">${esc(statusText)}</span></div>${b.notes ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">${esc(b.notes)}</div>` : ''}</div><div class="act-group">${canPay ? `<button class="btn btn-primary btn-sm" data-act="pay-bill" data-id="${esc(b.invoiceId)}" data-bal="${b.balance}">+ Pay</button>` : ''}<button class="icon-btn wide" data-act="toggle-bill" data-id="${esc(b.invoiceId)}" title="${open ? 'Hide Details' : 'View Details'}">${open ? ICO.chevUp : ICO.chevDown}<span>${b.repairs.length}R/${b.payments.length}P</span></button><button class="icon-btn" data-act="copy-bill" data-id="${esc(b.invoiceId)}" title="Copy Summary">${ICO.share}</button>${!b.locked ? `<button class="icon-btn danger" data-act="del-bill" data-id="${esc(b.invoiceId)}" title="Delete">${ICO.trash}</button>` : ''}</div></div><div class="inv-nums"><div><span style="color:var(--muted);">Billed</span><strong>${fmtNum(b.billed)}</strong></div><div><span style="color:var(--muted);">Paid</span><strong style="color:var(--success);">${fmtNum(b.paid)}</strong></div><div><span style="color:var(--muted);">Balance</span><strong style="color:${b.balance > 0 ? 'var(--warn)' : 'var(--success)'};">${fmtNum(b.balance)}</strong></div></div>${open ? `<div class="inv-detail"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Linked Repairs</div>${b.repairs.length ? b.repairs.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;"><div><strong>${esc(r.vehicleNo)}</strong> • ${esc(fmtDate(r.date))} — ${esc(r.details)}${renderApproverHtml(r)}</div><div style="display:flex;align-items:center;gap:0.5rem;white-space:nowrap;"><strong>${fmtNum(r.amount)}</strong>${!b.locked ? `<button class="icon-btn" data-act="unlink-rep" data-id="${esc(r.entryId)}" title="Unlink">${ICO.unlink}</button>` : ''}</div></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">No repairs linked yet.</div>'}<div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin:0.85rem 0 0.4rem;">Payments Recorded</div>${b.payments.length ? b.payments.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.84rem;"><div><strong>${esc(fmtDate(p.date))}</strong>${p.mode ? ' • ' + esc(p.mode) : ''}${p.remark ? ' — ' + esc(p.remark) : ''}</div><strong style="color:var(--success);white-space:nowrap;">✓ ${fmtNum(p.amount)}</strong></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">No payments recorded yet.</div>'}</div>` : ''}</div>`;
     }).join('') : `<div class="empty">No bills in ${esc(range.label)} for this filter.</div>`;
 
-    // Payments Ledger (scoped to selected date range)
     const pq = $('pay-search').value.trim().toLowerCase();
-    const pRows = paymentsInRange.filter(p => {
-      const lbl = billMap.get(p.invoiceId)?.label || '';
-      return !pq || `${lbl} ${p.mode} ${p.remark}`.toLowerCase().includes(pq);
-    }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.paymentId.localeCompare(a.paymentId));
+    const pRows = paymentsInRange.filter(p => !pq || `${billMap.get(p.invoiceId)?.label || ''} ${p.mode} ${p.remark}`.toLowerCase().includes(pq))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.paymentId.localeCompare(a.paymentId));
 
-    $('payments-tbody').innerHTML = pRows.length ? pRows.map(p => `
-      <tr>
-        <td style="white-space:nowrap;">${esc(fmtDate(p.date))}</td>
-        <td><span class="badge badge-bill">${esc(billMap.get(p.invoiceId)?.label || 'Bill')}</span></td>
-        <td>${esc(p.mode)}</td>
-        <td>${esc(p.remark)}</td>
-        <td class="num"><strong style="color:var(--success);">✓ ${fmtNum(p.amount)}</strong></td>
-      </tr>
-    `).join('') : `<tr><td colspan="5" class="empty">No payments recorded in ${esc(range.label)}.</td></tr>`;
-
-    $('payments-cards').innerHTML = pRows.length ? pRows.map(p => `
-      <div class="m-card">
-        <div class="m-card-top">
-          <div>
-            <span class="badge badge-bill">${esc(billMap.get(p.invoiceId)?.label || 'Bill')}</span>
-            <div style="font-size:0.86rem;margin-top:0.3rem;">${esc(p.remark || 'Payment received')}</div>
-          </div>
-          <div class="m-card-amt" style="color:var(--success);">✓ ${fmtNum(p.amount)}</div>
-        </div>
-        <div class="m-card-meta">
-          <span>📅 ${esc(fmtDate(p.date))}</span>
-          ${p.mode ? `<span>• ${esc(p.mode)}</span>` : ''}
-          ${p.createdBy ? `<span>• By ${esc(p.createdBy)}</span>` : ''}
-        </div>
-      </div>
-    `).join('') : `<div class="empty">No payments recorded in ${esc(range.label)}.</div>`;
+    $('payments-tbody').innerHTML = pRows.length ? pRows.map(p => `<tr><td style="white-space:nowrap;">${esc(fmtDate(p.date))}</td><td><span class="badge badge-bill">${esc(billMap.get(p.invoiceId)?.label || 'Bill')}</span></td><td>${esc(p.mode)}</td><td>${esc(p.remark)}</td><td class="num"><strong style="color:var(--success);">✓ ${fmtNum(p.amount)}</strong></td></tr>`).join('') : `<tr><td colspan="5" class="empty">No payments recorded in ${esc(range.label)}.</td></tr>`;
+    $('payments-cards').innerHTML = pRows.length ? pRows.map(p => `<div class="m-card"><div class="m-card-top"><div><span class="badge badge-bill">${esc(billMap.get(p.invoiceId)?.label || 'Bill')}</span><div style="font-size:0.86rem;margin-top:0.3rem;">${esc(p.remark || 'Payment received')}</div></div><div class="m-card-amt" style="color:var(--success);">✓ ${fmtNum(p.amount)}</div></div><div class="m-card-meta"><span>📅 ${esc(fmtDate(p.date))}</span>${p.mode ? `<span>• ${esc(p.mode)}</span>` : ''}${p.createdBy ? `<span>• By ${esc(p.createdBy)}</span>` : ''}</div></div>`).join('') : `<div class="empty">No payments recorded in ${esc(range.label)}.</div>`;
   }
 
   function buildBillShareText(b) {
-    const lines = [
-      `*Bill: ${b.label}* (${b.status})`,
-      `------------------------`,
-      ...b.repairs.map((r, idx) => `${idx + 1}. ${fmtDate(r.date)} | Veh ${r.vehicleNo} | ${r.details} — ${fmtNum(r.amount)}`),
-      `------------------------`,
-      `Total Billed: ${fmtNum(b.billed)}`,
-      `Total Paid: ${fmtNum(b.paid)}`,
-      `Balance Due: ${fmtNum(b.balance)}`
-    ];
-    if (b.payments.length) {
-      lines.push('', 'Payments:');
-      b.payments.forEach(p => lines.push(`• ${fmtDate(p.date)}: ${fmtNum(p.amount)}${p.remark ? ' (' + p.remark + ')' : ''}`));
-    }
+    const lines = [`*Bill: ${b.label}* (${b.status})`, `------------------------`, ...b.repairs.map((r, i) => `${i + 1}. ${fmtDate(r.date)} | Veh ${r.vehicleNo} | ${r.details} — ${fmtNum(r.amount)}`), `------------------------`, `Total Billed: ${fmtNum(b.billed)}`, `Total Paid: ${fmtNum(b.paid)}`, `Balance Due: ${fmtNum(b.balance)}`];
+    if (b.payments.length) { lines.push('', 'Payments:'); b.payments.forEach(p => lines.push(`• ${fmtDate(p.date)}: ${fmtNum(p.amount)}${p.remark ? ' (' + p.remark + ')' : ''}`)); }
     return lines.join('\n');
   }
 
@@ -1579,37 +896,22 @@
   function openApproveConflictModal(repair, conf) {
     openModal(`
       <h2>Approve Warranty Exception</h2>
-      <div class="msg-box msg-warn">
-        <strong>Vehicle ${esc(repair.vehicleNo)}</strong> (${esc(fmtDate(repair.date))}) — ${esc(repair.details)}<br>
-        Prior repair: <strong>${esc(fmtDate(conf.prevDate))}</strong> (${esc(conf.prevDetails)}).
-      </div>
-      <div class="msg-box msg-info" style="font-size:0.8rem;">
-        Your account (<strong>${esc(state.user?.username)}</strong>) will be permanently recorded in <code>Warranty_Approved_By</code>.
-      </div>
+      <div class="msg-box msg-warn"><strong>Vehicle ${esc(repair.vehicleNo)}</strong> (${esc(fmtDate(repair.date))}) — ${esc(repair.details)}<br>Prior repair: <strong>${esc(fmtDate(conf.prevDate))}</strong> (${esc(conf.prevDetails)}).</div>
+      <div class="msg-box msg-info" style="font-size:0.8rem;">Your account (<strong>${esc(state.user?.username)}</strong>) will be permanently recorded in <code>Warranty_Approved_By</code>.</div>
       <form id="m-form-rev">
         <div class="field"><label>Payable Amount</label><input type="number" step="0.01" min="0" id="mrev-amt" value="${esc(repair.amount)}" required></div>
         <div class="field"><label>Approval Reason (Required)</label><input type="text" id="mrev-note" required placeholder="e.g. Different part / accident damage"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-success" id="m-save">✓ Approve Exception</button>
-        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-success" id="m-save">✓ Approve Exception</button></div>
       </form>
     `);
     $('m-cancel').onclick = closeModal;
     $('m-form-rev').onsubmit = async (e) => {
-      e.preventDefault();
-      $('m-save').disabled = true;
+      e.preventDefault(); $('m-save').disabled = true;
       try {
-        const res = await api('reviewWarranty', {
-          entryId: repair.entryId, decision: 'approve',
-          amount: $('mrev-amt').value, warrantyNote: $('mrev-note').value.trim()
-        });
+        const res = await api('reviewWarranty', { entryId: repair.entryId, decision: 'approve', amount: $('mrev-amt').value, warrantyNote: $('mrev-note').value.trim() });
         const idx = state.repairs.findIndex(x => x.entryId === repair.entryId);
         if (idx !== -1) state.repairs[idx] = res.repair;
-        persistFinCache();
-        closeModal();
-        renderAllFinance();
-        toast('Exception approved.');
+        persistFinCache(); closeModal(); renderAllFinance(); toast('Exception approved.');
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
   }
@@ -1618,46 +920,25 @@
     const billMap = getBillMap();
     const unlockedBills = state.invoices.filter(i => !billMap.get(i.invoiceId)?.locked);
     const approverBanner = existing && existing.warrantyStatus === 'Approved Exception' && existing.warrantyApprovedBy
-      ? `<div class="msg-box msg-info" style="font-size:0.8rem;">Approved by <strong>${esc(existing.warrantyApprovedBy)}</strong>${existing.warrantyApprovedAt ? ' on ' + esc(fmtDate(existing.warrantyApprovedAt)) : ''} (server-verified). Changing amount or reason updates approver to <strong>${esc(state.user?.username)}</strong>.</div>`
-      : '';
+      ? `<div class="msg-box msg-info" style="font-size:0.8rem;">Approved by <strong>${esc(existing.warrantyApprovedBy)}</strong>${existing.warrantyApprovedAt ? ' on ' + esc(fmtDate(existing.warrantyApprovedAt)) : ''} (server-verified).</div>` : '';
 
     openModal(`
-      <h2>${existing ? 'Edit Repair' : 'Add Repair'}</h2>
-      ${approverBanner}
+      <h2>${existing ? 'Edit Repair' : 'Add Repair'}</h2>${approverBanner}
       <form id="m-form-rep">
         <div class="form-grid">
           <div class="field"><label>Date</label><input type="date" id="mr-date" value="${esc(existing ? existing.date : todayIso())}" required></div>
           <div class="field"><label>Vehicle No.</label><input type="text" id="mr-veh" list="veh-datalist" value="${esc(existing ? existing.vehicleNo : '')}" required placeholder="e.g. 1825"></div>
         </div>
-
         <div id="mr-warranty-box" class="hidden"></div>
-
-        <label id="mr-approve-wrap" class="check-row hidden">
-          <input type="checkbox" id="mr-approve" ${existing && existing.warrantyStatus === 'Approved Exception' ? 'checked' : ''}>
-          <span>Manually approve payment as <strong>${esc(state.user?.username)}</strong> (different work/part)</span>
-        </label>
-
-        <div id="mr-note-wrap" class="field hidden">
-          <label>Approval Reason (Required)</label>
-          <input type="text" id="mr-wnote" value="${esc(existing ? existing.warrantyNote : '')}" placeholder="e.g. Different part - hydraulic hose">
-        </div>
-
+        <label id="mr-approve-wrap" class="check-row hidden"><input type="checkbox" id="mr-approve" ${existing && existing.warrantyStatus === 'Approved Exception' ? 'checked' : ''}><span>Manually approve payment as <strong>${esc(state.user?.username)}</strong> (different work/part)</span></label>
+        <div id="mr-note-wrap" class="field hidden"><label>Approval Reason (Required)</label><input type="text" id="mr-wnote" value="${esc(existing ? existing.warrantyNote : '')}" placeholder="e.g. Different part - hydraulic hose"></div>
         <div class="form-grid">
           <div class="field"><label>Zone</label><input type="text" id="mr-zone" value="${esc(existing ? existing.zone : '1')}" placeholder="1"></div>
           <div class="field"><label>Amount</label><input type="number" step="0.01" min="0" id="mr-amt" value="${esc(existing ? existing.amount : '')}" required></div>
         </div>
         <div class="field"><label>Work Details</label><input type="text" id="mr-det" value="${esc(existing ? existing.details : '')}" required placeholder="e.g. BOOM CHECKNUT REPAIR"></div>
-        <div class="field">
-          <label>Assign to Unpaid Bill (Optional)</label>
-          <select id="mr-bill">
-            <option value="">Leave Unbilled</option>
-            ${unlockedBills.map(i => `<option value="${esc(i.invoiceId)}" ${existing && existing.invoiceId === i.invoiceId ? 'selected' : ''}>${esc(i.label)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">${existing ? 'Update' : 'Save'}</button>
-        </div>
+        <div class="field"><label>Assign to Unpaid Bill (Optional)</label><select id="mr-bill"><option value="">Leave Unbilled</option>${unlockedBills.map(i => `<option value="${esc(i.invoiceId)}" ${existing && existing.invoiceId === i.invoiceId ? 'selected' : ''}>${esc(i.label)}</option>`).join('')}</select></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="m-save">${existing ? 'Update' : 'Save'}</button></div>
       </form>
     `);
 
@@ -1665,84 +946,53 @@
       const veh = $('mr-veh').value.trim(), dt = $('mr-date').value;
       const box = $('mr-warranty-box'), appWrap = $('mr-approve-wrap'), noteWrap = $('mr-note-wrap');
       const amtInput = $('mr-amt'), noteInput = $('mr-wnote');
-
-      if (!veh || !dt) {
-        box.classList.add('hidden'); appWrap.classList.add('hidden'); noteWrap.classList.add('hidden');
-        amtInput.readOnly = false; noteInput.required = false; return;
-      }
+      if (!veh || !dt) { box.classList.add('hidden'); appWrap.classList.add('hidden'); noteWrap.classList.add('hidden'); amtInput.readOnly = false; noteInput.required = false; return; }
       const check = findPriorWarranty(veh, dt, existing ? existing.entryId : '');
       if (check && check.underWarranty) {
         box.className = 'msg-box msg-err';
         box.innerHTML = `<strong>⚠ Under 3-Month Warranty!</strong><br>Last repaired: <strong>${esc(fmtDate(check.prev.date))}</strong> (${esc(check.prev.details)})<br>Warranty valid until ${esc(fmtDate(check.until))}. Defaults to <strong>0</strong> unless approved.`;
         appWrap.classList.remove('hidden');
         const approved = $('mr-approve').checked;
-        noteWrap.classList.toggle('hidden', !approved);
-        noteInput.required = approved;
+        noteWrap.classList.toggle('hidden', !approved); noteInput.required = approved;
         if (!approved) { amtInput.value = '0'; amtInput.readOnly = true; }
         else { amtInput.readOnly = false; if (amtInput.value === '0') amtInput.value = ''; }
       } else {
         box.className = 'msg-box msg-ok';
         box.innerHTML = check ? `<strong>✓ Out of Warranty — Eligible</strong> (Last: ${esc(fmtDate(check.prev.date))})` : `<strong>✓ First Record — Eligible</strong>`;
-        appWrap.classList.add('hidden'); noteWrap.classList.add('hidden');
-        $('mr-approve').checked = false; noteInput.required = false; amtInput.readOnly = false;
+        appWrap.classList.add('hidden'); noteWrap.classList.add('hidden'); $('mr-approve').checked = false; noteInput.required = false; amtInput.readOnly = false;
       }
     };
-
-    $('mr-veh').oninput = updateWarrantyUI;
-    $('mr-date').onchange = updateWarrantyUI;
-    $('mr-approve').onchange = updateWarrantyUI;
+    $('mr-veh').oninput = updateWarrantyUI; $('mr-date').onchange = updateWarrantyUI; $('mr-approve').onchange = updateWarrantyUI;
     updateWarrantyUI();
 
     $('m-cancel').onclick = closeModal;
     $('m-form-rep').onsubmit = async (e) => {
-      e.preventDefault();
-      $('m-save').disabled = true;
+      e.preventDefault(); $('m-save').disabled = true;
       try {
         const res = await api(existing ? 'updateRepair' : 'addRepair', {
           entryId: existing ? existing.entryId : undefined,
-          date: $('mr-date').value, vehicleNo: $('mr-veh').value.trim(),
-          zone: $('mr-zone').value.trim(), amount: $('mr-amt').value || 0,
-          details: $('mr-det').value.trim(), invoiceId: $('mr-bill').value,
+          date: $('mr-date').value, vehicleNo: $('mr-veh').value.trim(), zone: $('mr-zone').value.trim(),
+          amount: $('mr-amt').value || 0, details: $('mr-det').value.trim(), invoiceId: $('mr-bill').value,
           manualApprove: $('mr-approve').checked, warrantyNote: $('mr-wnote').value.trim()
         });
-        if (existing) {
-          const idx = state.repairs.findIndex(x => x.entryId === existing.entryId);
-          if (idx !== -1) state.repairs[idx] = res.repair;
-        } else {
-          state.repairs.push(res.repair);
-        }
-        persistFinCache();
-        closeModal();
-        renderAllFinance();
-        toast(existing ? 'Repair updated.' : 'Repair saved.');
+        if (existing) { const idx = state.repairs.findIndex(x => x.entryId === existing.entryId); if (idx !== -1) state.repairs[idx] = res.repair; }
+        else state.repairs.push(res.repair);
+        persistFinCache(); closeModal(); renderAllFinance(); toast(existing ? 'Repair updated.' : 'Repair saved.');
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
   }
 
   function openBulkBillModal() {
-    const billMap = getBillMap();
-    const openBills = state.invoices.filter(i => !billMap.get(i.invoiceId)?.locked);
+    const billMap = getBillMap(), openBills = state.invoices.filter(i => !billMap.get(i.invoiceId)?.locked);
     openModal(`
       <h2>Group ${state.selectedRepairs.size} Repairs into Bill</h2>
       <form id="m-form-bulk">
-        <div class="field">
-          <label>Choose Existing Unpaid Bill</label>
-          <select id="mb-existing">
-            <option value="">— Create a New Bill Below —</option>
-            ${openBills.map(b => `<option value="${esc(b.invoiceId)}">${esc(b.label)}</option>`).join('')}
-          </select>
-        </div>
-        <div id="mb-new-wrap">
-          <div class="field"><label>New Bill Name</label><input type="text" id="mb-label" placeholder="e.g. Dec 2026"></div>
-          <div class="field"><label>Notes (Optional)</label><input type="text" id="mb-notes" placeholder="Optional details"></div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Group Repairs</button>
-        </div>
+        <div class="field"><label>Choose Existing Unpaid Bill</label><select id="mb-existing"><option value="">— Create a New Bill Below —</option>${openBills.map(b => `<option value="${esc(b.invoiceId)}">${esc(b.label)}</option>`).join('')}</select></div>
+        <div id="mb-new-wrap"><div class="field"><label>New Bill Name</label><input type="text" id="mb-label" placeholder="e.g. Dec 2026"></div><div class="field"><label>Notes (Optional)</label><input type="text" id="mb-notes" placeholder="Optional details"></div></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="m-save">Group Repairs</button></div>
       </form>
     `);
-    $('mb-existing').onchange = () => { $('mb-new-wrap').classList.toggle('hidden', Boolean($('mb-existing').value)); };
+    $('mb-existing').onchange = () => $('mb-new-wrap').classList.toggle('hidden', Boolean($('mb-existing').value));
     $('m-cancel').onclick = closeModal;
     $('m-form-bulk').onsubmit = async (e) => {
       e.preventDefault();
@@ -1750,17 +1000,11 @@
       if (!invId && !newLabel) { toast('Select a bill or enter a new bill name.', true); return; }
       $('m-save').disabled = true;
       try {
-        const res = await api('assignInvoiceBulk', {
-          entryIds: Array.from(state.selectedRepairs), invoiceId: invId, newLabel, notes: $('mb-notes').value.trim()
-        });
+        const res = await api('assignInvoiceBulk', { entryIds: Array.from(state.selectedRepairs), invoiceId: invId, newLabel, notes: $('mb-notes').value.trim() });
         if (res.invoice) state.invoices.push(res.invoice);
         const upd = new Set(res.updatedIds || []);
         state.repairs.forEach(r => { if (upd.has(r.entryId)) r.invoiceId = res.invoiceId; });
-        state.selectedRepairs.clear();
-        persistFinCache();
-        closeModal();
-        renderAllFinance();
-        toast('Repairs grouped into bill.');
+        state.selectedRepairs.clear(); persistFinCache(); closeModal(); renderAllFinance(); toast('Repairs grouped into bill.');
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
   }
@@ -1771,35 +1015,23 @@
       <form id="m-form-bill">
         <div class="field"><label>Bill Name</label><input type="text" id="mi-lbl" required placeholder="e.g. Dec 2026"></div>
         <div class="field"><label>Notes (Optional)</label><textarea id="mi-notes"></textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Create Bill</button>
-        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="m-save">Create Bill</button></div>
       </form>
     `);
     $('m-cancel').onclick = closeModal;
     $('m-form-bill').onsubmit = async (e) => {
-      e.preventDefault();
-      $('m-save').disabled = true;
+      e.preventDefault(); $('m-save').disabled = true;
       try {
         const res = await api('createInvoice', { label: $('mi-lbl').value.trim(), notes: $('mi-notes').value.trim() });
-        state.invoices.push(res.invoice);
-        persistFinCache();
-        closeModal();
-        renderAllFinance();
-        toast('Bill created.');
+        state.invoices.push(res.invoice); persistFinCache(); closeModal(); renderAllFinance(); toast('Bill created.');
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
   }
 
   function openPaymentModal(prefillInvId = '', prefillAmt = '') {
-    const payableBills = buildBillSummaries()
-      .filter(b => b.balance > 0 && b.billed > 0)
-      .sort((a, b) => (a.latestDate || '').localeCompare(b.latestDate || ''));
+    const payableBills = buildBillSummaries().filter(b => b.balance > 0 && b.billed > 0).sort((a, b) => (a.latestDate || '').localeCompare(b.latestDate || ''));
     if (payableBills.length === 0) { toast('No bills with a pending balance.', true); return; }
-
-    const defaultChecked = prefillInvId && payableBills.some(b => b.invoiceId === prefillInvId)
-      ? prefillInvId : payableBills[0].invoiceId;
+    const defaultChecked = prefillInvId && payableBills.some(b => b.invoiceId === prefillInvId) ? prefillInvId : payableBills[0].invoiceId;
     const defaultAmt = prefillAmt || payableBills.find(b => b.invoiceId === defaultChecked)?.balance || '';
 
     openModal(`
@@ -1807,33 +1039,17 @@
       <div class="msg-box msg-warn">Once recorded, payments and linked repairs are <strong>finalized</strong>. Tick 2+ bills if one payment clears multiple bills.</div>
       <form id="m-form-pay">
         <div class="field" style="margin-bottom:0.4rem;"><label>Select Bill(s) — Oldest Cleared First</label></div>
-        <div class="split-list" id="mp-bill-list">
-          ${payableBills.map(b => `
-            <label class="split-item">
-              <span style="display:flex;align-items:center;gap:0.55rem;">
-                <input type="checkbox" class="mp-bill-chk" value="${esc(b.invoiceId)}" data-bal="${b.balance}" data-lbl="${esc(b.label)}" ${b.invoiceId === defaultChecked ? 'checked' : ''}>
-                <span><strong>${esc(b.label)}</strong> <span class="badge badge-${b.status.toLowerCase()}">${esc(b.status)}</span></span>
-              </span>
-              <strong style="color:var(--warn);white-space:nowrap;">Due: ${fmtNum(b.balance)}</strong>
-            </label>
-          `).join('')}
-        </div>
-
+        <div class="split-list" id="mp-bill-list">${payableBills.map(b => `<label class="split-item"><span style="display:flex;align-items:center;gap:0.55rem;"><input type="checkbox" class="mp-bill-chk" value="${esc(b.invoiceId)}" data-bal="${b.balance}" data-lbl="${esc(b.label)}" ${b.invoiceId === defaultChecked ? 'checked' : ''}><span><strong>${esc(b.label)}</strong> <span class="badge badge-${b.status.toLowerCase()}">${esc(b.status)}</span></span></span><strong style="color:var(--warn);white-space:nowrap;">Due: ${fmtNum(b.balance)}</strong></label>`).join('')}</div>
         <div class="form-grid">
           <div class="field"><label>Payment Date</label><input type="date" id="mp-date" value="${todayIso()}" required></div>
           <div class="field"><label>Total Amount Received</label><input type="number" step="0.01" min="0.01" id="mp-amt" value="${esc(defaultAmt)}" required></div>
         </div>
-
         <div id="mp-split-preview" class="split-preview hidden"></div>
-
         <div class="form-grid">
           <div class="field"><label>Mode</label><input type="text" id="mp-mode" placeholder="Bank / UPI / Cash"></div>
           <div class="field"><label>Remark</label><input type="text" id="mp-rem" placeholder="e.g. Final + partial"></div>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Record Payment</button>
-        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="m-save">Record Payment</button></div>
       </form>
     `);
 
@@ -1841,65 +1057,34 @@
       const chks = Array.from(document.querySelectorAll('.mp-bill-chk:checked'));
       const totalDue = Math.round(chks.reduce((s, c) => s + Number(c.dataset.bal || 0), 0) * 100) / 100;
       const amt = Math.round((Number($('mp-amt').value) || 0) * 100) / 100;
-      let rem = amt;
-      const allocs = [];
+      let rem = amt; const allocs = [];
       for (const c of chks) {
         if (rem <= 0) break;
-        const due = Number(c.dataset.bal || 0);
-        const take = Math.round(Math.min(rem, due) * 100) / 100;
-        if (take > 0) {
-          allocs.push({
-            invoiceId: c.value, label: c.dataset.lbl, amount: take,
-            leftAfter: Math.round((due - take) * 100) / 100
-          });
-          rem = Math.round((rem - take) * 100) / 100;
-        }
+        const due = Number(c.dataset.bal || 0), take = Math.round(Math.min(rem, due) * 100) / 100;
+        if (take > 0) { allocs.push({ invoiceId: c.value, label: c.dataset.lbl, amount: take, leftAfter: Math.round((due - take) * 100) / 100 }); rem = Math.round((rem - take) * 100) / 100; }
       }
-      return { chks, totalDue, amt, allocs, excess: rem };
+      return { chks, totalDue, amt, allocs };
     };
-
-    const renderSplitPreview = (autoFillAmt = false) => {
+    const renderSplitPreview = (autoFill = false) => {
       const chks = Array.from(document.querySelectorAll('.mp-bill-chk:checked'));
       const totalDue = Math.round(chks.reduce((s, c) => s + Number(c.dataset.bal || 0), 0) * 100) / 100;
-      if (autoFillAmt) $('mp-amt').value = totalDue > 0 ? totalDue : '';
-      const sp = computeSplit();
-      const box = $('mp-split-preview');
-
-      if (sp.chks.length === 0) {
-        box.classList.remove('hidden');
-        box.innerHTML = `<span style="color:var(--danger);font-weight:700;">Select at least one bill above.</span>`;
-        $('m-save').disabled = true;
-        return;
-      }
-      if (sp.amt > sp.totalDue + 0.01) {
-        box.classList.remove('hidden');
-        box.innerHTML = `<span style="color:var(--danger);font-weight:700;">Amount (${fmtNum(sp.amt)}) exceeds combined due (${fmtNum(sp.totalDue)}) of selected bills.</span>`;
-        $('m-save').disabled = true;
-        return;
-      }
+      if (autoFill) $('mp-amt').value = totalDue > 0 ? totalDue : '';
+      const sp = computeSplit(), box = $('mp-split-preview');
+      box.classList.remove('hidden');
+      if (sp.chks.length === 0) { box.innerHTML = `<span style="color:var(--danger);font-weight:700;">Select at least one bill above.</span>`; $('m-save').disabled = true; return; }
+      if (sp.amt > sp.totalDue + 0.01) { box.innerHTML = `<span style="color:var(--danger);font-weight:700;">Amount (${fmtNum(sp.amt)}) exceeds combined due (${fmtNum(sp.totalDue)}).</span>`; $('m-save').disabled = true; return; }
       $('m-save').disabled = sp.allocs.length === 0;
       if (sp.chks.length === 1 && sp.allocs.length === 1) {
         const a = sp.allocs[0];
-        box.classList.remove('hidden');
-        box.innerHTML = a.leftAfter <= 0
-          ? `<span style="color:var(--success);font-weight:700;">✓ Clears "${esc(a.label)}" in full (Balance: 0)</span>`
-          : `<span>Partial payment on <strong>${esc(a.label)}</strong> &bull; Remaining balance: <strong>${fmtNum(a.leftAfter)}</strong></span>`;
+        box.innerHTML = a.leftAfter <= 0 ? `<span style="color:var(--success);font-weight:700;">✓ Clears "${esc(a.label)}" in full (Balance: 0)</span>` : `<span>Partial payment on <strong>${esc(a.label)}</strong> • Remaining: <strong>${fmtNum(a.leftAfter)}</strong></span>`;
         return;
       }
-      box.classList.remove('hidden');
-      box.innerHTML = `<div style="font-weight:700;margin-bottom:0.3rem;color:var(--primary);">Auto-Split Allocation (${sp.allocs.length} bill${sp.allocs.length === 1 ? '' : 's'}):</div>` +
-        sp.allocs.map(a => `
-          <div class="split-prev-row">
-            <span><strong>${esc(a.label)}</strong></span>
-            <span><strong>${fmtNum(a.amount)}</strong> ${a.leftAfter <= 0 ? '<span style="color:var(--success);font-weight:700;">(✓ Paid)</span>' : `<span style="color:var(--warn);">(${fmtNum(a.leftAfter)} left)</span>`}</span>
-          </div>
-        `).join('');
+      box.innerHTML = `<div style="font-weight:700;margin-bottom:0.3rem;color:var(--primary);">Auto-Split Allocation (${sp.allocs.length} bills):</div>` +
+        sp.allocs.map(a => `<div class="split-prev-row"><span><strong>${esc(a.label)}</strong></span><span><strong>${fmtNum(a.amount)}</strong> ${a.leftAfter <= 0 ? '<span style="color:var(--success);font-weight:700;">(✓ Paid)</span>' : `<span style="color:var(--warn);">(${fmtNum(a.leftAfter)} left)</span>`}</span></div>`).join('');
     };
-
     $('mp-bill-list').onchange = () => renderSplitPreview(true);
     $('mp-amt').oninput = () => renderSplitPreview(false);
     renderSplitPreview(false);
-
     $('m-cancel').onclick = closeModal;
     $('m-form-pay').onsubmit = async (e) => {
       e.preventDefault();
@@ -1907,17 +1092,10 @@
       if (sp.allocs.length === 0 || sp.amt > sp.totalDue + 0.01) return;
       $('m-save').disabled = true;
       try {
-        const res = await api('addPayment', {
-          date: $('mp-date').value,
-          mode: $('mp-mode').value.trim(),
-          remark: $('mp-rem').value.trim(),
-          allocations: sp.allocs.map(a => ({ invoiceId: a.invoiceId, amount: a.amount }))
-        });
+        const res = await api('addPayment', { date: $('mp-date').value, mode: $('mp-mode').value.trim(), remark: $('mp-rem').value.trim(), allocations: sp.allocs.map(a => ({ invoiceId: a.invoiceId, amount: a.amount })) });
         const added = Array.isArray(res.payments) ? res.payments : (res.payment ? [res.payment] : []);
         added.forEach(p => state.payments.push(p));
-        persistFinCache();
-        closeModal();
-        renderAllFinance();
+        persistFinCache(); closeModal(); renderAllFinance();
         toast(added.length > 1 ? `✓ Payment split across ${added.length} bills.` : '✓ Payment recorded.');
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
@@ -1928,37 +1106,18 @@
     try { renderTeamModal((await api('listUsers')).users || []); }
     catch (err) { closeModal(); toast(err.message, true); }
   }
-
   function renderTeamModal(users) {
     openModal(`
       <h2>Team Users</h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin:-0.5rem 0 0.9rem;">Repairs &amp; Bills are shared; each user has their own private Password Vault.</p>
       <div style="margin-bottom:1rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-        ${users.map(u => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.75rem;border-bottom:1px solid var(--border);font-size:0.86rem;">
-            <div>
-              <strong>${esc(u.displayName)}</strong> <span class="mono" style="color:var(--muted);font-size:0.78rem;">@${esc(u.username)}</span>
-              <div><span class="badge ${u.role === 'admin' ? 'badge-bill' : 'badge-empty'}">${esc(u.role)}</span> ${u.active ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-unpaid">Disabled</span>'}</div>
-            </div>
-            <button class="icon-btn" data-edit-u="${esc(u.username)}" title="Edit User">${ICO.edit}</button>
-          </div>
-        `).join('')}
+        ${users.map(u => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.75rem;border-bottom:1px solid var(--border);font-size:0.86rem;"><div><strong>${esc(u.displayName)}</strong> <span class="mono" style="color:var(--muted);font-size:0.78rem;">@${esc(u.username)}</span><div><span class="badge ${u.role === 'admin' ? 'badge-bill' : 'badge-empty'}">${esc(u.role)}</span> ${u.active ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-unpaid">Disabled</span>'}</div></div><button class="icon-btn" data-edit-u="${esc(u.username)}" title="Edit">${ICO.edit}</button></div>`).join('')}
       </div>
       <form id="m-form-user">
         <strong style="font-size:0.86rem;color:var(--primary);display:block;margin-bottom:0.6rem;">Add or Update User</strong>
-        <div class="form-grid">
-          <div class="field"><label>Username</label><input type="text" id="mu-uname" required placeholder="e.g. rahul"></div>
-          <div class="field"><label>Display Name</label><input type="text" id="mu-name" required placeholder="e.g. Rahul"></div>
-        </div>
-        <div class="form-grid">
-          <div class="field"><label>Role</label><select id="mu-role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div>
-          <div class="field"><label>Status</label><select id="mu-active"><option value="true">Active</option><option value="false">Disabled</option></select></div>
-        </div>
-        <div class="field"><label>Password (min 6 chars; blank to keep existing)</label><div class="pwd-wrap"><input type="password" id="mu-pass" placeholder="Required for new user"><button type="button" class="pwd-eye-btn" data-toggle-input="mu-pass" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Close</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Save User</button>
-        </div>
+        <div class="form-grid"><div class="field"><label>Username</label><input type="text" id="mu-uname" required placeholder="e.g. rahul"></div><div class="field"><label>Display Name</label><input type="text" id="mu-name" required placeholder="e.g. Rahul"></div></div>
+        <div class="form-grid"><div class="field"><label>Role</label><select id="mu-role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div><div class="field"><label>Status</label><select id="mu-active"><option value="true">Active</option><option value="false">Disabled</option></select></div></div>
+        <div class="field"><label>Password (min 6 chars; blank to keep existing)</label><div class="pwd-wrap"><input type="password" id="mu-pass" placeholder="Required for new user"><button type="button" class="pwd-eye-btn" data-toggle-input="mu-pass">${ICO.eye}</button></div></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Close</button><button type="submit" class="btn btn-primary" id="m-save">Save User</button></div>
       </form>
     `);
     $('m-cancel').onclick = closeModal;
@@ -1966,439 +1125,28 @@
       btn.onclick = () => {
         const u = users.find(x => x.username === btn.dataset.editU);
         if (!u) return;
-        $('mu-uname').value = u.username; $('mu-name').value = u.displayName;
-        $('mu-role').value = u.role; $('mu-active').value = String(u.active); $('mu-pass').value = '';
+        $('mu-uname').value = u.username; $('mu-name').value = u.displayName; $('mu-role').value = u.role; $('mu-active').value = String(u.active); $('mu-pass').value = '';
       };
     });
     $('m-form-user').onsubmit = async (e) => {
-      e.preventDefault();
-      $('m-save').disabled = true;
+      e.preventDefault(); $('m-save').disabled = true;
       try {
-        const res = await api('saveUser', {
-          username: $('mu-uname').value.trim(), displayName: $('mu-name').value.trim(),
-          role: $('mu-role').value, active: $('mu-active').value === 'true', password: $('mu-pass').value
-        });
-        toast('User saved.');
-        renderTeamModal(res.users || []);
+        const res = await api('saveUser', { username: $('mu-uname').value.trim(), displayName: $('mu-name').value.trim(), role: $('mu-role').value, active: $('mu-active').value === 'true', password: $('mu-pass').value });
+        toast('User saved.'); renderTeamModal(res.users || []);
       } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
     };
   }
 
-  // =========================================================================
-  // PASSWORD VAULT
-  // =========================================================================
-  async function loadVault() {
-    try {
-      const data = await api('getVaultData');
-      state.vaultLoaded = true;
-      state.vaultSalt = data.config.vaultSalt || '';
-      state.vaultCheck = data.config.vaultCheck || '';
-      state.vaultHint = data.config.vaultHint || '';
-      state.rawVaultEntries = data.passwords || [];
-      renderVaultState();
-      if (state.vaultKey) await decryptAllVaultEntries();
-    } catch (err) { toast(err.message, true); }
-  }
-
-  function renderVaultState() {
-    const hasVault = Boolean(state.vaultSalt && state.vaultCheck);
-    $('vault-init').classList.toggle('hidden', hasVault);
-    $('vault-lock').classList.toggle('hidden', !hasVault || Boolean(state.vaultKey));
-    $('vault-open').classList.toggle('hidden', !hasVault || !state.vaultKey);
-    const hasHint = Boolean(state.vaultHint);
-    $('vault-hint-wrap').classList.toggle('hidden', !hasHint);
-    $('vault-hint-box').classList.add('hidden');
-    $('vault-hint-box').textContent = '';
-    $('btn-toggle-hint').textContent = 'Show Password Hint';
-    if (hasVault && state.vaultKey) renderVaultList();
-  }
-
-  async function decryptAllVaultEntries() {
-    const out = [];
-    for (const item of state.rawVaultEntries) {
-      try {
-        out.push({
-          ...item,
-          username: await decField(item.usernameEnc, state.vaultKey),
-          password: await decField(item.passwordEnc, state.vaultKey),
-          notes: await decField(item.notesEnc, state.vaultKey),
-          decryptError: false
-        });
-      } catch {
-        out.push({ ...item, username: '', password: '', notes: '', decryptError: true });
-      }
-    }
-    state.decryptedVault = out;
-    renderVaultState();
-  }
-
-  function renderVaultList() {
-    const cats = Array.from(new Set(state.decryptedVault.map(x => x.category).filter(Boolean))).sort();
-    const sel = $('v-filter-cat');
-    const prev = sel.value;
-    sel.innerHTML = `<option value="">All Categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-    if (cats.includes(prev)) sel.value = prev;
-
-    const q = $('v-search').value.trim().toLowerCase();
-    const cf = sel.value;
-    const rows = state.decryptedVault.filter(e => {
-      if (cf && e.category !== cf) return false;
-      if (q && !`${e.service} ${e.username} ${e.category} ${e.notes} ${e.url}`.toLowerCase().includes(q)) return false;
-      return true;
-    }).sort((a, b) => a.service.localeCompare(b.service));
-
-    $('vault-list').innerHTML = rows.length ? rows.map(item => {
-      const shown = state.revealedPwdIds.has(item.entryId);
-      const href = safeHref(item.url);
-      let host = '';
-      if (href) { try { host = new URL(href).hostname.replace(/^www\./, ''); } catch {} }
-      const initials = (item.service.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || item.service.slice(0, 2) || 'V').toUpperCase();
-
-      return `
-        <div class="vault-card">
-          <div class="vault-head">
-            <div class="vault-head-left">
-              <div class="vault-avatar" style="${vaultAvatarStyle(item.service)}">${esc(initials)}</div>
-              <div class="vault-title-wrap">
-                <div class="vault-svc" title="${esc(item.service)}">${esc(item.service)}</div>
-                <div class="vault-sub">
-                  ${item.category ? `<span class="badge badge-bill">${esc(item.category)}</span>` : ''}
-                </div>
-              </div>
-            </div>
-            <div class="act-group">
-              ${href ? `<a class="icon-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(host || 'Link')}">${ICO.ext}</a>` : ''}
-              <button class="icon-btn" data-act="edit-pwd" data-id="${esc(item.entryId)}" title="Edit Entry">${ICO.edit}</button>
-              <button class="icon-btn danger" data-act="del-pwd" data-id="${esc(item.entryId)}" title="Delete Entry">${ICO.trash}</button>
-            </div>
-          </div>
-
-          ${item.decryptError ? `<div class="msg-box msg-err" style="margin:0;">Failed to decrypt row.</div>` : `
-            ${item.username ? `
-              <div class="vault-field">
-                <div class="vault-field-main">
-                  <div class="vault-field-lbl">Username / ID</div>
-                  <div class="vault-field-val mono" title="${esc(item.username)}">${esc(item.username)}</div>
-                </div>
-                <button class="icon-btn" data-act="copy-val" data-val="${esc(item.username)}" title="Copy Username">${ICO.copy}</button>
-              </div>` : ''}
-
-            <div class="vault-field">
-              <div class="vault-field-main">
-                <div class="vault-field-lbl">Password</div>
-                <div class="vault-field-val mono ${shown ? 'revealed' : ''}">${shown ? esc(item.password) : '&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;'}</div>
-              </div>
-              <div class="act-group">
-                <button class="icon-btn" data-act="toggle-pwd" data-id="${esc(item.entryId)}" title="${shown ? 'Hide Password' : 'Show Password'}">${shown ? ICO.eyeOff : ICO.eye}</button>
-                <button class="icon-btn" data-act="copy-val" data-val="${esc(item.password)}" title="Copy Password">${ICO.copy}</button>
-              </div>
-            </div>
-
-            ${item.notes ? `<div class="vault-note">${esc(item.notes)}</div>` : ''}
-          `}
-
-          <div class="vault-foot">
-            ${href ? `<a class="vault-url-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(host || item.url)}</a>` : '<span></span>'}
-            <span>Updated ${esc(fmtDate(item.lastUpdated))}</span>
-          </div>
-        </div>
-      `;
-    }).join('') : `<div class="empty" style="grid-column:1/-1;">No passwords saved yet.</div>`;
-  }
-
-  function openPasswordModal(existing = null) {
-    openModal(`
-      <h2>${existing ? 'Edit Password' : 'Add Password'}</h2>
-      <form id="m-form-pwd">
-        <div class="form-grid">
-          <div class="field"><label>Service</label><input type="text" id="mv-svc" value="${esc(existing ? existing.service : '')}" required placeholder="e.g. Google"></div>
-          <div class="field"><label>Category</label><input type="text" id="mv-cat" value="${esc(existing ? existing.category : '')}" placeholder="Personal / Work"></div>
-        </div>
-        <div class="field"><label>Username / Email (Encrypted)</label><input type="text" id="mv-user" value="${esc(existing ? existing.username : '')}"></div>
-        <div class="field">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <label>Password (Encrypted)</label>
-            <button type="button" class="btn-link" id="mv-gen">Generate Strong</button>
-          </div>
-          <div class="pwd-wrap"><input type="password" id="mv-pwd" class="mono" autocomplete="new-password" value="${esc(existing ? existing.password : '')}" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-pwd" title="Show/Hide Password" aria-label="Show/Hide Password">${ICO.eye}</button></div>
-        </div>
-        <div class="field"><label>URL</label><input type="text" id="mv-url" value="${esc(existing ? existing.url : '')}" placeholder="https://mail.google.com"></div>
-        <div class="field"><label>Notes (Encrypted)</label><textarea id="mv-notes">${esc(existing ? existing.notes : '')}</textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Encrypt &amp; Save</button>
-        </div>
-      </form>
-    `);
-    $('m-cancel').onclick = closeModal;
-    $('mv-gen').onclick = () => { $('mv-pwd').value = genPassword(16); };
-    $('m-form-pwd').onsubmit = async (e) => {
-      e.preventDefault();
-      $('m-save').disabled = true;
-      try {
-        const plainUser = $('mv-user').value.trim(), plainPwd = $('mv-pwd').value, plainNotes = $('mv-notes').value.trim();
-        const res = await api('savePassword', {
-          entryId: existing ? existing.entryId : undefined,
-          service: $('mv-svc').value.trim(), category: $('mv-cat').value.trim(), url: $('mv-url').value.trim(),
-          usernameEnc: await encField(plainUser, state.vaultKey),
-          passwordEnc: await encField(plainPwd, state.vaultKey),
-          notesEnc: await encField(plainNotes, state.vaultKey)
-        });
-        const decObj = { ...res.entry, username: plainUser, password: plainPwd, notes: plainNotes, decryptError: false };
-        if (existing) {
-          const i1 = state.rawVaultEntries.findIndex(x => x.entryId === existing.entryId);
-          if (i1 !== -1) state.rawVaultEntries[i1] = res.entry;
-          const i2 = state.decryptedVault.findIndex(x => x.entryId === existing.entryId);
-          if (i2 !== -1) state.decryptedVault[i2] = decObj;
-        } else {
-          state.rawVaultEntries.push(res.entry);
-          state.decryptedVault.push(decObj);
-        }
-        closeModal();
-        renderVaultList();
-        toast('Encrypted & saved.');
-      } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
-    };
-  }
-
-  // =========================================================================
-  // EVENT WIRING
-  // =========================================================================
-  $('btn-save-url').onclick = async () => {
-    const raw = $('setup-url').value.trim();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(raw)) {
-      showMsg($('setup-err'), 'URL must start with https://script.google.com/macros/s/ and end with /exec');
-      return;
-    }
-    $('btn-save-url').disabled = true;
-    showMsg($('setup-err'), '');
-    try {
-      await api('ping', {}, raw);
-      const changed = raw !== state.backendUrl;
-      state.backendUrl = raw;
-      localStorage.setItem(URL_KEY, raw);
-      toast('Backend connected!');
-      if (changed) doLocalLogout();
-      else showView(state.token ? 'app' : 'landing');
-    } catch (err) { showMsg($('setup-err'), err.message); }
-    finally { $('btn-save-url').disabled = false; }
-  };
-
-  $('btn-cancel-url').onclick = () => showView(state.token ? 'app' : 'landing');
-  $('btn-change-url-pub').onclick = () => showView('setup');
-  $('seg-check').onclick = () => setLandingTab('check');
-  $('seg-login').onclick = () => setLandingTab('login');
-
-  $('form-pub-check').onsubmit = async (e) => {
-    e.preventDefault();
-    const v = $('pub-veh').value.trim();
-    if (!v) return;
-    $('btn-pub-check').disabled = true;
-    $('pub-check-out').innerHTML = `<div class="empty" style="padding:1rem;">Checking records...</div>`;
-    try { $('pub-check-out').innerHTML = renderWarrantyHtml(await api('checkVehicle', { vehicleNo: v })); }
-    catch (err) { $('pub-check-out').innerHTML = `<div class="msg-box msg-err" style="margin-top:0.85rem;">${esc(err.message)}</div>`; }
-    finally { $('btn-pub-check').disabled = false; }
-  };
-
-  $('form-in-check').onsubmit = (e) => {
-    e.preventDefault();
-    const v = $('in-veh').value.trim();
-    if (v) $('in-check-out').innerHTML = renderWarrantyHtml(checkVehicleLocal(v));
-  };
-
-  $('form-login').onsubmit = async (e) => {
-    e.preventDefault();
-    $('btn-login').disabled = true;
-    showMsg($('login-err'), '');
-    try {
-      const data = await api('login', { username: $('login-user').value.trim(), password: $('login-pass').value });
-      state.token = data.token; state.user = data.user;
-      sessionStorage.setItem(TOKEN_KEY, data.token); sessionStorage.setItem(USER_KEY, JSON.stringify(data.user));
-      $('login-pass').value = '';
-      showView('app');
-      switchTab('repairs');
-      await loadFinance(true);
-    } catch (err) { showMsg($('login-err'), err.message); }
-    finally { $('btn-login').disabled = false; }
-  };
-
-  $('btn-settings').onclick = () => {
-    openModal(`
-      <h2>Backend Connection</h2>
-      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">This device is connected to your Apps Script backend. Changing the URL signs you out.</p>
-      <div class="modal-actions" style="justify-content:space-between;">
-        <button class="btn btn-danger btn-sm" id="m-clear-url">Disconnect</button>
-        <div class="toolbar-group" style="width:auto;">
-          <button class="btn btn-secondary" id="m-cancel">Close</button>
-          <button class="btn btn-primary" id="m-change-url">Enter New URL</button>
-        </div>
-      </div>
-    `);
-    $('m-cancel').onclick = closeModal;
-    $('m-change-url').onclick = () => { closeModal(); showView('setup'); };
-    $('m-clear-url').onclick = () => {
-      if (!confirm('Remove saved Backend URL from this device?')) return;
-      localStorage.removeItem(URL_KEY); state.backendUrl = ''; closeModal(); doLocalLogout();
-    };
-  };
-
-  $('btn-team').onclick = openTeamModal;
-  $('btn-my-pass').onclick = openMyPasswordModal;
-  $('hdr-user').onclick = openMyPasswordModal;
-  $('btn-v-security').onclick = openVaultSecurityModal;
-  $('btn-toggle-hint').onclick = () => {
-    const box = $('vault-hint-box');
-    const showing = !box.classList.contains('hidden');
-    if (showing) {
-      box.classList.add('hidden');
-      $('btn-toggle-hint').textContent = 'Show Password Hint';
-    } else {
-      box.textContent = 'Hint: ' + state.vaultHint;
-      box.classList.remove('hidden');
-      $('btn-toggle-hint').textContent = 'Hide Password Hint';
-    }
-  };
-  $('btn-logout').onclick = async () => { try { await api('logout'); } catch {} doLocalLogout(); };
-  $('btn-refresh').onclick = async () => {
-    const btn = $('btn-refresh');
-    btn.disabled = true; btn.classList.add('spinning');
-    try {
-      if (state.activeTab === 'vault') { await loadVault(); toast('Vault synced.'); }
-      else { if (await loadFinance(true)) toast('Synced from Google Sheet.'); }
-    } finally { btn.disabled = false; btn.classList.remove('spinning'); }
-  };
-
-  document.querySelectorAll('.nav-tab, .bnav-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
-
-  // Synced Date Filter events (Repairs & Bills)
-  const onPresetChange = (val) => { state.datePreset = val; state.repLimit = PAGE_SIZE; renderAllFinance(); };
-  $('rep-date-preset').onchange = (e) => onPresetChange(e.target.value);
-  $('bill-date-preset').onchange = (e) => onPresetChange(e.target.value);
-  const onFromChange = (val) => { state.dateFrom = val; state.repLimit = PAGE_SIZE; renderAllFinance(); };
-  const onToChange = (val) => { state.dateTo = val; state.repLimit = PAGE_SIZE; renderAllFinance(); };
-  $('rep-date-from').onchange = (e) => onFromChange(e.target.value);
-  $('bill-date-from').onchange = (e) => onFromChange(e.target.value);
-  $('rep-date-to').onchange = (e) => onToChange(e.target.value);
-  $('bill-date-to').onchange = (e) => onToChange(e.target.value);
-
-  // Status Dropdown changes
-  $('rep-status-select').onchange = (e) => {
-    state.repStatus = e.target.value;
-    state.repLimit = PAGE_SIZE;
-    renderAllFinance();
-  };
-  $('bill-status-select').onchange = (e) => {
-    state.billStatus = e.target.value;
-    renderAllFinance();
-  };
-
-  // Repairs events
-  $('btn-add-repair').onclick = () => openRepairModal();
-  $('fab-add-repair').onclick = () => openRepairModal();
-  $('btn-bulk-assign').onclick = openBulkBillModal;
-  $('btn-bulk-clear').onclick = () => { state.selectedRepairs.clear(); renderAllFinance(); };
-  $('rep-search').oninput = () => { state.repLimit = PAGE_SIZE; renderAllFinance(); };
-  $('rep-filter-bill').onchange = () => { state.repLimit = PAGE_SIZE; renderAllFinance(); };
-  $('rep-select-all').onchange = (e) => {
-    document.querySelectorAll('.rep-chk').forEach(c => {
-      c.checked = e.target.checked;
-      if (e.target.checked) state.selectedRepairs.add(c.dataset.id);
-      else state.selectedRepairs.delete(c.dataset.id);
-    });
-    updateBulkBar();
-  };
-  $('tab-repairs').addEventListener('change', (e) => {
-    if (!e.target.classList.contains('rep-chk')) return;
-    if (e.target.checked) state.selectedRepairs.add(e.target.dataset.id);
-    else state.selectedRepairs.delete(e.target.dataset.id);
-    updateBulkBar();
-  });
-  $('tab-repairs').addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    const { act, id } = btn.dataset;
-    const repair = state.repairs.find(x => x.entryId === id);
-    if (!repair) return;
-
-    if (act === 'edit-repair') openRepairModal(repair);
-    else if (act === 'rev-approve') {
-      const conf = getConflictMap(getBillMap()).get(id) || { prevDate: '', prevDetails: '' };
-      openApproveConflictModal(repair, conf);
-    } else if (act === 'rev-free') {
-      if (!confirm(`Mark Vehicle ${repair.vehicleNo} repair as ₹0 (Under 3-Month Warranty)?`)) return;
-      btn.disabled = true;
-      try {
-        const res = await api('reviewWarranty', { entryId: id, decision: 'warranty' });
-        const idx = state.repairs.findIndex(x => x.entryId === id);
-        if (idx !== -1) state.repairs[idx] = res.repair;
-        persistFinCache();
-        renderAllFinance();
-        toast('Marked as ₹0 Warranty.');
-      } catch (err) { toast(err.message, true); btn.disabled = false; }
-    } else if (act === 'del-repair') {
-      if (!confirm('Delete this repair entry?')) return;
-      btn.disabled = true;
-      try {
-        await api('deleteRepair', { entryId: id });
-        state.repairs = state.repairs.filter(x => x.entryId !== id);
-        persistFinCache();
-        renderAllFinance();
-        toast('Repair deleted.');
-      } catch (err) { toast(err.message, true); btn.disabled = false; }
-    }
-  });
-
-  // Bills events
-  $('btn-add-bill').onclick = openNewBillModal;
-  $('btn-add-payment').onclick = () => openPaymentModal();
-  $('pay-search').oninput = () => renderAllFinance();
-  $('tab-bills').addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    const { act, id, bal } = btn.dataset;
-    try {
-      if (act === 'pay-bill') openPaymentModal(id, bal);
-      else if (act === 'copy-bill') {
-        const b = getBillMap().get(id);
-        if (b) copyText(buildBillShareText(b), 'Bill summary copied!');
-      } else if (act === 'toggle-bill') {
-        if (state.expandedBills.has(id)) state.expandedBills.delete(id);
-        else state.expandedBills.add(id);
-        renderAllFinance();
-      } else if (act === 'unlink-rep') {
-        btn.disabled = true;
-        await api('assignInvoiceBulk', { invoiceId: '', entryIds: [id] });
-        const r = state.repairs.find(x => x.entryId === id);
-        if (r) r.invoiceId = '';
-        persistFinCache();
-        renderAllFinance();
-        toast('Repair unlinked.');
-      } else if (act === 'del-bill') {
-        if (!confirm('Delete this empty unpaid bill?')) return;
-        btn.disabled = true;
-        await api('deleteInvoice', { invoiceId: id });
-        state.invoices = state.invoices.filter(x => x.invoiceId !== id);
-        persistFinCache();
-        renderAllFinance();
-        toast('Bill deleted.');
-      }
-    } catch (err) { toast(err.message, true); btn.disabled = false; }
-  });
-
-  // Vault events
   function openMyPasswordModal() {
     openModal(`
       <h2>Change My Login Password</h2>
-      <p style="font-size:0.83rem;color:var(--muted);margin:-0.5rem 0 0.9rem;">Updating sign-in password for <strong>@${esc(state.user?.username)}</strong>. Your Vault Master Password is not affected.</p>
+      <p style="font-size:0.83rem;color:var(--muted);margin:-0.5rem 0 0.9rem;">Updating sign-in password for <strong>@${esc(state.user?.username)}</strong>.</p>
       <div id="mpw-err" class="msg-box msg-err hidden"></div>
       <form id="m-form-mypw">
-        <div class="field"><label>Current Password</label><div class="pwd-wrap"><input type="password" id="mpw-curr" autocomplete="current-password" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-curr" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="field"><label>New Password (min 6 chars)</label><div class="pwd-wrap"><input type="password" id="mpw-n1" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n1" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="field"><label>Confirm New Password</label><div class="pwd-wrap"><input type="password" id="mpw-n2" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n2" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="m-save">Update Password</button>
-        </div>
+        <div class="field"><label>Current Password</label><div class="pwd-wrap"><input type="password" id="mpw-curr" autocomplete="current-password" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-curr">${ICO.eye}</button></div></div>
+        <div class="field"><label>New Password (min 6 chars)</label><div class="pwd-wrap"><input type="password" id="mpw-n1" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n1">${ICO.eye}</button></div></div>
+        <div class="field"><label>Confirm New Password</label><div class="pwd-wrap"><input type="password" id="mpw-n2" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n2">${ICO.eye}</button></div></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="m-save">Update Password</button></div>
       </form>
     `);
     $('m-cancel').onclick = closeModal;
@@ -2406,195 +1154,106 @@
       e.preventDefault();
       const curr = $('mpw-curr').value, n1 = $('mpw-n1').value, n2 = $('mpw-n2').value;
       if (n1 !== n2) { showMsg($('mpw-err'), 'New passwords do not match.'); return; }
-      $('m-save').disabled = true;
-      showMsg($('mpw-err'), '');
-      try {
-        await api('changeMyPassword', { currentPassword: curr, newPassword: n1 });
-        closeModal();
-        toast('Login password updated!');
-      } catch (err) { showMsg($('mpw-err'), err.message); $('m-save').disabled = false; }
+      $('m-save').disabled = true; showMsg($('mpw-err'), '');
+      try { await api('changeMyPassword', { currentPassword: curr, newPassword: n1 }); closeModal(); toast('Login password updated!'); }
+      catch (err) { showMsg($('mpw-err'), err.message); $('m-save').disabled = false; }
     };
   }
 
-  function openVaultSecurityModal() {
-    openModal(`
-      <h2>Vault Password &amp; Hint</h2>
-      <div id="vsec-err" class="msg-box msg-err hidden"></div>
-
-      <form id="m-form-vhint" style="padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border);">
-        <div class="field" style="margin-bottom:0.6rem;">
-          <label>Master Password Hint (Optional)</label>
-          <input type="text" id="mv-sec-hint" maxlength="140" value="${esc(state.vaultHint)}" placeholder="e.g. First bike + college hostel (leave blank to remove)">
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span style="font-size:0.75rem;color:var(--muted);">Stored unencrypted so it can be shown before unlock.</span>
-          <button type="submit" class="btn btn-secondary btn-sm" id="btn-save-vhint">Save Hint</button>
-        </div>
-      </form>
-
-      <form id="m-form-vpass">
-        <strong style="display:block;font-size:0.9rem;color:var(--primary);margin-bottom:0.3rem;">Change Vault Master Password</strong>
-        <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.85rem;">Re-encrypts all your vault entries in this browser with a fresh salt and saves them atomically.</p>
-        <div class="field"><label>Current Master Password</label><div class="pwd-wrap"><input type="password" id="mv-curr" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-curr" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="field"><label>New Master Password (min 8 chars)</label><div class="pwd-wrap"><input type="password" id="mv-n1" minlength="8" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-n1" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="field"><label>Confirm New Master Password</label><div class="pwd-wrap"><input type="password" id="mv-n2" minlength="8" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-n2" title="Show/Hide Password">${ICO.eye}</button></div></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="m-cancel">Close</button>
-          <button type="submit" class="btn btn-primary" id="m-save-vpwd">Re-Encrypt &amp; Change</button>
-        </div>
-      </form>
-    `);
-    $('m-cancel').onclick = closeModal;
-
-    $('m-form-vhint').onsubmit = async (e) => {
-      e.preventDefault();
-      $('btn-save-vhint').disabled = true;
-      showMsg($('vsec-err'), '');
-      try {
-        const res = await api('updateVaultHint', { vaultHint: $('mv-sec-hint').value.trim() });
-        state.vaultHint = res.vaultHint || '';
-        toast(state.vaultHint ? 'Password hint saved.' : 'Password hint cleared.');
-      } catch (err) { showMsg($('vsec-err'), err.message); }
-      finally { $('btn-save-vhint').disabled = false; }
-    };
-
-    $('m-form-vpass').onsubmit = async (e) => {
-      e.preventDefault();
-      const curr = $('mv-curr').value, n1 = $('mv-n1').value, n2 = $('mv-n2').value;
-      if (n1 !== n2) { showMsg($('vsec-err'), 'New Master Passwords do not match.'); return; }
-      if (n1 === curr) { showMsg($('vsec-err'), 'New Master Password must be different.'); return; }
-      $('m-save-vpwd').disabled = true;
-      $('m-save-vpwd').textContent = 'Re-encrypting...';
-      showMsg($('vsec-err'), '');
-      try {
-        // 1. Verify current Master Password locally
-        const oldKey = await deriveKey(curr, state.vaultSalt);
-        try {
-          if (await decField(state.vaultCheck, oldKey) !== VAULT_SENTINEL) throw new Error('bad');
-        } catch { throw new Error('Current Master Password is incorrect.'); }
-
-        // 2. Fetch freshest rows so nothing from another device is missed
-        const fresh = await api('getVaultData');
-        const freshList = fresh.passwords || [];
-        const plains = [];
-        for (const item of freshList) {
-          try {
-            plains.push({
-              ...item,
-              username: await decField(item.usernameEnc, oldKey),
-              password: await decField(item.passwordEnc, oldKey),
-              notes: await decField(item.notesEnc, oldKey)
-            });
-          } catch {
-            throw new Error(`Could not decrypt "${item.service}". Aborted safely without changing anything.`);
-          }
-        }
-
-        // 3. Derive brand-new salt & key and re-encrypt every owned entry
-        const newSalt = makeSalt();
-        const newKey = await deriveKey(n1, newSalt);
-        const newCheck = await encField(VAULT_SENTINEL, newKey);
-        const reEncrypted = [];
-        const newRaw = [];
-        const newDec = [];
-        for (const p of plains) {
-          const usernameEnc = await encField(p.username, newKey);
-          const passwordEnc = await encField(p.password, newKey);
-          const notesEnc = await encField(p.notes, newKey);
-          reEncrypted.push({ entryId: p.entryId, usernameEnc, passwordEnc, notesEnc });
-          newRaw.push({ ...p, usernameEnc, passwordEnc, notesEnc });
-          newDec.push({ ...p, usernameEnc, passwordEnc, notesEnc, decryptError: false });
-        }
-
-        // 4. Atomic backend commit
-        const hint = $('mv-sec-hint').value.trim();
-        const res = await api('changeVaultPassword', {
-          vaultSalt: newSalt, vaultCheck: newCheck, vaultHint: hint, entries: reEncrypted
-        });
-
-        state.vaultSalt = newSalt;
-        state.vaultCheck = newCheck;
-        state.vaultKey = newKey;
-        state.vaultHint = res.vaultHint || '';
-        state.rawVaultEntries = newRaw.map(x => ({ ...x, lastUpdated: res.updatedAt || x.lastUpdated }));
-        state.decryptedVault = newDec.map(x => ({ ...x, lastUpdated: res.updatedAt || x.lastUpdated }));
-        closeModal();
-        renderVaultList();
-        toast(`Vault password changed (${res.updatedCount} entries re-encrypted).`);
-      } catch (err) {
-        showMsg($('vsec-err'), err.message);
-        $('m-save-vpwd').disabled = false;
-        $('m-save-vpwd').textContent = 'Re-Encrypt & Change';
-      }
-    };
-  }
-
-  $('form-vault-init').onsubmit = async (e) => {
+  // =========================================================================
+  // EVENTS & BOOT
+  // =========================================================================
+  $('seg-check').onclick = () => setLandingTab('check');
+  $('seg-login').onclick = () => setLandingTab('login');
+  $('form-pub-check').onsubmit = async (e) => {
     e.preventDefault();
-    const p1 = $('v-init-p1').value, p2 = $('v-init-p2').value;
-    const hint = $('v-init-hint').value.trim();
-    if (p1 !== p2) { showMsg($('vault-init-err'), 'Passwords do not match.'); return; }
-    $('btn-v-init').disabled = true;
-    showMsg($('vault-init-err'), '');
+    const v = $('pub-veh').value.trim(); if (!v) return;
+    $('btn-pub-check').disabled = true; $('pub-check-out').innerHTML = `<div class="empty" style="padding:1rem;">Checking records...</div>`;
+    try { $('pub-check-out').innerHTML = renderWarrantyHtml(await api('checkVehicle', { vehicleNo: v })); }
+    catch (err) { $('pub-check-out').innerHTML = `<div class="msg-box msg-err" style="margin-top:0.85rem;">${esc(err.message)}</div>`; }
+    finally { $('btn-pub-check').disabled = false; }
+  };
+  $('form-in-check').onsubmit = (e) => { e.preventDefault(); const v = $('in-veh').value.trim(); if (v) $('in-check-out').innerHTML = renderWarrantyHtml(checkVehicleLocal(v)); };
+  $('form-login').onsubmit = async (e) => {
+    e.preventDefault(); $('btn-login').disabled = true; showMsg($('login-err'), '');
     try {
-      const salt = makeSalt(), key = await deriveKey(p1, salt), check = await encField(VAULT_SENTINEL, key);
-      await api('initVault', { vaultSalt: salt, vaultCheck: check, vaultHint: hint });
-      state.vaultSalt = salt; state.vaultCheck = check; state.vaultKey = key; state.vaultHint = hint;
-      $('v-init-p1').value = ''; $('v-init-p2').value = ''; $('v-init-hint').value = '';
-      toast('Private vault ready!');
-      await decryptAllVaultEntries();
-    } catch (err) { showMsg($('vault-init-err'), err.message); }
-    finally { $('btn-v-init').disabled = false; }
+      const data = await api('login', { username: $('login-user').value.trim(), password: $('login-pass').value });
+      state.token = data.token; state.user = data.user;
+      sessionStorage.setItem(TOKEN_KEY, data.token); sessionStorage.setItem(USER_KEY, JSON.stringify(data.user));
+      $('login-pass').value = ''; showView('app'); switchTab('repairs'); await loadFinance(true);
+    } catch (err) { showMsg($('login-err'), err.message); }
+    finally { $('btn-login').disabled = false; }
   };
 
-  $('form-vault-unlock').onsubmit = async (e) => {
-    e.preventDefault();
-    $('btn-v-unlock').disabled = true;
-    showMsg($('vault-lock-err'), '');
-    try {
-      const key = await deriveKey($('v-unlock-pass').value, state.vaultSalt);
-      if (await decField(state.vaultCheck, key) !== VAULT_SENTINEL) throw new Error('Wrong Master Password.');
-      state.vaultKey = key; $('v-unlock-pass').value = '';
-      await decryptAllVaultEntries();
-    } catch (err) { showMsg($('vault-lock-err'), err.name === 'OperationError' ? 'Wrong Master Password.' : err.message); }
-    finally { $('btn-v-unlock').disabled = false; }
+  $('btn-team').onclick = openTeamModal;
+  $('btn-my-pass').onclick = openMyPasswordModal;
+  $('hdr-user').onclick = openMyPasswordModal;
+  $('btn-logout').onclick = async () => { try { await api('logout'); } catch {} doLocalLogout(); };
+  $('btn-refresh').onclick = async () => {
+    const btn = $('btn-refresh'); btn.disabled = true; btn.classList.add('spinning');
+    try { if (await loadFinance(true)) toast('Synced from Google Sheet.'); }
+    finally { btn.disabled = false; btn.classList.remove('spinning'); }
   };
 
-  $('btn-v-lock').onclick = () => { state.vaultKey = null; state.decryptedVault = []; state.revealedPwdIds.clear(); renderVaultState(); };
-  $('btn-add-pwd').onclick = () => openPasswordModal();
-  $('v-search').oninput = renderVaultList;
-  $('v-filter-cat').onchange = renderVaultList;
-  $('vault-list').addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    const { act, id, val } = btn.dataset;
-    if (act === 'copy-val') copyText(val);
-    else if (act === 'toggle-pwd') {
-      if (state.revealedPwdIds.has(id)) state.revealedPwdIds.delete(id);
-      else state.revealedPwdIds.add(id);
-      renderVaultList();
-    } else if (act === 'edit-pwd') {
-      const entry = state.decryptedVault.find(x => x.entryId === id);
-      if (entry) openPasswordModal(entry);
-    } else if (act === 'del-pwd') {
-      if (!confirm('Delete this password entry?')) return;
+  document.querySelectorAll('.nav-tab, .bnav-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+  const onPresetChange = (val) => { state.datePreset = val; state.repLimit = PAGE_SIZE; renderAllFinance(); };
+  $('rep-date-preset').onchange = (e) => onPresetChange(e.target.value);
+  $('bill-date-preset').onchange = (e) => onPresetChange(e.target.value);
+  $('rep-date-from').onchange = $('bill-date-from').onchange = (e) => { state.dateFrom = e.target.value; state.repLimit = PAGE_SIZE; renderAllFinance(); };
+  $('rep-date-to').onchange = $('bill-date-to').onchange = (e) => { state.dateTo = e.target.value; state.repLimit = PAGE_SIZE; renderAllFinance(); };
+  $('rep-status-select').onchange = (e) => { state.repStatus = e.target.value; state.repLimit = PAGE_SIZE; renderAllFinance(); };
+  $('bill-status-select').onchange = (e) => { state.billStatus = e.target.value; renderAllFinance(); };
+
+  $('btn-add-repair').onclick = $('fab-add-repair').onclick = () => openRepairModal();
+  $('btn-bulk-assign').onclick = openBulkBillModal;
+  $('btn-bulk-clear').onclick = () => { state.selectedRepairs.clear(); renderAllFinance(); };
+  $('rep-search').oninput = $('rep-filter-bill').onchange = () => { state.repLimit = PAGE_SIZE; renderAllFinance(); };
+  $('rep-select-all').onchange = (e) => {
+    document.querySelectorAll('.rep-chk').forEach(c => { c.checked = e.target.checked; if (e.target.checked) state.selectedRepairs.add(c.dataset.id); else state.selectedRepairs.delete(c.dataset.id); });
+    updateBulkBar();
+  };
+  $('tab-repairs').addEventListener('change', (e) => {
+    if (!e.target.classList.contains('rep-chk')) return;
+    if (e.target.checked) state.selectedRepairs.add(e.target.dataset.id); else state.selectedRepairs.delete(e.target.dataset.id);
+    updateBulkBar();
+  });
+  $('tab-repairs').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]'); if (!btn) return;
+    const { act, id } = btn.dataset, repair = state.repairs.find(x => x.entryId === id); if (!repair) return;
+    if (act === 'edit-repair') openRepairModal(repair);
+    else if (act === 'rev-approve') openApproveConflictModal(repair, getConflictMap(getBillMap()).get(id) || { prevDate: '', prevDetails: '' });
+    else if (act === 'rev-free') {
+      if (!confirm(`Mark Vehicle ${repair.vehicleNo} repair as ₹0 (Under 3-Month Warranty)?`)) return;
       btn.disabled = true;
-      try {
-        await api('deletePassword', { entryId: id });
-        state.rawVaultEntries = state.rawVaultEntries.filter(x => x.entryId !== id);
-        state.decryptedVault = state.decryptedVault.filter(x => x.entryId !== id);
-        renderVaultList();
-        toast('Password deleted.');
-      } catch (err) { toast(err.message, true); btn.disabled = false; }
+      try { const res = await api('reviewWarranty', { entryId: id, decision: 'warranty' }); const idx = state.repairs.findIndex(x => x.entryId === id); if (idx !== -1) state.repairs[idx] = res.repair; persistFinCache(); renderAllFinance(); toast('Marked as ₹0 Warranty.'); }
+      catch (err) { toast(err.message, true); btn.disabled = false; }
+    } else if (act === 'del-repair') {
+      if (!confirm('Delete this repair entry?')) return;
+      btn.disabled = true;
+      try { await api('deleteRepair', { entryId: id }); state.repairs = state.repairs.filter(x => x.entryId !== id); persistFinCache(); renderAllFinance(); toast('Repair deleted.'); }
+      catch (err) { toast(err.message, true); btn.disabled = false; }
     }
   });
 
-  // =========================================================================
-  // BOOT
-  // =========================================================================
-  if (!state.backendUrl) {
-    showView('setup');
-  } else if (!state.token || !state.user) {
+  $('btn-add-bill').onclick = openNewBillModal;
+  $('btn-add-payment').onclick = () => openPaymentModal();
+  $('pay-search').oninput = () => renderAllFinance();
+  $('tab-bills').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]'); if (!btn) return;
+    const { act, id, bal } = btn.dataset;
+    try {
+      if (act === 'pay-bill') openPaymentModal(id, bal);
+      else if (act === 'copy-bill') { const b = getBillMap().get(id); if (b) copyText(buildBillShareText(b), 'Bill summary copied!'); }
+      else if (act === 'toggle-bill') { if (state.expandedBills.has(id)) state.expandedBills.delete(id); else state.expandedBills.add(id); renderAllFinance(); }
+      else if (act === 'unlink-rep') { btn.disabled = true; await api('assignInvoiceBulk', { invoiceId: '', entryIds: [id] }); const r = state.repairs.find(x => x.entryId === id); if (r) r.invoiceId = ''; persistFinCache(); renderAllFinance(); toast('Repair unlinked.'); }
+      else if (act === 'del-bill') { if (!confirm('Delete this empty unpaid bill?')) return; btn.disabled = true; await api('deleteInvoice', { invoiceId: id }); state.invoices = state.invoices.filter(x => x.invoiceId !== id); persistFinCache(); renderAllFinance(); toast('Bill deleted.'); }
+    } catch (err) { toast(err.message, true); btn.disabled = false; }
+  });
+
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(BACKEND_URL)) {
+    showMsg($('config-warn'), 'Setup needed: Paste your Vehicle Apps Script /exec URL into BACKEND_URL inside index.html.');
+  }
+  if (!state.token || !state.user) {
     showView('landing');
     setLandingTab('check');
   } else {
