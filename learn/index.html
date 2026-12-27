@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dynamic Master Reference &amp; Practice Suite</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (100% Self-Contained, Zero External CSS)
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+
+      /* Topic Accents */
+      --square-color: #1e3a8a;
+      --square-soft: #eff6ff;
+      --cube-color: #c2410c;
+      --cube-soft: #fff7ed;
+      --table-color: #2f3e46;
+      --table-soft: #f1f5f9;
+      --fraction-color: #0d9488;
+      --fraction-soft: #f0fdfa;
+      --power-color: #7c3aed;
+      --power-soft: #f5f3ff;
+      --alphabet-color: #db2777;
+      --alphabet-soft: #fdf2f8;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.16);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+
+      --square-color: #60a5fa;
+      --square-soft: rgba(59, 130, 246, 0.16);
+      --cube-color: #fb923c;
+      --cube-soft: rgba(249, 115, 22, 0.16);
+      --table-color: #38bdf8;
+      --table-soft: rgba(56, 189, 248, 0.16);
+      --fraction-color: #2dd4bf;
+      --fraction-soft: rgba(20, 184, 166, 0.16);
+      --power-color: #a78bfa;
+      --power-soft: rgba(139, 92, 246, 0.16);
+      --alphabet-color: #f472b6;
+      --alphabet-soft: rgba(236, 72, 153, 0.16);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 14px 30px -6px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & MOBILE VIEWPORT SAFETY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100dvh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       3. HEADER & LAYOUT CONTAINERS
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+    }
+
+    /* Primary Segmented Mode Toggle */
+    .mode-switcher-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .mode-switcher {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mode-switch-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       4. CARDS, BUTTONS, INPUTS & SWITCHES
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 18px;
+      width: 100%;
+    }
+
+    .practice-wrap {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .subtle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Topic Selection Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .topic-pill {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .topic-pill .check-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .topic-pill.active {
+      border-color: var(--accent, var(--primary));
+      background: var(--accent-soft, var(--primary-soft));
+      color: var(--accent, var(--primary));
+    }
+
+    .topic-pill.active .check-box {
+      background: var(--accent, var(--primary));
+      border-color: var(--accent, var(--primary));
+      color: #ffffff;
+    }
+
+    /* Dynamic Range Config Cards */
+    .config-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .config-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .range-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .range-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-label input {
+      text-align: center;
+    }
+
+    /* Toggle Switches */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 2px;
+      min-height: 44px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .switch-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .switch-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-input:checked + .switch-track {
+      background: var(--primary);
+    }
+
+    .switch-input:checked + .switch-track .switch-thumb {
+      transform: translateX(20px);
+    }
+
+    /* ==========================================================================
+       5. ACTIVE QUIZ UI & CRITICAL MOBILE ANSWER INPUT FIX
+       ========================================================================== */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .hud-item-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hud-item-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+
+    .quiz-controls .btn {
+      padding: 8px 6px;
+      font-size: 12.5px;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 22px 12px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    #question {
+      margin: 0;
+      font-size: clamp(26px, 7vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    /* CRITICAL MOBILE FIX: Answer Input Row */
+    #qaArea {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    #answer {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 10px 12px;
+      text-align: center;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #answer:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    #submitBtn {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 420px) {
+      #answer {
+        font-size: 18px;
+        padding: 9px 10px;
+      }
+      #submitBtn {
+        padding: 9px 12px;
+        font-size: 13.5px;
+      }
+    }
+
+    @keyframes pulseSuccess {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); border-color: var(--success); }
+      100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); border-color: var(--border-strong); }
+    }
+
+    @keyframes pulseDanger {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); border-color: var(--danger); }
+      100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); border-color: var(--border-strong); }
+    }
+
+    .flash-correct {
+      animation: pulseSuccess 0.4s ease-out;
+      border-color: var(--success) !important;
+    }
+
+    .flash-wrong {
+      animation: pulseDanger 0.45s ease-out;
+      border-color: var(--danger) !important;
+    }
+
+    .feedback-wrap {
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .feedback-pill {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .feedback-pill.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .feedback-pill.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Built-in Touch Numpad */
+    .numpad-grid {
+      width: 100%;
+      max-width: 360px;
+      margin: 6px auto 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .num-key {
+      min-height: 48px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .num-key:active {
+      transform: scale(0.94);
+      background: var(--primary-soft);
+    }
+
+    .num-key.fn {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+      font-size: 13px;
+    }
+
+    .num-key.go {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    /* Paused Overlay */
+    .paused-box {
+      text-align: center;
+      padding: 36px 16px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    /* Report Card */
+    .report-box {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .report-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-tile-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-tile-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .report-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    /* Responsive Attempt Log Table */
+    .log-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 340px;
+    }
+
+    .log-table th, .log-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .log-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+
+    .log-table td.q-col, .log-table th.q-col {
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       6. REFERENCE CHARTS MODE
+       ========================================================================== */
+    .ref-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .ref-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ref-tab-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ref-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .ref-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ref-range-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ref-range-row input[type="number"] {
+      width: 68px;
+      text-align: center;
+    }
+
+    .ref-range-row select {
+      width: auto;
+      min-width: 150px;
+    }
+
+    .ref-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .search-box {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .reference-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .ref-tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .ref-table th, .ref-table td {
+      padding: 7px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ref-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ref-table tbody tr:nth-child(even) {
+      background: var(--bg-subtle);
+    }
+
+    .math-expr {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    /* Study Mode Blur */
+    .study-blur-active .blur-target {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      transition: filter 0.18s ease, background-color 0.18s ease;
+    }
+
+    .study-blur-active .blur-target.revealed {
+      filter: none;
+      background: var(--primary-soft);
+    }
+
+    .row-highlight {
+      background-color: var(--warning-soft) !important;
+      outline: 2px solid var(--warning);
+      outline-offset: -2px;
+    }
+
+    .ejoty-row {
+      background-color: var(--alphabet-soft) !important;
+    }
+
+    /* ==========================================================================
+       7. MODAL & TOAST NOTIFICATIONS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-bests {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+
+    #toastContainer {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 340px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS (Tablet & Desktop Enhancements)
+       ========================================================================== */
+    @media (min-width: 560px) {
+      .main-container {
+        padding: 20px 20px 32px;
+      }
+      .card {
+        padding: 24px;
+      }
+      .topic-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .report-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* ==========================================================================
+       9. PRINT / PDF LAYOUT (A4 Clean Output)
+       ========================================================================== */
+    @media screen {
+      .print-heading { display: none; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .app-header, .mode-switcher-wrap, #practiceModeView, .ref-tabs, .ref-toolbar, #historyModal, #toastContainer {
+        display: none !important;
+      }
+      .main-container, #referenceModeView {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .study-blur-active .blur-target {
+        filter: none !important;
+      }
+      .print-heading {
+        display: block !important;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        border-bottom: 2px solid #000;
+        padding-bottom: 6px;
+        margin-bottom: 14px;
+      }
+      .reference-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px !important;
+      }
+      .ref-tables-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 8px !important;
+      }
+      .ref-table {
+        page-break-inside: avoid;
+        font-size: 11.5px !important;
+      }
+      .ref-table th, .ref-table td {
+        padding: 4px 5px !important;
+        color: #000 !important;
+      }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER WITH INLINE SVG UTILITY BUTTONS
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">∑</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Rapid Practice &amp; Memorization Suite</h1>
+          <p class="brand-sub">Offline Mental Math &amp; Reference Charts</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Sound & Haptics Toggle -->
+        <button id="btnSound" class="icon-btn" onclick="toggleSound()" title="Toggle Sound & Haptics" aria-label="Toggle Sound and Haptics">
+          <svg id="svgSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="svgSoundOff" class="hidden" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+
+        <!-- History & Stats Modal -->
+        <button id="btnHistory" class="icon-btn" onclick="openHistoryModal()" title="Session History & Bests" aria-label="Open Session History">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="btnTheme" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg id="svgMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="svgSun" class="hidden" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Primary Segmented Mode Switcher -->
+    <div class="mode-switcher-wrap">
+      <div class="mode-switcher">
+        <button id="btnTogglePractice" class="mode-switch-btn active" onclick="switchAppMode('practice')">Practice Mode</button>
+        <button id="btnToggleRef" class="mode-switch-btn" onclick="switchAppMode('reference')">Reference Charts</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         1. PRACTICE MODE VIEW
+         ====================================================================== -->
+    <section id="practiceModeView" class="practice-wrap">
+
+      <!-- A. Configuration Card -->
+      <div id="configPanel" class="card">
+        <div class="section-head">
+          <h2 class="section-label">1. Select Topics</h2>
+          <button type="button" class="btn btn-sm" onclick="toggleAllTopics()">Toggle All</button>
+        </div>
+
+        <div class="topic-grid">
+          <button type="button" class="topic-pill" data-mode="squares" style="--accent: var(--square-color); --accent-soft: var(--square-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Squares</span>
+          </button>
+          <button type="button" class="topic-pill" data-mode="cubes" style="--accent: var(--cube-color); --accent-soft: var(--cube-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Cubes</span>
+          </button>
+          <button type="button" class="topic-pill" data-mode="tables" style="--accent: var(--table-color); --accent-soft: var(--table-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Tables</span>
+          </button>
+          <button type="button" class="topic-pill" data-mode="powers" style="--accent: var(--power-color); --accent-soft: var(--power-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Powers</span>
+          </button>
+          <button type="button" class="topic-pill" data-mode="fractions" style="--accent: var(--fraction-color); --accent-soft: var(--fraction-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Fractions</span>
+          </button>
+          <button type="button" class="topic-pill" data-mode="alphabet" style="--accent: var(--alphabet-color); --accent-soft: var(--alphabet-soft);" onclick="togglePracticeMode(this)">
+            <span class="check-box">✓</span><span>Alphabet Map</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Range Config Cards -->
+        <div class="config-stack">
+          <div id="squareInputs" class="subtle-box hidden">
+            <div class="config-title" style="color: var(--square-color);">Square Range</div>
+            <div class="range-grid-2">
+              <label class="field-label">From <input type="number" id="sqFrom" class="field-input" value="1" min="1" onchange="saveSettings()"></label>
+              <label class="field-label">To <input type="number" id="sqTo" class="field-input" value="30" min="1" onchange="saveSettings()"></label>
+            </div>
+          </div>
+
+          <div id="cubeInputs" class="subtle-box hidden">
+            <div class="config-title" style="color: var(--cube-color);">Cube Range</div>
+            <div class="range-grid-2">
+              <label class="field-label">From <input type="number" id="cuFrom" class="field-input" value="1" min="1" onchange="saveSettings()"></label>
+              <label class="field-label">To <input type="number" id="cuTo" class="field-input" value="20" min="1" onchange="saveSettings()"></label>
+            </div>
+          </div>
+
+          <div id="tableInputs" class="subtle-box hidden">
+            <div class="config-title" style="color: var(--table-color);">Multiplication Tables</div>
+            <div class="range-grid-3">
+              <label class="field-label">From <input type="number" id="taFrom" class="field-input" value="2" min="1" onchange="saveSettings()"></label>
+              <label class="field-label">To <input type="number" id="taTo" class="field-input" value="20" min="1" onchange="saveSettings()"></label>
+              <label class="field-label">Till <input type="number" id="taLimit" class="field-input" value="10" min="1" onchange="saveSettings()"></label>
+            </div>
+          </div>
+
+          <div id="powerInputs" class="subtle-box hidden">
+            <div class="config-title" style="color: var(--power-color);">Power Bases &amp; Exponent</div>
+            <div class="range-grid-3">
+              <label class="field-label">Base From <input type="number" id="powBaseFrom" class="field-input" value="2" min="2" onchange="saveSettings()"></label>
+              <label class="field-label">Base To <input type="number" id="powBaseTo" class="field-input" value="3" min="2" onchange="saveSettings()"></label>
+              <label class="field-label">Max Exp <input type="number" id="powExpTo" class="field-input" value="10" min="1" onchange="saveSettings()"></label>
+            </div>
+          </div>
+
+          <div id="fractionInputs" class="subtle-box hidden">
+            <div class="config-title" style="color: var(--fraction-color);">Fraction Denominators (1/d)</div>
+            <div class="range-grid-2">
+              <label class="field-label">From <input type="number" id="fracDenFrom" class="field-input" value="2" min="2" onchange="saveSettings()"></label>
+              <label class="field-label">To <input type="number" id="fracDenTo" class="field-input" value="20" min="2" onchange="saveSettings()"></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Type -->
+        <div class="section-head">
+          <h2 class="section-label">2. Session Settings</h2>
+        </div>
+        <div class="range-grid-2" style="margin-bottom: 14px;">
+          <select id="sessionType" class="field-select" onchange="onSessionTypeChange(); saveSettings();">
+            <option value="full">Full Pool</option>
+            <option value="sprint">Timed Sprint</option>
+            <option value="quick">Quick Set</option>
+          </select>
+
+          <select id="sprintDuration" class="field-select hidden" onchange="saveSettings()">
+            <option value="60">1 Minute</option>
+            <option value="120" selected>2 Minutes</option>
+            <option value="300">5 Minutes</option>
+          </select>
+
+          <select id="quickCount" class="field-select hidden" onchange="saveSettings()">
+            <option value="20" selected>20 Questions</option>
+            <option value="50">50 Questions</option>
+            <option value="100">100 Questions</option>
+          </select>
+        </div>
+
+        <!-- Practice Toggles -->
+        <div class="subtle-box toggle-list">
+          <label class="switch-row">
+            <span class="switch-text">
+              <strong>Auto-Submit</strong>
+              <span>Instant grading on exact match or length</span>
+            </span>
+            <input type="checkbox" id="optAutoSubmit" class="switch-input" checked onchange="saveSettings()">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+
+          <label class="switch-row">
+            <span class="switch-text">
+              <strong>Include Reverse Questions</strong>
+              <span>e.g. ?² = 144, ? × 7 = 56, 1/? = 12.5%</span>
+            </span>
+            <input type="checkbox" id="optReverse" class="switch-input" checked onchange="saveSettings()">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+
+          <label class="switch-row">
+            <span class="switch-text">
+              <strong>Built-in Touch Numpad</strong>
+              <span>On-screen keypad (hides OS keyboard for numbers)</span>
+            </span>
+            <input type="checkbox" id="optNumpad" class="switch-input" onchange="saveSettings()">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" onclick="startQuiz()">Start Rapid Practice</button>
+      </div>
+
+      <!-- B. Active Quiz Card -->
+      <div id="quizPanel" class="card hidden">
+        <!-- Top Stats HUD -->
+        <div class="subtle-box">
+          <div class="hud-grid">
+            <div>
+              <div class="hud-item-label">Time</div>
+              <div id="hudTimer" class="hud-item-val">00:00</div>
+            </div>
+            <div>
+              <div class="hud-item-label">Streak</div>
+              <div id="hudStreak" class="hud-item-val" style="color: var(--warning);">🔥 0</div>
+            </div>
+            <div>
+              <div class="hud-item-label">Accuracy</div>
+              <div id="hudAccuracy" class="hud-item-val" style="color: var(--success);">0%</div>
+            </div>
+            <div>
+              <div class="hud-item-label">Progress</div>
+              <div id="hudProgress" class="hud-item-val">0/0</div>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="hudProgressBar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Quiz Controls -->
+        <div id="quizControls" class="quiz-controls">
+          <button type="button" id="pauseBtn" class="btn" onclick="pauseQuiz()">Pause</button>
+          <button type="button" id="skipBtn" class="btn" onclick="skipQuestion()">Skip</button>
+          <button type="button" class="btn btn-danger-soft" onclick="completeQuiz()">Finish</button>
+          <button type="button" class="btn" onclick="returnToSetup()">Setup</button>
+        </div>
+
+        <!-- Active Play Area -->
+        <div id="activePlayArea">
+          <div class="question-box">
+            <div id="questionTopic" class="topic-badge">Topic</div>
+            <p id="question"></p>
+          </div>
+
+          <!-- Mobile-Safe Centered Answer Input Row -->
+          <div id="qaArea">
+            <input id="answer" type="text" placeholder="Answer..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="handleInput()">
+            <button type="button" id="submitBtn" class="btn btn-primary" onclick="processSubmission()">Submit</button>
+          </div>
+
+          <div class="feedback-wrap">
+            <span id="feedback" class="feedback-pill hidden"></span>
+          </div>
+
+          <!-- Built-in Touch Numpad -->
+          <div id="touchNumpad" class="numpad-grid hidden">
+            <button type="button" class="num-key" onclick="numpadPress('7')">7</button>
+            <button type="button" class="num-key" onclick="numpadPress('8')">8</button>
+            <button type="button" class="num-key" onclick="numpadPress('9')">9</button>
+            <button type="button" class="num-key fn" onclick="numpadPress('BACK')">⌫</button>
+
+            <button type="button" class="num-key" onclick="numpadPress('4')">4</button>
+            <button type="button" class="num-key" onclick="numpadPress('5')">5</button>
+            <button type="button" class="num-key" onclick="numpadPress('6')">6</button>
+            <button type="button" class="num-key fn" onclick="numpadPress('/')">/</button>
+
+            <button type="button" class="num-key" onclick="numpadPress('1')">1</button>
+            <button type="button" class="num-key" onclick="numpadPress('2')">2</button>
+            <button type="button" class="num-key" onclick="numpadPress('3')">3</button>
+            <button type="button" class="num-key fn" onclick="numpadPress(' ')">Space</button>
+
+            <button type="button" class="num-key" onclick="numpadPress('.')">.</button>
+            <button type="button" class="num-key" onclick="numpadPress('0')">0</button>
+            <button type="button" class="num-key fn" onclick="numpadPress('CLR')">Clear</button>
+            <button type="button" class="num-key go" onclick="processSubmission()">↵ Go</button>
+          </div>
+        </div>
+
+        <!-- Paused Overlay -->
+        <div id="pausedOverlay" class="paused-box hidden">
+          <h3 style="margin: 0 0 6px;">Session Paused</h3>
+          <p style="margin: 0 0 16px; font-size: 13px; color: var(--text-muted);">Timer is paused and excluded from your speed stats.</p>
+          <button type="button" class="btn btn-primary" onclick="pauseQuiz()">Resume Practice</button>
+        </div>
+
+        <!-- End-of-Session Report Card -->
+        <div id="reportCard" class="hidden">
+          <div class="report-box">
+            <h3 class="report-title">Session Report Card</h3>
+            <div class="report-stats">
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Answered</div>
+                <div id="repAnswered" class="stat-tile-val">0/0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Accuracy</div>
+                <div id="repAccuracy" class="stat-tile-val" style="color: var(--success);">0%</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Total Time</div>
+                <div id="repTime" class="stat-tile-val">00:00</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Avg Speed</div>
+                <div id="repSpeed" class="stat-tile-val">0.0s/Q</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Best Streak</div>
+                <div id="repStreak" class="stat-tile-val" style="color: var(--warning);">🔥 0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-lbl">Slowest Q</div>
+                <div id="repSlowest" class="stat-tile-val" style="font-size: 12px; font-family: inherit;">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-actions">
+            <button type="button" id="btnRetryMistakes" class="btn btn-danger span-2 hidden" onclick="retryMistakes()">Retry Mistakes Only</button>
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">Practice Again</button>
+            <button type="button" class="btn" onclick="returnToSetup()">Back to Setup</button>
+            <button type="button" class="btn" onclick="exportResults('csv')">Export CSV</button>
+            <button type="button" class="btn" onclick="exportResults('txt')">Export TXT</button>
+          </div>
+        </div>
+
+        <!-- Attempt Log -->
+        <div class="section-head" style="margin-top: 8px;">
+          <h3 class="section-label">Attempt Log</h3>
+        </div>
+        <div class="log-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="q-col">Question</th>
+                <th>Yours</th>
+                <th>Result</th>
+                <th>Correct</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. REFERENCE CHARTS MODE VIEW
+         ====================================================================== -->
+    <section id="referenceModeView" class="card hidden">
+      <div class="ref-tabs">
+        <button type="button" class="ref-tab-btn active" data-tab="ref-squares" onclick="switchRefTab('ref-squares')">Squares Chart</button>
+        <button type="button" class="ref-tab-btn" data-tab="ref-cubes" onclick="switchRefTab('ref-cubes')">Cubes Chart</button>
+        <button type="button" class="ref-tab-btn" data-tab="ref-tables" onclick="switchRefTab('ref-tables')">Multiplication</button>
+        <button type="button" class="ref-tab-btn" data-tab="ref-fractions" onclick="switchRefTab('ref-fractions')">Fraction Map</button>
+        <button type="button" class="ref-tab-btn" data-tab="ref-powers" onclick="switchRefTab('ref-powers')">Powers Table</button>
+        <button type="button" class="ref-tab-btn" data-tab="ref-alphabet" onclick="switchRefTab('ref-alphabet')">Alphabet Guide</button>
+      </div>
+
+      <div class="subtle-box ref-toolbar">
+        <!-- Tab-Specific Range Controls -->
+        <div class="ref-range-row">
+          <div id="setting-ref-squares" class="ref-setting-row ref-range-row">
+            <span class="section-label">Range:</span>
+            <input type="number" id="ref-sq-start" class="field-input" value="2" min="1" oninput="renderActiveReferenceTab()">
+            <span>to</span>
+            <input type="number" id="ref-sq-end" class="field-input" value="50" min="1" oninput="renderActiveReferenceTab()">
+          </div>
+
+          <div id="setting-ref-cubes" class="ref-setting-row ref-range-row hidden">
+            <span class="section-label">Range:</span>
+            <input type="number" id="ref-cu-start" class="field-input" value="1" min="1" oninput="renderActiveReferenceTab()">
+            <span>to</span>
+            <input type="number" id="ref-cu-end" class="field-input" value="30" min="1" oninput="renderActiveReferenceTab()">
+          </div>
+
+          <div id="setting-ref-tables" class="ref-setting-row ref-range-row hidden">
+            <span class="section-label">Tables:</span>
+            <input type="number" id="ref-ta-start" class="field-input" value="1" min="1" oninput="renderActiveReferenceTab()">
+            <span>to</span>
+            <input type="number" id="ref-ta-end" class="field-input" value="25" min="1" oninput="renderActiveReferenceTab()">
+            <span class="section-label">Rows:</span>
+            <input type="number" id="ref-ta-limit" class="field-input" value="10" min="1" max="30" oninput="renderActiveReferenceTab()">
+          </div>
+
+          <div id="setting-ref-fractions" class="ref-setting-row ref-range-row hidden">
+            <span class="section-label">Max Denom:</span>
+            <input type="number" id="ref-frac-max" class="field-input" value="12" min="2" max="30" oninput="renderActiveReferenceTab()">
+          </div>
+
+          <div id="setting-ref-powers" class="ref-setting-row ref-range-row hidden">
+            <span class="section-label">Max Exponent:</span>
+            <input type="number" id="ref-pow-max" class="field-input" value="12" min="2" max="16" oninput="renderActiveReferenceTab()">
+          </div>
+
+          <div id="setting-ref-alphabet" class="ref-setting-row ref-range-row hidden">
+            <span class="section-label">Grouping:</span>
+            <select id="ref-alpha-group" class="field-select" onchange="renderActiveReferenceTab()">
+              <option value="9">Standard (9 / col)</option>
+              <option value="5">EJOTY Blocks (5 / col)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search, Blur Study Mode & Print -->
+        <div class="ref-tools-row">
+          <input type="text" id="refSearchInput" class="field-input search-box" placeholder="Search & highlight (e.g. 17, 289, 1/7, M)..." oninput="handleRefSearch()">
+          <button type="button" id="btnBlurToggle" class="btn" onclick="toggleStudyBlur()">Study Mode (Blur)</button>
+          <button type="button" id="btnRevealAll" class="btn hidden" onclick="toggleRevealAll()">Reveal All</button>
+          <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- Reference Chart Output Grids -->
+      <div id="refChartsWrapper">
+        <div id="ref-squares" class="tab-content">
+          <div class="print-heading">Square Numbers Reference Chart</div>
+          <div id="ref-squares-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="ref-cubes" class="tab-content hidden">
+          <div class="print-heading">Cube Numbers Reference Chart</div>
+          <div id="ref-cubes-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="ref-tables" class="tab-content hidden">
+          <div class="print-heading">Multiplication Master Chart</div>
+          <div id="ref-tables-grid" class="ref-tables-grid"></div>
+        </div>
+
+        <div id="ref-fractions" class="tab-content hidden">
+          <div class="print-heading">Fraction Value Equivalents Mapping</div>
+          <div id="ref-fractions-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="ref-powers" class="tab-content hidden">
+          <div class="print-heading">Exponents &amp; Base Powers List</div>
+          <div id="ref-powers-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="ref-alphabet" class="tab-content hidden">
+          <div class="print-heading">Alphabet Position Index System</div>
+          <div id="ref-alphabet-grid" class="reference-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SESSION HISTORY & PERSONAL BESTS MODAL
+       ======================================================================== -->
+  <div id="historyModal" class="modal-backdrop hidden" onclick="if(event.target === this) closeHistoryModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Session History &amp; Personal Bests</h3>
+        <button type="button" class="icon-btn" style="width: 34px; height: 34px;" onclick="closeHistoryModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="historyBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <div id="clearHistoryArea"></div>
+        <button type="button" class="btn btn-primary" onclick="closeHistoryModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"></div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT (100% Self-Contained Vanilla JS)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. STATE & STORAGE
+       ======================================================================== */
+    const STORAGE_KEYS = {
+      THEME: 'rp_offline_theme',
+      SOUND: 'rp_offline_sound',
+      SETTINGS: 'rp_offline_settings',
+      HISTORY: 'rp_offline_history'
+    };
+
+    const selectedModes = {
+      squares: true,
+      cubes: false,
+      tables: false,
+      powers: false,
+      fractions: false,
+      alphabet: false
+    };
+
+    let currentRefTab = 'ref-squares';
+    let soundEnabled = true;
+    let audioCtx = null;
+    let studyBlurActive = false;
+    let allRevealed = false;
+
+    // Active Quiz State
+    let questionPool = [];
+    let totalPoolSize = 0;
+    let currentQuestion = null;
+    let score = 0;
+    let totalAnswered = 0;
+    let currentStreak = 0;
+    let bestStreak = 0;
+    let missedQuestions = [];
+    let attemptLogs = [];
+
+    // Accurate Timer State (Excludes paused time)
+    let quizStartMs = 0;
+    let pausedAccumulatedMs = 0;
+    let pauseStartMs = 0;
+    let questionStartMs = 0;
+    let questionPausedMs = 0;
+    let timerInterval = null;
+    let nextQuestionTimeout = null;
+    let isPaused = false;
+    let isQuizActive = false;
+    let activeSessionType = 'full';
+    let sprintLimitMs = 120000;
+
+    // DOM References
+    const elConfigPanel = document.getElementById('configPanel');
+    const elQuizPanel = document.getElementById('quizPanel');
+    const elActivePlayArea = document.getElementById('activePlayArea');
+    const elPausedOverlay = document.getElementById('pausedOverlay');
+    const elReportCard = document.getElementById('reportCard');
+    const elQuizControls = document.getElementById('quizControls');
+    const elQuestion = document.getElementById('question');
+    const elQuestionTopic = document.getElementById('questionTopic');
+    const elAnswer = document.getElementById('answer');
+    const elFeedback = document.getElementById('feedback');
+    const elTouchNumpad = document.getElementById('touchNumpad');
+    const elLogBody = document.getElementById('logBody');
+
+    /* ========================================================================
+       2. INITIALIZATION, THEME, SOUND & TOASTS
+       ======================================================================== */
+    function initApp() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+      applyTheme(savedTheme);
+
+      const savedSound = localStorage.getItem(STORAGE_KEYS.SOUND);
+      soundEnabled = savedSound === null ? true : savedSound === 'true';
+      updateSoundIcons();
+
+      loadSettings();
+
+      elAnswer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !elAnswer.disabled && isQuizActive && !isPaused) {
+          if (elAnswer.value.trim() !== '') processSubmission();
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('svgMoon').classList.toggle('hidden', theme === 'dark');
+      document.getElementById('svgSun').classList.toggle('hidden', theme !== 'dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    function updateSoundIcons() {
+      document.getElementById('svgSoundOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('svgSoundOff').classList.toggle('hidden', soundEnabled);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem(STORAGE_KEYS.SOUND, String(soundEnabled));
+      updateSoundIcons();
+      showToast(soundEnabled ? 'Sound & Haptics ON' : 'Sound & Haptics OFF');
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.14);
+          if (navigator.vibrate) navigator.vibrate(15);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.14);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+          if (navigator.vibrate) navigator.vibrate([25, 25, 25]);
+        }
+      } catch (err) {
+        // Safe fallback if audio context is blocked
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = 'toast';
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 260);
+      }, 2000);
+    }
+
+    /* ========================================================================
+       3. VIEW SWITCHING & SETTINGS PERSISTENCE
+       ======================================================================== */
+    function switchAppMode(mode) {
+      document.getElementById('btnTogglePractice').classList.toggle('active', mode === 'practice');
+      document.getElementById('btnToggleRef').classList.toggle('active', mode === 'reference');
+      document.getElementById('practiceModeView').classList.toggle('hidden', mode !== 'practice');
+      document.getElementById('referenceModeView').classList.toggle('hidden', mode !== 'reference');
+      if (mode === 'reference') renderActiveReferenceTab();
+    }
+
+    function togglePracticeMode(btn) {
+      const mode = btn.dataset.mode;
+      selectedModes[mode] = !selectedModes[mode];
+      syncTopicUI();
+      saveSettings();
+    }
+
+    function toggleAllTopics() {
+      const allOn = Object.values(selectedModes).every(Boolean);
+      Object.keys(selectedModes).forEach(k => selectedModes[k] = !allOn);
+      syncTopicUI();
+      saveSettings();
+    }
+
+    function syncTopicUI() {
+      document.querySelectorAll('.topic-pill').forEach(btn => {
+        btn.classList.toggle('active', !!selectedModes[btn.dataset.mode]);
+      });
+      document.getElementById('squareInputs').classList.toggle('hidden', !selectedModes.squares);
+      document.getElementById('cubeInputs').classList.toggle('hidden', !selectedModes.cubes);
+      document.getElementById('tableInputs').classList.toggle('hidden', !selectedModes.tables);
+      document.getElementById('powerInputs').classList.toggle('hidden', !selectedModes.powers);
+      document.getElementById('fractionInputs').classList.toggle('hidden', !selectedModes.fractions);
+    }
+
+    function onSessionTypeChange() {
+      const type = document.getElementById('sessionType').value;
+      document.getElementById('sprintDuration').classList.toggle('hidden', type !== 'sprint');
+      document.getElementById('quickCount').classList.toggle('hidden', type !== 'quick');
+    }
+
+    function saveSettings() {
+      const payload = {
+        selectedModes,
+        sqFrom: document.getElementById('sqFrom').value,
+        sqTo: document.getElementById('sqTo').value,
+        cuFrom: document.getElementById('cuFrom').value,
+        cuTo: document.getElementById('cuTo').value,
+        taFrom: document.getElementById('taFrom').value,
+        taTo: document.getElementById('taTo').value,
+        taLimit: document.getElementById('taLimit').value,
+        powBaseFrom: document.getElementById('powBaseFrom').value,
+        powBaseTo: document.getElementById('powBaseTo').value,
+        powExpTo: document.getElementById('powExpTo').value,
+        fracDenFrom: document.getElementById('fracDenFrom').value,
+        fracDenTo: document.getElementById('fracDenTo').value,
+        sessionType: document.getElementById('sessionType').value,
+        sprintDuration: document.getElementById('sprintDuration').value,
+        quickCount: document.getElementById('quickCount').value,
+        optAutoSubmit: document.getElementById('optAutoSubmit').checked,
+        optReverse: document.getElementById('optReverse').checked,
+        optNumpad: document.getElementById('optNumpad').checked
+      };
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(payload));
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s.selectedModes) Object.assign(selectedModes, s.selectedModes);
+          ['sqFrom','sqTo','cuFrom','cuTo','taFrom','taTo','taLimit','powBaseFrom','powBaseTo','powExpTo','fracDenFrom','fracDenTo','sessionType','sprintDuration','quickCount'].forEach(id => {
+            if (s[id] !== undefined && document.getElementById(id)) {
+              document.getElementById(id).value = s[id];
+            }
+          });
+          if (typeof s.optAutoSubmit === 'boolean') document.getElementById('optAutoSubmit').checked = s.optAutoSubmit;
+          if (typeof s.optReverse === 'boolean') document.getElementById('optReverse').checked = s.optReverse;
+          if (typeof s.optNumpad === 'boolean') document.getElementById('optNumpad').checked = s.optNumpad;
+        }
+      } catch (e) {}
+      syncTopicUI();
+      onSessionTypeChange();
+    }
+
+    /* ========================================================================
+       4. MATH & FRACTION HELPERS
+       ======================================================================== */
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function getMixedPercentage(n, d) {
+      const num = n * 100;
+      const whole = Math.floor(num / d);
+      const rem = num % d;
+      if (rem === 0) return String(whole);
+      const g = gcd(rem, d);
+      return `${whole} ${rem / g}/${d / g}`;
+    }
+
+    function getAcceptedFractionAnswers(d) {
+      const exact = 100 / d;
+      const set = new Set();
+      if (Number.isInteger(exact)) {
+        set.add(String(exact));
+      } else {
+        set.add(exact.toFixed(2).replace(/\.?0+$/, ''));
+        set.add((Math.floor(exact * 100) / 100).toFixed(2).replace(/\.?0+$/, ''));
+        set.add(exact.toFixed(1).replace(/\.?0+$/, ''));
+        set.add(getMixedPercentage(1, d));
+      }
+      return Array.from(set);
+    }
+
+    function formatClock(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    /* ========================================================================
+       5. QUIZ ENGINE
+       ======================================================================== */
+    function buildQuestionPool() {
+      const pool = [];
+      const includeRev = document.getElementById('optReverse').checked;
+
+      const sqFrom = Math.max(1, parseInt(document.getElementById('sqFrom').value) || 1);
+      const sqTo = Math.max(sqFrom, parseInt(document.getElementById('sqTo').value) || 30);
+      const cuFrom = Math.max(1, parseInt(document.getElementById('cuFrom').value) || 1);
+      const cuTo = Math.max(cuFrom, parseInt(document.getElementById('cuTo').value) || 20);
+      const taFrom = Math.max(1, parseInt(document.getElementById('taFrom').value) || 2);
+      const taTo = Math.max(taFrom, parseInt(document.getElementById('taTo').value) || 20);
+      const taLimit = Math.max(1, parseInt(document.getElementById('taLimit').value) || 10);
+      const powBaseFrom = Math.max(2, parseInt(document.getElementById('powBaseFrom').value) || 2);
+      const powBaseTo = Math.max(powBaseFrom, parseInt(document.getElementById('powBaseTo').value) || 3);
+      const powExpTo = Math.max(1, parseInt(document.getElementById('powExpTo').value) || 10);
+      const fracDenFrom = Math.max(2, parseInt(document.getElementById('fracDenFrom').value) || 2);
+      const fracDenTo = Math.max(fracDenFrom, parseInt(document.getElementById('fracDenTo').value) || 20);
+
+      if (selectedModes.squares) {
+        for (let i = sqFrom; i <= sqTo; i++) {
+          const sq = String(i * i);
+          pool.push({ topic: 'Squares', html: `${i}<sup>2</sup> = ?`, plain: `${i}² = ?`, answer: sq, displayAnswer: sq, type: 'number', targetLen: sq.length });
+          if (includeRev) {
+            const b = String(i);
+            pool.push({ topic: 'Squares', html: `?<sup>2</sup> = ${sq}`, plain: `?² = ${sq}`, answer: b, displayAnswer: b, type: 'number', targetLen: b.length });
+          }
+        }
+      }
+
+      if (selectedModes.cubes) {
+        for (let i = cuFrom; i <= cuTo; i++) {
+          const cb = String(i * i * i);
+          pool.push({ topic: 'Cubes', html: `${i}<sup>3</sup> = ?`, plain: `${i}³ = ?`, answer: cb, displayAnswer: cb, type: 'number', targetLen: cb.length });
+          if (includeRev) {
+            const b = String(i);
+            pool.push({ topic: 'Cubes', html: `?<sup>3</sup> = ${cb}`, plain: `?³ = ${cb}`, answer: b, displayAnswer: b, type: 'number', targetLen: b.length });
+          }
+        }
+      }
+
+      if (selectedModes.tables) {
+        for (let i = taFrom; i <= taTo; i++) {
+          for (let j = 1; j <= taLimit; j++) {
+            const prod = String(i * j);
+            pool.push({ topic: 'Tables', html: `${i} × ${j} = ?`, plain: `${i} × ${j} = ?`, answer: prod, displayAnswer: prod, type: 'number', targetLen: prod.length });
+            if (includeRev) {
+              pool.push({ topic: 'Tables', html: `? × ${j} = ${prod}`, plain: `? × ${j} = ${prod}`, answer: String(i), displayAnswer: String(i), type: 'number', targetLen: String(i).length });
+              pool.push({ topic: 'Tables', html: `${i} × ? = ${prod}`, plain: `${i} × ? = ${prod}`, answer: String(j), displayAnswer: String(j), type: 'number', targetLen: String(j).length });
+            }
+          }
+        }
+      }
+
+      if (selectedModes.powers) {
+        for (let b = powBaseFrom; b <= powBaseTo; b++) {
+          for (let p = 1; p <= powExpTo; p++) {
+            const val = String(Math.pow(b, p));
+            pool.push({ topic: 'Powers', html: `${b}<sup>${p}</sup> = ?`, plain: `${b}^${p} = ?`, answer: val, displayAnswer: val, type: 'number', targetLen: val.length });
+            if (includeRev) {
+              pool.push({ topic: 'Powers', html: `${b}<sup>?</sup> = ${val}`, plain: `${b}^? = ${val}`, answer: String(p), displayAnswer: String(p), type: 'number', targetLen: String(p).length });
+              pool.push({ topic: 'Powers', html: `?<sup>${p}</sup> = ${val}`, plain: `?^${p} = ${val}`, answer: String(b), displayAnswer: String(b), type: 'number', targetLen: String(b).length });
+            }
+          }
+        }
+      }
+
+      if (selectedModes.fractions) {
+        for (let d = fracDenFrom; d <= fracDenTo; d++) {
+          const accepted = getAcceptedFractionAnswers(d);
+          const exact = 100 / d;
+          const decLabel = Number.isInteger(exact) ? `${exact}%` : `${exact.toFixed(2).replace(/\.?0+$/, '')}%`;
+          const mixedLabel = getMixedPercentage(1, d);
+          const displayLabel = Number.isInteger(exact) ? `${exact}%` : `${decLabel} or ${mixedLabel}%`;
+
+          pool.push({
+            topic: 'Fractions',
+            html: `<sup>1</sup>&frasl;<sub>${d}</sub> = ? %`,
+            plain: `1/${d} = ? %`,
+            answer: accepted,
+            displayAnswer: displayLabel,
+            type: 'fraction',
+            isFractionQuestion: true,
+            maxTargetLen: Math.max(...accepted.map(a => a.length))
+          });
+
+          if (includeRev) {
+            const dStr = String(d);
+            pool.push({ topic: 'Fractions', html: `<sup>1</sup>&frasl;<sub>?</sub> = ${decLabel}`, plain: `1/? = ${decLabel}`, answer: dStr, displayAnswer: dStr, type: 'number', targetLen: dStr.length });
+          }
+        }
+      }
+
+      if (selectedModes.alphabet) {
+        const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        for (let i = 0; i < 26; i++) {
+          const ch = alpha[i];
+          const opp = alpha[25 - i];
+          const fwd = String(i + 1);
+          const rev = String(26 - i);
+
+          pool.push({ topic: 'Alphabet', html: `Position: <span style="color:var(--alphabet-color)">${ch}</span> = ?`, plain: `Position: ${ch} = ?`, answer: fwd, displayAnswer: fwd, type: 'number', targetLen: fwd.length });
+          if (includeRev) {
+            pool.push({ topic: 'Alphabet', html: `Position: ? = <span style="color:var(--alphabet-color)">${fwd}</span>`, plain: `Position: ? = ${fwd}`, answer: ch, displayAnswer: ch, type: 'alpha', targetLen: 1 });
+            pool.push({ topic: 'Alphabet', html: `Reverse Pair of <span style="color:var(--alphabet-color)">${ch}</span> = ?`, plain: `Reverse Pair of ${ch} = ?`, answer: opp, displayAnswer: opp, type: 'alpha', targetLen: 1 });
+            pool.push({ topic: 'Alphabet', html: `Reverse Pos of <span style="color:var(--alphabet-color)">${ch}</span> = ?`, plain: `Reverse Pos of ${ch} = ?`, answer: rev, displayAnswer: rev, type: 'number', targetLen: rev.length });
+          }
+        }
+      }
+
+      // Fisher-Yates Shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool;
+    }
+
+    function startQuiz(customPool = null) {
+      if (!customPool && !Object.values(selectedModes).some(Boolean)) {
+        showToast('Please select at least one topic!');
+        return;
+      }
+
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+
+      activeSessionType = customPool ? 'full' : document.getElementById('sessionType').value;
+      sprintLimitMs = (parseInt(document.getElementById('sprintDuration').value) || 120) * 1000;
+
+      questionPool = customPool ? [...customPool] : buildQuestionPool();
+      if (activeSessionType === 'quick' && !customPool) {
+        const limit = parseInt(document.getElementById('quickCount').value) || 20;
+        if (questionPool.length > limit) questionPool = questionPool.slice(0, limit);
+      }
+
+      totalPoolSize = questionPool.length;
+      score = 0;
+      totalAnswered = 0;
+      currentStreak = 0;
+      bestStreak = 0;
+      missedQuestions = [];
+      attemptLogs = [];
+      isPaused = false;
+      isQuizActive = true;
+
+      quizStartMs = Date.now();
+      pausedAccumulatedMs = 0;
+      pauseStartMs = 0;
+
+      elLogBody.innerHTML = '';
+      elConfigPanel.classList.add('hidden');
+      elQuizPanel.classList.remove('hidden');
+      elReportCard.classList.add('hidden');
+      elPausedOverlay.classList.add('hidden');
+      elActivePlayArea.classList.remove('hidden');
+      elQuizControls.classList.remove('hidden');
+      document.getElementById('pauseBtn').textContent = 'Pause';
+
+      const useNumpad = document.getElementById('optNumpad').checked;
+      elTouchNumpad.classList.toggle('hidden', !useNumpad);
+
+      updateHUD();
+      timerInterval = setInterval(updateTimer, 200);
+      nextQuestion();
+    }
+
+    function retryMistakes() {
+      if (missedQuestions.length === 0) return;
+      const retryPool = [...missedQuestions];
+      for (let i = retryPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [retryPool[i], retryPool[j]] = [retryPool[j], retryPool[i]];
+      }
+      startQuiz(retryPool);
+    }
+
+    function returnToSetup() {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      isQuizActive = false;
+      elQuizPanel.classList.add('hidden');
+      elConfigPanel.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (!isQuizActive) return;
+
+      if (questionPool.length === 0) {
+        if (activeSessionType === 'sprint') {
+          questionPool = buildQuestionPool();
+          totalPoolSize += questionPool.length;
+        } else {
+          completeQuiz();
+          return;
+        }
+      }
+
+      currentQuestion = questionPool.pop();
+      elQuestionTopic.textContent = currentQuestion.topic;
+      elQuestion.innerHTML = currentQuestion.html;
+
+      elAnswer.value = '';
+      elAnswer.disabled = false;
+      elAnswer.classList.remove('flash-correct', 'flash-wrong');
+      elFeedback.classList.add('hidden');
+
+      const useNumpad = document.getElementById('optNumpad').checked;
+      const isNumericOrFrac = currentQuestion.type === 'number' || currentQuestion.type === 'fraction';
+
+      if (useNumpad && isNumericOrFrac) {
+        elAnswer.readOnly = true;
+        elAnswer.setAttribute('inputmode', 'none');
+        elTouchNumpad.classList.remove('hidden');
+      } else {
+        elAnswer.readOnly = false;
+        elTouchNumpad.classList.toggle('hidden', !useNumpad);
+        if (currentQuestion.type === 'number') elAnswer.setAttribute('inputmode', 'numeric');
+        else if (currentQuestion.type === 'fraction') elAnswer.setAttribute('inputmode', 'decimal');
+        else elAnswer.setAttribute('inputmode', 'text');
+        elAnswer.focus();
+      }
+
+      questionStartMs = Date.now();
+      questionPausedMs = 0;
+    }
+
+    function numpadPress(key) {
+      if (!isQuizActive || isPaused || elAnswer.disabled) return;
+      if (key === 'BACK') elAnswer.value = elAnswer.value.slice(0, -1);
+      else if (key === 'CLR') elAnswer.value = '';
+      else elAnswer.value += key;
+      handleInput();
+    }
+
+    function normalizeVal(v) {
+      return v.trim().toLowerCase().replace(/%/g, '').replace(/\s+/g, ' ');
+    }
+
+    function isMatch(rawVal) {
+      const norm = normalizeVal(rawVal);
+      if (Array.isArray(currentQuestion.answer)) {
+        return currentQuestion.answer.some(a => norm === a.toLowerCase());
+      }
+      return norm === currentQuestion.answer.toLowerCase();
+    }
+
+    function handleInput() {
+      if (!isQuizActive || isPaused || elAnswer.disabled) return;
+      if (!document.getElementById('optAutoSubmit').checked) return;
+
+      const norm = normalizeVal(elAnswer.value);
+      if (norm === '') return;
+
+      if (isMatch(norm)) {
+        processSubmission(true);
+        return;
+      }
+
+      if (currentQuestion.isFractionQuestion) {
+        if (norm.includes(' ') || norm.includes('/')) {
+          if (norm.length >= currentQuestion.maxTargetLen) processSubmission(false);
+          return;
+        }
+        const primaryLen = currentQuestion.answer[0].length;
+        if (norm.length >= Math.max(primaryLen, 5) && !isNaN(norm)) processSubmission(false);
+        return;
+      }
+
+      if (norm.length >= currentQuestion.targetLen) {
+        processSubmission(false);
+      }
+    }
+
+    function skipQuestion() {
+      if (!isQuizActive || isPaused || elAnswer.disabled) return;
+      processSubmission(false, true);
+    }
+
+    function processSubmission(forcedResult = null, isSkipped = false) {
+      if (!isQuizActive || isPaused || elAnswer.disabled) return;
+
+      const rawUser = elAnswer.value.trim();
+      const qTimeSec = Math.max(0.1, (Date.now() - questionStartMs - questionPausedMs) / 1000);
+      totalAnswered++;
+      elAnswer.disabled = true;
+
+      let correct = false;
+      if (!isSkipped) {
+        correct = forcedResult !== null ? forcedResult : isMatch(rawUser);
+      }
+
+      if (correct) {
+        score++;
+        currentStreak++;
+        if (currentStreak > bestStreak) bestStreak = currentStreak;
+        playTone('ok');
+        elAnswer.classList.add('flash-correct');
+        elFeedback.textContent = '✓ Correct!';
+        elFeedback.className = 'feedback-pill ok';
+      } else {
+        currentStreak = 0;
+        missedQuestions.push(currentQuestion);
+        playTone('err');
+        elAnswer.classList.add('flash-wrong');
+        elFeedback.textContent = isSkipped
+          ? `Skipped — Ans: ${currentQuestion.displayAnswer}`
+          : `✗ Ans: ${currentQuestion.displayAnswer}`;
+        elFeedback.className = 'feedback-pill err';
+      }
+
+      const entry = {
+        no: totalAnswered,
+        qPlain: currentQuestion.plain,
+        qHtml: currentQuestion.html,
+        user: isSkipped ? 'Skipped' : (rawUser || '-'),
+        status: correct ? 'Correct' : (isSkipped ? 'Skipped' : 'Wrong'),
+        correctAns: correct ? '-' : currentQuestion.displayAnswer,
+        timeSec: qTimeSec
+      };
+      attemptLogs.unshift(entry);
+
+      const tr = document.createElement('tr');
+      const color = correct ? 'var(--success)' : 'var(--danger)';
+      tr.innerHTML = `
+        <td class="mono" style="color:var(--text-muted)">${entry.no}</td>
+        <td class="q-col"><strong>${entry.qHtml}</strong></td>
+        <td class="mono">${entry.user}</td>
+        <td style="color:${color}; font-weight:700;">${entry.status}</td>
+        <td class="mono">${entry.correctAns}</td>
+        <td class="mono" style="color:var(--text-muted)">${entry.timeSec.toFixed(1)}s</td>
+      `;
+      elLogBody.insertBefore(tr, elLogBody.firstChild);
+
+      updateHUD();
+      nextQuestionTimeout = setTimeout(nextQuestion, correct ? 180 : 1100);
+    }
+
+    function getActiveElapsedMs() {
+      const now = isPaused ? pauseStartMs : Date.now();
+      return Math.max(0, now - quizStartMs - pausedAccumulatedMs);
+    }
+
+    function updateTimer() {
+      if (!isQuizActive || isPaused) return;
+      const elapsed = getActiveElapsedMs();
+      if (activeSessionType === 'sprint') {
+        const rem = sprintLimitMs - elapsed;
+        document.getElementById('hudTimer').textContent = formatClock(rem);
+        if (rem <= 0) completeQuiz();
+      } else {
+        document.getElementById('hudTimer').textContent = formatClock(elapsed);
+      }
+    }
+
+    function updateHUD() {
+      const acc = totalAnswered > 0 ? Math.round((score / totalAnswered) * 100) : 0;
+      document.getElementById('hudStreak').textContent = `🔥 ${currentStreak}`;
+      document.getElementById('hudAccuracy').textContent = `${acc}%`;
+
+      if (activeSessionType === 'sprint') {
+        document.getElementById('hudProgress').textContent = `${totalAnswered} Qs`;
+        const pct = Math.min(100, (getActiveElapsedMs() / sprintLimitMs) * 100);
+        document.getElementById('hudProgressBar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('hudProgress').textContent = `${totalAnswered}/${totalPoolSize}`;
+        const pct = totalPoolSize > 0 ? Math.min(100, (totalAnswered / totalPoolSize) * 100) : 0;
+        document.getElementById('hudProgressBar').style.width = `${pct}%`;
+      }
+    }
+
+    function pauseQuiz() {
+      if (!isQuizActive) return;
+      isPaused = !isPaused;
+      const btn = document.getElementById('pauseBtn');
+      if (isPaused) {
+        pauseStartMs = Date.now();
+        clearTimeout(nextQuestionTimeout);
+        btn.textContent = 'Resume';
+        elActivePlayArea.classList.add('hidden');
+        elPausedOverlay.classList.remove('hidden');
+      } else {
+        const delta = Date.now() - pauseStartMs;
+        pausedAccumulatedMs += delta;
+        questionPausedMs += delta;
+        btn.textContent = 'Pause';
+        elPausedOverlay.classList.add('hidden');
+        elActivePlayArea.classList.remove('hidden');
+        if (elAnswer.disabled) nextQuestion();
+        else if (!elAnswer.readOnly) elAnswer.focus();
+      }
+    }
+
+    function completeQuiz() {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      isQuizActive = false;
+
+      const totalMs = getActiveElapsedMs();
+      const acc = totalAnswered > 0 ? ((score / totalAnswered) * 100).toFixed(1) : '0.0';
+      const avg = totalAnswered > 0 ? (totalMs / 1000 / totalAnswered).toFixed(1) : '0.0';
+
+      let slowestText = '-';
+      if (attemptLogs.length > 0) {
+        const slowest = attemptLogs.reduce((a, b) => (b.timeSec > a.timeSec ? b : a), attemptLogs[0]);
+        slowestText = `${slowest.qPlain} (${slowest.timeSec.toFixed(1)}s)`;
+      }
+
+      document.getElementById('repAnswered').textContent = `${score}/${totalAnswered}`;
+      document.getElementById('repAccuracy').textContent = `${acc}%`;
+      document.getElementById('repTime').textContent = formatClock(totalMs);
+      document.getElementById('repSpeed').textContent = `${avg}s/Q`;
+      document.getElementById('repStreak').textContent = `🔥 ${bestStreak}`;
+      document.getElementById('repSlowest').textContent = slowestText;
+
+      const retryBtn = document.getElementById('btnRetryMistakes');
+      if (missedQuestions.length > 0) {
+        retryBtn.textContent = `Retry Mistakes Only (${missedQuestions.length})`;
+        retryBtn.classList.remove('hidden');
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      elActivePlayArea.classList.add('hidden');
+      elPausedOverlay.classList.add('hidden');
+      elQuizControls.classList.add('hidden');
+      elReportCard.classList.remove('hidden');
+
+      if (totalAnswered > 0) {
+        saveHistory({
+          date: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          answered: totalAnswered,
+          score,
+          accuracy: parseFloat(acc),
+          avgSpeed: parseFloat(avg),
+          bestStreak,
+          duration: formatClock(totalMs)
+        });
+      }
+    }
+
+    function exportResults(ext) {
+      if (attemptLogs.length === 0) {
+        showToast('No attempts to export.');
+        return;
+      }
+      const sep = ext === 'csv' ? ',' : '\t';
+      const rows = [['Q.No', 'Question', 'Your Answer', 'Result', 'Correct Answer', 'Time (s)']];
+      [...attemptLogs].reverse().forEach(l => {
+        const q = ext === 'csv' ? `"${l.qPlain.replace(/"/g, '""')}"` : l.qPlain;
+        rows.push([l.no, q, l.user, l.status, l.correctAns, l.timeSec.toFixed(1)]);
+      });
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(sep)).join('\n')], {
+        type: ext === 'csv' ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8'
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Practice_Results.${ext}`;
+      link.click();
+      showToast(`Exported Practice_Results.${ext}`);
+    }
+
+    /* ========================================================================
+       6. HISTORY MODAL
+       ======================================================================== */
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || []; }
+      catch { return []; }
+    }
+
+    function saveHistory(rec) {
+      const list = getHistory();
+      list.unshift(rec);
+      if (list.length > 30) list.pop();
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+    }
+
+    function openHistoryModal() {
+      const list = getHistory();
+      const body = document.getElementById('historyBody');
+      document.getElementById('clearHistoryArea').innerHTML = `<button type="button" class="btn btn-danger-soft btn-sm" onclick="promptClearHistory()">Clear History</button>`;
+
+      if (list.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px 0;">No completed sessions yet.</p>`;
+      } else {
+        const bestAcc = Math.max(...list.map(i => i.accuracy));
+        const maxStreak = Math.max(...list.map(i => i.bestStreak));
+        const fastest = Math.min(...list.map(i => i.avgSpeed));
+
+        let html = `
+          <div class="history-bests">
+            <div class="subtle-box"><div class="hud-item-label">Best Acc</div><div class="hud-item-val" style="color:var(--success)">${bestAcc}%</div></div>
+            <div class="subtle-box"><div class="hud-item-label">Best Streak</div><div class="hud-item-val" style="color:var(--warning)">🔥 ${maxStreak}</div></div>
+            <div class="subtle-box"><div class="hud-item-label">Fastest</div><div class="hud-item-val" style="color:var(--primary)">${fastest}s</div></div>
+          </div>
+        `;
+        list.forEach(it => {
+          html += `
+            <div class="history-item">
+              <div>
+                <strong>${it.score}/${it.answered} (${it.accuracy}%)</strong>
+                <div style="font-size:11px; color:var(--text-muted)">${it.date} • ${it.duration}</div>
+              </div>
+              <div style="text-align:right" class="mono">
+                <strong style="color:var(--primary)">${it.avgSpeed}s/Q</strong>
+                <div style="font-size:11px; color:var(--warning)">🔥 ${it.bestStreak}</div>
+              </div>
+            </div>
+          `;
+        });
+        body.innerHTML = html;
+      }
+
+      document.getElementById('historyModal').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.add('hidden');
+    }
+
+    function promptClearHistory() {
+      document.getElementById('clearHistoryArea').innerHTML = `
+        <span style="font-size:12px; font-weight:700; color:var(--danger); margin-right:6px;">Sure?</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmClearHistory()">Yes, Clear</button>
+      `;
+    }
+
+    function confirmClearHistory() {
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      showToast('History cleared');
+      openHistoryModal();
+    }
+
+    /* ========================================================================
+       7. REFERENCE CHARTS ENGINE
+       ======================================================================== */
+    function switchRefTab(tabId) {
+      currentRefTab = tabId;
+      document.querySelectorAll('.ref-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.ref-setting-row').forEach(r => r.classList.add('hidden'));
+      document.getElementById(`setting-${tabId}`).classList.remove('hidden');
+      document.getElementById('refSearchInput').value = '';
+      renderActiveReferenceTab();
+    }
+
+    function toggleStudyBlur() {
+      studyBlurActive = !studyBlurActive;
+      allRevealed = false;
+      const wrapper = document.getElementById('refChartsWrapper');
+      wrapper.classList.toggle('study-blur-active', studyBlurActive);
+      const btn = document.getElementById('btnBlurToggle');
+      const rev = document.getElementById('btnRevealAll');
+      btn.classList.toggle('btn-primary', studyBlurActive);
+      btn.textContent = studyBlurActive ? 'Study Mode: ON' : 'Study Mode (Blur)';
+      rev.classList.toggle('hidden', !studyBlurActive);
+      rev.textContent = 'Reveal All';
+      if (!studyBlurActive) wrapper.querySelectorAll('.blur-target').forEach(el => el.classList.remove('revealed'));
+    }
+
+    function toggleRevealAll() {
+      allRevealed = !allRevealed;
+      document.querySelectorAll('#refChartsWrapper .blur-target').forEach(el => el.classList.toggle('revealed', allRevealed));
+      document.getElementById('btnRevealAll').textContent = allRevealed ? 'Hide All' : 'Reveal All';
+    }
+
+    document.getElementById('refChartsWrapper').addEventListener('click', (e) => {
+      if (!studyBlurActive) return;
+      const t = e.target.closest('.blur-target');
+      if (t) t.classList.toggle('revealed');
+    });
+
+    function handleRefSearch() {
+      const q = document.getElementById('refSearchInput').value.trim().toLowerCase();
+      const rows = document.getElementById(currentRefTab).querySelectorAll('tbody tr');
+      let first = null;
+      rows.forEach(tr => {
+        tr.classList.remove('row-highlight');
+        if (q !== '' && tr.textContent.toLowerCase().includes(q)) {
+          tr.classList.add('row-highlight');
+          if (!first) first = tr;
+        }
+      });
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function chunkArray(arr, size) {
+      const out = [];
+      for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+      return out;
+    }
+
+    function renderActiveReferenceTab() {
+      if (currentRefTab === 'ref-squares') genRefSquares();
+      else if (currentRefTab === 'ref-cubes') genRefCubes();
+      else if (currentRefTab === 'ref-tables') genRefTables();
+      else if (currentRefTab === 'ref-fractions') genRefFractions();
+      else if (currentRefTab === 'ref-powers') genRefPowers();
+      else if (currentRefTab === 'ref-alphabet') genRefAlphabet();
+      handleRefSearch();
+    }
+
+    function genRefSquares() {
+      const s = Math.max(1, parseInt(document.getElementById('ref-sq-start').value) || 2);
+      const e = Math.min(s + 200, Math.max(s, parseInt(document.getElementById('ref-sq-end').value) || 50));
+      const items = [];
+      for (let i = s; i <= e; i++) items.push({ expr: `${i}<sup>2</sup>`, val: (i * i).toLocaleString() });
+      document.getElementById('ref-squares-grid').innerHTML = chunkArray(items, 17).map(ch => `
+        <table class="ref-table">
+          <thead><tr><th style="background:var(--square-color);color:#fff;">Num</th><th style="background:var(--square-color);color:#fff;">Square</th></tr></thead>
+          <tbody>${ch.map(it => `<tr><td><span class="math-expr">${it.expr}</span></td><td><span class="blur-target mono" style="font-weight:700;color:var(--square-color)">${it.val}</span></td></tr>`).join('')}</tbody>
+        </table>
+      `).join('');
+    }
+
+    function genRefCubes() {
+      const s = Math.max(1, parseInt(document.getElementById('ref-cu-start').value) || 1);
+      const e = Math.min(s + 100, Math.max(s, parseInt(document.getElementById('ref-cu-end').value) || 30));
+      const items = [];
+      for (let i = s; i <= e; i++) items.push({ expr: `${i}<sup>3</sup>`, val: (i * i * i).toLocaleString() });
+      document.getElementById('ref-cubes-grid').innerHTML = chunkArray(items, 15).map(ch => `
+        <table class="ref-table">
+          <thead><tr><th style="background:var(--cube-color);color:#fff;">Num</th><th style="background:var(--cube-color);color:#fff;">Cube</th></tr></thead>
+          <tbody>${ch.map(it => `<tr><td><span class="math-expr">${it.expr}</span></td><td><span class="blur-target mono" style="font-weight:700;color:var(--cube-color)">${it.val}</span></td></tr>`).join('')}</tbody>
+        </table>
+      `).join('');
+    }
+
+    function genRefTables() {
+      const s = Math.max(1, parseInt(document.getElementById('ref-ta-start').value) || 1);
+      const e = Math.min(s + 50, Math.max(s, parseInt(document.getElementById('ref-ta-end').value) || 25));
+      const lim = Math.min(30, Math.max(1, parseInt(document.getElementById('ref-ta-limit').value) || 10));
+      let html = '';
+      for (let i = s; i <= e; i++) {
+        let rows = '';
+        for (let j = 1; j <= lim; j++) {
+          rows += `<tr><td class="mono" style="text-align:left;padding-left:10px;">${i} <span style="color:var(--text-muted)">× ${j} =</span> <strong class="blur-target" style="color:var(--table-color)">${(i * j).toLocaleString()}</strong></td></tr>`;
+        }
+        html += `<table class="ref-table"><thead><tr><th style="background:var(--table-color);color:#fff;">Table ${i}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+      document.getElementById('ref-tables-grid').innerHTML = html;
+    }
+
+    function genRefFractions() {
+      const maxD = Math.min(30, Math.max(2, parseInt(document.getElementById('ref-frac-max').value) || 12));
+      let html = '';
+      for (let d = 2; d <= maxD; d++) {
+        let rows = '';
+        for (let n = 1; n < d; n++) {
+          const dec = (n / d).toFixed(4).replace(/\.?0+$/, '');
+          const pct = ((n / d) * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
+          const mixed = getMixedPercentage(n, d) + '%';
+          rows += `<tr><td><span class="math-expr"><sup>${n}</sup>&frasl;<sub>${d}</sub></span></td><td><span class="blur-target mono" style="font-size:12px;font-weight:700;color:var(--fraction-color)">${mixed}</span></td><td><span class="blur-target mono" style="font-size:12px;">${pct}</span></td><td><span class="blur-target mono" style="font-size:12px;color:var(--text-muted)">${dec}</span></td></tr>`;
+        }
+        html += `<table class="ref-table"><thead><tr><th colspan="4" style="background:var(--fraction-color);color:#fff;">Base 1/${d}</th></tr><tr style="background:var(--bg-subtle);font-size:11px;"><th>Frac</th><th>Mixed %</th><th>Dec %</th><th>Dec</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+      document.getElementById('ref-fractions-grid').innerHTML = html;
+    }
+
+    function genRefPowers() {
+      const maxP = Math.min(16, Math.max(2, parseInt(document.getElementById('ref-pow-max').value) || 12));
+      const bases = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+      document.getElementById('ref-powers-grid').innerHTML = bases.map(b => {
+        let lim = b === 2 ? maxP : b === 3 ? Math.min(maxP, 8) : Math.min(maxP, 6);
+        if (b === 10) lim = Math.min(maxP, 9);
+        let rows = '';
+        for (let p = 1; p <= lim; p++) {
+          rows += `<tr><td><span class="math-expr">${b}<sup>${p}</sup></span></td><td><span class="blur-target mono" style="font-weight:700;color:var(--power-color)">${Math.pow(b, p).toLocaleString()}</span></td></tr>`;
+        }
+        return `<table class="ref-table"><thead><tr><th colspan="2" style="background:var(--power-color);color:#fff;">Powers of ${b}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }).join('');
+    }
+
+    function genRefAlphabet() {
+      const size = parseInt(document.getElementById('ref-alpha-group').value) || 9;
+      const ejoty = new Set(['E', 'J', 'O', 'T', 'Y']);
+      const list = [];
+      for (let i = 0; i < 26; i++) {
+        const ch = String.fromCharCode(65 + i);
+        const opp = String.fromCharCode(90 - i);
+        list.push({ ch, fwd: i + 1, rev: 26 - i, pair: `${ch}↔${opp}`, isEjoty: ejoty.has(ch) });
+      }
+      document.getElementById('ref-alphabet-grid').innerHTML = chunkArray(list, size).map(ch => `
+        <table class="ref-table">
+          <thead><tr><th style="background:var(--alphabet-color);color:#fff;">Char</th><th style="background:var(--alphabet-color);color:#fff;">Fwd</th><th style="background:var(--alphabet-color);color:#fff;">Rev</th><th style="background:var(--alphabet-color);color:#fff;">Pair</th></tr></thead>
+          <tbody>${ch.map(it => `<tr class="${it.isEjoty ? 'ejoty-row' : ''}"><td><strong class="mono" style="color:var(--alphabet-color)">${it.ch}${it.isEjoty ? '★' : ''}</strong></td><td><span class="blur-target mono" style="font-weight:700;color:var(--square-color)">${it.fwd}</span></td><td><span class="blur-target mono" style="font-weight:700;color:var(--danger)">${it.rev}</span></td><td><span class="blur-target mono" style="font-size:12px;">${it.pair}</span></td></tr>`).join('')}</tbody>
+        </table>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
