@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Private Vault</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #334155;
+      --muted: #64748b;
+      --ring: rgba(79, 70, 229, 0.22);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
+
+    /* Center Auth / Setup Cards */
+    .center-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 1rem; background: linear-gradient(150deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .auth-card {
+      width: 100%; max-width: 440px; background: var(--surface); border-radius: 18px; padding: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(15,23,42,0.08); border: 1px solid var(--border);
+    }
+    .auth-card h1 { margin: 0 0 0.25rem; font-size: 1.4rem; color: var(--primary); }
+    .auth-sub { margin: 0 0 1.15rem; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .field label { font-size: 0.76rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 16px; background: var(--surface); color: var(--text); min-height: 44px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+    textarea { resize: vertical; min-height: 76px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid transparent;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; min-height: 42px; transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.78rem; min-height: 34px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .btn-link { background: none; border: none; color: var(--accent); font-size: 0.84rem; font-weight: 600; cursor: pointer; padding: 0.25rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Header */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
+    .topbar-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0.65rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--primary); display: flex; align-items: center; gap: 0.45rem; }
+    .brand span { color: var(--accent); }
+    .user-chip { font-size: 0.74rem; background: var(--accent-soft); color: var(--accent); padding: 0.18rem 0.5rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .topbar-actions { display: flex; gap: 0.4rem; align-items: center; }
+
+    .container { max-width: 1100px; margin: 1.15rem auto; padding: 0 1rem 3rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .toolbar input, .toolbar select { width: auto; min-width: 150px; padding: 0.46rem 0.75rem; font-size: 0.88rem; min-height: 38px; }
+
+    /* Badges & Icons */
+    .badge { display: inline-flex; align-items: center; padding: 0.16rem 0.52rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .badge-paid { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-unpaid { background: var(--danger-bg); color: var(--danger); }
+    .badge-empty { background: #f1f5f9; color: var(--muted); }
+    .badge-bill { background: var(--accent-soft); color: var(--accent); }
+
+    .svg-ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; pointer-events: none; flex-shrink: 0; }
+    .act-group { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: nowrap; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; padding: 0; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.15s; flex-shrink: 0; text-decoration: none;
+    }
+    .icon-btn:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--primary); }
+    .icon-btn.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .icon-btn.danger:hover { background: var(--danger); color: #fff; }
+    .icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning svg { animation: spin 0.85s linear infinite; }
+
+    /* Password Input with Eye Toggle */
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap input { padding-right: 2.85rem; }
+    .pwd-eye-btn {
+      position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border: none; background: transparent; color: var(--muted);
+      border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .pwd-eye-btn:hover { background: #f1f5f9; color: var(--accent); }
+
+    /* Vault Cards */
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
+    .vault-card {
+      border: 1px solid var(--border); border-radius: 14px; padding: 1rem; background: var(--surface);
+      display: flex; flex-direction: column; gap: 0.7rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04); transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .vault-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 16px rgba(15,23,42,0.06); }
+    .vault-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; }
+    .vault-head-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+    .vault-avatar {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.92rem;
+    }
+    .vault-title-wrap { min-width: 0; }
+    .vault-svc { font-size: 0.98rem; font-weight: 800; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vault-sub { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.15rem; flex-wrap: wrap; }
+    .vault-field {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.5rem 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .vault-field-main { min-width: 0; flex: 1; }
+    .vault-field-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.12rem; }
+    .vault-field-val { font-size: 0.87rem; color: var(--primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vault-field-val.revealed { white-space: normal; word-break: break-all; }
+    .vault-note {
+      font-size: 0.8rem; color: var(--text); background: #fffbeb; border-left: 3px solid #f59e0b;
+      padding: 0.45rem 0.65rem; border-radius: 6px; line-height: 1.4;
+    }
+    .vault-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.74rem; color: var(--muted);
+    }
+    .vault-url-link { color: var(--accent); text-decoration: none; font-weight: 600; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vault-url-link:hover { text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; word-break: break-all; }
+
+    /* Alerts, Modals & Toast */
+    .msg-box { padding: 0.7rem 0.85rem; border-radius: 10px; font-size: 0.85rem; margin-bottom: 0.9rem; line-height: 1.45; }
+    .msg-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .msg-info { background: var(--accent-soft); color: #3730a3; border: 1px solid #c7d2fe; }
+
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--primary); color: #fff;
+      padding: 0.72rem 1.1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.25); z-index: 100; max-width: 340px;
+    }
+    .toast.err { background: var(--danger); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.48); display: flex;
+      align-items: center; justify-content: center; padding: 1rem; z-index: 60;
+    }
+    .modal {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 16px; padding: 1.35rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28);
+    }
+    .modal h2 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--primary); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.1rem; }
+
+    .conn-bar {
+      display: flex; align-items: center; justify-content: space-between; margin-top: 1.15rem;
+      padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+    }
+    .dot-ok { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 0.35rem; }
+    .empty { text-align: center; padding: 1.65rem 1rem; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .topbar-inner { padding: 0.55rem 0.75rem; }
+      .brand { font-size: 1rem; }
+      .user-chip { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar-group { width: 100%; }
+      .toolbar input, .toolbar select { flex: 1; min-width: 120px; width: 100%; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal { border-radius: 18px 18px 0 0; max-height: 92vh; padding: 1.25rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom)); }
+      .toast { left: 0.75rem; right: 0.75rem; max-width: none; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEW 1: BACKEND URL SETUP (Never hardcoded; always blank on open) -->
+  <div id="view-setup" class="center-wrap hidden">
+    <div class="auth-card">
+      <h1>Connect Vault Backend</h1>
+      <p class="auth-sub">Paste your Vault Apps Script Web App URL to connect this device.</p>
+      <div id="setup-err" class="msg-box msg-err hidden"></div>
+      <div class="field">
+        <label for="setup-url">Backend URL</label>
+        <input type="url" id="setup-url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-save-url">Save &amp; Test Connection</button>
+      <div style="margin-top:0.85rem;text-align:center;">
+        <button class="btn-link hidden" id="btn-cancel-url">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: SIGN IN -->
+  <div id="view-login" class="center-wrap hidden">
+    <div class="auth-card">
+      <h1>Private Vault</h1>
+      <p class="auth-sub">Sign in to access your encrypted password vault.</p>
+      <div id="login-err" class="msg-box msg-err hidden"></div>
+      <form id="form-login">
+        <div class="field"><label for="login-user">Username</label><input type="text" id="login-user" autocomplete="username" required></div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="login-pass" autocomplete="current-password" required>
+            <button type="button" class="pwd-eye-btn" data-toggle-input="login-pass" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login">Sign In</button>
+      </form>
+      <div class="conn-bar">
+        <span><span class="dot-ok"></span>Backend Connected</span>
+        <button class="btn-link" id="btn-change-url-pub">Change URL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: VAULT APP -->
+  <div id="view-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">Private<span>Vault</span> <span id="hdr-user" class="user-chip" title="Change My Login Password"></span></div>
+        <div class="topbar-actions">
+          <button class="icon-btn hidden" id="btn-team" title="Team Users"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+          <button class="icon-btn" id="btn-my-pass" title="Change My Login Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
+          <button class="icon-btn" id="btn-refresh" title="Sync Vault"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+          <button class="icon-btn" id="btn-settings" title="Backend URL"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+          <button class="icon-btn danger" id="btn-logout" title="Sign Out"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="vault-loading" class="panel empty">Loading encrypted vault...</div>
+
+      <div id="vault-init" class="panel hidden" style="max-width:460px;margin:0 auto;">
+        <h2 style="margin-top:0;color:var(--primary);">Create Your Private Vault</h2>
+        <p class="auth-sub" style="margin-bottom:1rem;">Your vault is encrypted in your browser and visible only to your account. Your <strong>Master Password</strong> is never sent to the server.</p>
+        <div id="vault-init-err" class="msg-box msg-err hidden"></div>
+        <form id="form-vault-init">
+          <div class="field"><label for="v-init-p1">Master Password (min 8 chars)</label><div class="pwd-wrap"><input type="password" id="v-init-p1" required minlength="8"><button type="button" class="pwd-eye-btn" data-toggle-input="v-init-p1" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+          <div class="field"><label for="v-init-p2">Confirm Master Password</label><div class="pwd-wrap"><input type="password" id="v-init-p2" required minlength="8"><button type="button" class="pwd-eye-btn" data-toggle-input="v-init-p2" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+          <div class="field"><label for="v-init-hint">Password Hint (Optional)</label><input type="text" id="v-init-hint" maxlength="140" placeholder="e.g. First bike + college hostel (stored unencrypted)"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-v-init">Create Vault Key</button>
+        </form>
+      </div>
+
+      <div id="vault-lock" class="panel hidden" style="max-width:440px;margin:0 auto;">
+        <h2 style="margin-top:0;color:var(--primary);">Unlock Private Vault</h2>
+        <p class="auth-sub" style="margin-bottom:1rem;">Enter your Master Password to decrypt your saved passwords on this device.</p>
+        <div id="vault-lock-err" class="msg-box msg-err hidden"></div>
+        <form id="form-vault-unlock">
+          <div class="field"><label for="v-unlock-pass">Master Password</label><div class="pwd-wrap"><input type="password" id="v-unlock-pass" required><button type="button" class="pwd-eye-btn" data-toggle-input="v-unlock-pass" title="Show/Hide Password"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-v-unlock">Unlock Vault</button>
+        </form>
+        <div id="vault-hint-wrap" class="hidden" style="margin-top:0.85rem;text-align:center;">
+          <button type="button" class="btn-link" id="btn-toggle-hint">Show Password Hint</button>
+          <div id="vault-hint-box" class="msg-box msg-info hidden" style="margin-top:0.5rem;margin-bottom:0;text-align:left;"></div>
+        </div>
+      </div>
+
+      <div id="vault-open" class="hidden">
+        <div class="panel">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="v-search" placeholder="Search service, username, notes...">
+              <select id="v-filter-cat"><option value="">All Categories</option></select>
+            </div>
+            <div class="toolbar-group">
+              <button class="icon-btn" id="btn-v-security" title="Vault Password &amp; Hint"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
+              <button class="btn btn-secondary" id="btn-v-lock" title="Lock Vault"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Lock</span></button>
+              <button class="btn btn-primary" id="btn-add-pwd">+ Add Password</button>
+            </div>
+          </div>
+          <div id="vault-list" class="vault-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop hidden"><div class="modal" id="modal-box"></div></div>
+  <div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const URL_KEY = 'pv_backend_url';
+  const TOKEN_KEY = 'pv_token_v2';
+  const USER_KEY = 'pv_user_v2';
+  const VAULT_SENTINEL = 'VAULT_VERIFIED_V1';
+  const PBKDF2_ITERS = 310000;
+
+  const state = {
+    backendUrl: localStorage.getItem(URL_KEY) || '',
+    token: sessionStorage.getItem(TOKEN_KEY) || '',
+    user: (() => { try { return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null'); } catch { return null; } })(),
+    vaultLoaded: false,
+    vaultSalt: '',
+    vaultCheck: '',
+    vaultHint: '',
+    vaultKey: null,
+    rawVaultEntries: [],
+    decryptedVault: [],
+    revealedPwdIds: new Set()
+  };
+
+  // =========================================================================
+  // HELPERS
+  // =========================================================================
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmtDate = (iso) => {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${m[3]}-${MONTHS_SHORT[parseInt(m[2], 10) - 1] || m[2]}-${m[1]}` : String(iso || '');
+  };
+  const safeHref = (u) => {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    try {
+      const p = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s);
+      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+    } catch { return ''; }
+  };
+
+  let toastTimer;
+  function toast(msg, isErr = false) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+  }
+  function showMsg(el, text) {
+    if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.textContent = text;
+    el.classList.remove('hidden');
+  }
+  function copyText(t, label = 'Copied!') {
+    if (!navigator.clipboard) { toast('Clipboard unavailable.', true); return; }
+    navigator.clipboard.writeText(t).then(() => toast(label)).catch(() => toast('Copy failed.', true));
+  }
+  function genPassword(len = 16) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_+=';
+    return Array.from(crypto.getRandomValues(new Uint32Array(len)), x => chars[x % chars.length]).join('');
+  }
+
+  const ICO = {
+    eye: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+    copy: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    edit: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+    ext: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+  };
+
+  function vaultAvatarStyle(name) {
+    const palettes = [
+      ['#eef2ff', '#4338ca'], ['#ecfdf5', '#047857'], ['#fef3c7', '#b45309'],
+      ['#fce7f3', '#be185d'], ['#e0f2fe', '#0369a1'], ['#f3e8ff', '#7e22ce']
+    ];
+    let h = 0;
+    const s = String(name || 'V');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % palettes.length;
+    return `background:${palettes[h][0]};color:${palettes[h][1]};`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-toggle-input]');
+    if (!btn) return;
+    const inp = $(btn.dataset.toggleInput);
+    if (!inp) return;
+    const reveal = inp.type === 'password';
+    inp.type = reveal ? 'text' : 'password';
+    btn.innerHTML = reveal ? ICO.eyeOff : ICO.eye;
+    btn.title = reveal ? 'Hide Password' : 'Show Password';
+  });
+
+  // =========================================================================
+  // WEB CRYPTO API (AES-256-GCM)
+  // =========================================================================
+  const te = new TextEncoder(), td = new TextDecoder();
+  const toB64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); };
+  const fromB64 = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const makeSalt = () => 'salt1:' + toB64(crypto.getRandomValues(new Uint8Array(16)));
+
+  async function deriveKey(masterPass, storedSalt) {
+    if (!window.crypto || !crypto.subtle) throw new Error('Web Crypto requires HTTPS (GitHub Pages) or localhost.');
+    const base = await crypto.subtle.importKey('raw', te.encode(masterPass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: fromB64(storedSalt.replace(/^salt1:/, '')), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+    );
+  }
+  async function encField(plain, key) {
+    if (!plain) return '';
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(plain));
+    return `enc1:${toB64(iv)}:${toB64(new Uint8Array(ct))}`;
+  }
+  async function decField(payload, key) {
+    if (!payload) return '';
+    if (!payload.startsWith('enc1:')) return payload;
+    const [, iv, ct] = payload.split(':');
+    return td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(iv) }, key, fromB64(ct)));
+  }
+
+  // =========================================================================
+  // API CLIENT
+  // =========================================================================
+  async function api(action, payload = {}, overrideUrl = null) {
+    const url = overrideUrl || state.backendUrl;
+    if (!url) throw new Error('Backend URL not configured.');
+    const body = { action, ...payload };
+    if (state.token && !['login', 'ping'].includes(action)) body.token = state.token;
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow'
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch {
+      throw new Error('Unexpected backend response. Check that your URL ends with /exec and access is set to Anyone.');
+    }
+    if (data.authError && action !== 'login') {
+      doLocalLogout();
+      showMsg($('login-err'), data.error || 'Session expired.');
+      throw new Error(data.error || 'Session expired.');
+    }
+    if (!data.ok) throw new Error(data.error || 'Action failed.');
+    return data;
+  }
+
+  // =========================================================================
+  // VIEWS & MODALS
+  // =========================================================================
+  function showView(name) {
+    $('view-setup').classList.toggle('hidden', name !== 'setup');
+    $('view-login').classList.toggle('hidden', name !== 'login');
+    $('view-app').classList.toggle('hidden', name !== 'app');
+    if (name === 'setup') {
+      $('setup-url').value = '';
+      $('btn-cancel-url').classList.toggle('hidden', !state.backendUrl);
+      showMsg($('setup-err'), '');
+    }
+    if (name === 'login') showMsg($('login-err'), '');
+    if (name === 'app' && state.user) {
+      $('hdr-user').textContent = state.user.displayName || state.user.username;
+      $('btn-team').classList.toggle('hidden', state.user.role !== 'admin');
+    }
+  }
+
+  function doLocalLogout() {
+    state.token = ''; state.user = null; state.vaultKey = null; state.vaultLoaded = false; state.vaultHint = '';
+    state.rawVaultEntries = []; state.decryptedVault = []; state.revealedPwdIds.clear();
+    sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(USER_KEY);
+    showView(state.backendUrl ? 'login' : 'setup');
+  }
+
+  function openModal(html) { $('modal-box').innerHTML = html; $('modal-root').classList.remove('hidden'); }
+  function closeModal() { $('modal-root').classList.add('hidden'); $('modal-box').innerHTML = ''; }
+  $('modal-root').addEventListener('click', (e) => { if (e.target === $('modal-root')) closeModal(); });
+
+  // =========================================================================
+  // VAULT LOGIC
+  // =========================================================================
+  async function loadVault() {
+    $('vault-loading').classList.toggle('hidden', state.vaultLoaded);
+    try {
+      const data = await api('getVaultData');
+      state.vaultLoaded = true;
+      state.vaultSalt = data.config.vaultSalt || '';
+      state.vaultCheck = data.config.vaultCheck || '';
+      state.vaultHint = data.config.vaultHint || '';
+      state.rawVaultEntries = data.passwords || [];
+      $('vault-loading').classList.add('hidden');
+      renderVaultState();
+      if (state.vaultKey) await decryptAllVaultEntries();
+    } catch (err) {
+      $('vault-loading').classList.add('hidden');
+      toast(err.message, true);
+    }
+  }
+
+  function renderVaultState() {
+    const hasVault = Boolean(state.vaultSalt && state.vaultCheck);
+    $('vault-init').classList.toggle('hidden', hasVault);
+    $('vault-lock').classList.toggle('hidden', !hasVault || Boolean(state.vaultKey));
+    $('vault-open').classList.toggle('hidden', !hasVault || !state.vaultKey);
+    $('vault-hint-wrap').classList.toggle('hidden', !state.vaultHint);
+    $('vault-hint-box').classList.add('hidden');
+    $('vault-hint-box').textContent = '';
+    $('btn-toggle-hint').textContent = 'Show Password Hint';
+    if (hasVault && state.vaultKey) renderVaultList();
+  }
+
+  async function decryptAllVaultEntries() {
+    const out = [];
+    for (const item of state.rawVaultEntries) {
+      try {
+        out.push({
+          ...item,
+          username: await decField(item.usernameEnc, state.vaultKey),
+          password: await decField(item.passwordEnc, state.vaultKey),
+          notes: await decField(item.notesEnc, state.vaultKey),
+          decryptError: false
+        });
+      } catch {
+        out.push({ ...item, username: '', password: '', notes: '', decryptError: true });
+      }
+    }
+    state.decryptedVault = out;
+    renderVaultState();
+  }
+
+  function renderVaultList() {
+    const cats = Array.from(new Set(state.decryptedVault.map(x => x.category).filter(Boolean))).sort();
+    const sel = $('v-filter-cat');
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">All Categories</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (cats.includes(prev)) sel.value = prev;
+
+    const q = $('v-search').value.trim().toLowerCase();
+    const cf = sel.value;
+    const rows = state.decryptedVault.filter(e => {
+      if (cf && e.category !== cf) return false;
+      if (q && !`${e.service} ${e.username} ${e.category} ${e.notes} ${e.url}`.toLowerCase().includes(q)) return false;
+      return true;
+    }).sort((a, b) => a.service.localeCompare(b.service));
+
+    $('vault-list').innerHTML = rows.length ? rows.map(item => {
+      const shown = state.revealedPwdIds.has(item.entryId);
+      const href = safeHref(item.url);
+      let host = '';
+      if (href) { try { host = new URL(href).hostname.replace(/^www\./, ''); } catch {} }
+      const initials = (item.service.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || item.service.slice(0, 2) || 'V').toUpperCase();
+
+      return `
+        <div class="vault-card">
+          <div class="vault-head">
+            <div class="vault-head-left">
+              <div class="vault-avatar" style="${vaultAvatarStyle(item.service)}">${esc(initials)}</div>
+              <div class="vault-title-wrap">
+                <div class="vault-svc" title="${esc(item.service)}">${esc(item.service)}</div>
+                <div class="vault-sub">${item.category ? `<span class="badge badge-bill">${esc(item.category)}</span>` : ''}</div>
+              </div>
+            </div>
+            <div class="act-group">
+              ${href ? `<a class="icon-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(host || 'Link')}">${ICO.ext}</a>` : ''}
+              <button class="icon-btn" data-act="edit-pwd" data-id="${esc(item.entryId)}" title="Edit Entry">${ICO.edit}</button>
+              <button class="icon-btn danger" data-act="del-pwd" data-id="${esc(item.entryId)}" title="Delete Entry">${ICO.trash}</button>
+            </div>
+          </div>
+
+          ${item.decryptError ? `<div class="msg-box msg-err" style="margin:0;">Failed to decrypt row.</div>` : `
+            ${item.username ? `
+              <div class="vault-field">
+                <div class="vault-field-main">
+                  <div class="vault-field-lbl">Username / ID</div>
+                  <div class="vault-field-val mono" title="${esc(item.username)}">${esc(item.username)}</div>
+                </div>
+                <button class="icon-btn" data-act="copy-val" data-val="${esc(item.username)}" title="Copy Username">${ICO.copy}</button>
+              </div>` : ''}
+
+            <div class="vault-field">
+              <div class="vault-field-main">
+                <div class="vault-field-lbl">Password</div>
+                <div class="vault-field-val mono ${shown ? 'revealed' : ''}">${shown ? esc(item.password) : '&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;'}</div>
+              </div>
+              <div class="act-group">
+                <button class="icon-btn" data-act="toggle-pwd" data-id="${esc(item.entryId)}" title="${shown ? 'Hide Password' : 'Show Password'}">${shown ? ICO.eyeOff : ICO.eye}</button>
+                <button class="icon-btn" data-act="copy-val" data-val="${esc(item.password)}" title="Copy Password">${ICO.copy}</button>
+              </div>
+            </div>
+
+            ${item.notes ? `<div class="vault-note">${esc(item.notes)}</div>` : ''}
+          `}
+
+          <div class="vault-foot">
+            ${href ? `<a class="vault-url-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(host || item.url)}</a>` : '<span></span>'}
+            <span>Updated ${esc(fmtDate(item.lastUpdated))}</span>
+          </div>
+        </div>
+      `;
+    }).join('') : `<div class="empty" style="grid-column:1/-1;">No passwords saved yet.</div>`;
+  }
+
+  // =========================================================================
+  // MODALS
+  // =========================================================================
+  function openPasswordModal(existing = null) {
+    openModal(`
+      <h2>${existing ? 'Edit Password' : 'Add Password'}</h2>
+      <form id="m-form-pwd">
+        <div class="form-grid">
+          <div class="field"><label>Service</label><input type="text" id="mv-svc" value="${esc(existing ? existing.service : '')}" required placeholder="e.g. Google"></div>
+          <div class="field"><label>Category</label><input type="text" id="mv-cat" value="${esc(existing ? existing.category : '')}" placeholder="Personal / Work"></div>
+        </div>
+        <div class="field"><label>Username / Email (Encrypted)</label><input type="text" id="mv-user" value="${esc(existing ? existing.username : '')}"></div>
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label>Password (Encrypted)</label>
+            <button type="button" class="btn-link" id="mv-gen">Generate Strong</button>
+          </div>
+          <div class="pwd-wrap">
+            <input type="password" id="mv-pwd" class="mono" autocomplete="new-password" value="${esc(existing ? existing.password : '')}" required>
+            <button type="button" class="pwd-eye-btn" data-toggle-input="mv-pwd" title="Show/Hide Password">${ICO.eye}</button>
+          </div>
+        </div>
+        <div class="field"><label>URL</label><input type="text" id="mv-url" value="${esc(existing ? existing.url : '')}" placeholder="https://mail.google.com"></div>
+        <div class="field"><label>Notes (Encrypted)</label><textarea id="mv-notes">${esc(existing ? existing.notes : '')}</textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="m-save">Encrypt &amp; Save</button>
+        </div>
+      </form>
+    `);
+    $('m-cancel').onclick = closeModal;
+    $('mv-gen').onclick = () => { $('mv-pwd').value = genPassword(16); };
+    $('m-form-pwd').onsubmit = async (e) => {
+      e.preventDefault();
+      $('m-save').disabled = true;
+      try {
+        const plainUser = $('mv-user').value.trim(), plainPwd = $('mv-pwd').value, plainNotes = $('mv-notes').value.trim();
+        const res = await api('savePassword', {
+          entryId: existing ? existing.entryId : undefined,
+          service: $('mv-svc').value.trim(), category: $('mv-cat').value.trim(), url: $('mv-url').value.trim(),
+          usernameEnc: await encField(plainUser, state.vaultKey),
+          passwordEnc: await encField(plainPwd, state.vaultKey),
+          notesEnc: await encField(plainNotes, state.vaultKey)
+        });
+        const decObj = { ...res.entry, username: plainUser, password: plainPwd, notes: plainNotes, decryptError: false };
+        if (existing) {
+          const i1 = state.rawVaultEntries.findIndex(x => x.entryId === existing.entryId);
+          if (i1 !== -1) state.rawVaultEntries[i1] = res.entry;
+          const i2 = state.decryptedVault.findIndex(x => x.entryId === existing.entryId);
+          if (i2 !== -1) state.decryptedVault[i2] = decObj;
+        } else {
+          state.rawVaultEntries.push(res.entry);
+          state.decryptedVault.push(decObj);
+        }
+        closeModal();
+        renderVaultList();
+        toast('Encrypted & saved.');
+      } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
+    };
+  }
+
+  function openMyPasswordModal() {
+    openModal(`
+      <h2>Change My Login Password</h2>
+      <p style="font-size:0.83rem;color:var(--muted);margin:-0.5rem 0 0.9rem;">Updating sign-in password for <strong>@${esc(state.user?.username)}</strong>. Your Vault Master Password is not affected.</p>
+      <div id="mpw-err" class="msg-box msg-err hidden"></div>
+      <form id="m-form-mypw">
+        <div class="field"><label>Current Password</label><div class="pwd-wrap"><input type="password" id="mpw-curr" autocomplete="current-password" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-curr">${ICO.eye}</button></div></div>
+        <div class="field"><label>New Password (min 6 chars)</label><div class="pwd-wrap"><input type="password" id="mpw-n1" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n1">${ICO.eye}</button></div></div>
+        <div class="field"><label>Confirm New Password</label><div class="pwd-wrap"><input type="password" id="mpw-n2" autocomplete="new-password" minlength="6" required><button type="button" class="pwd-eye-btn" data-toggle-input="mpw-n2">${ICO.eye}</button></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="m-save">Update Password</button>
+        </div>
+      </form>
+    `);
+    $('m-cancel').onclick = closeModal;
+    $('m-form-mypw').onsubmit = async (e) => {
+      e.preventDefault();
+      const curr = $('mpw-curr').value, n1 = $('mpw-n1').value, n2 = $('mpw-n2').value;
+      if (n1 !== n2) { showMsg($('mpw-err'), 'New passwords do not match.'); return; }
+      $('m-save').disabled = true;
+      showMsg($('mpw-err'), '');
+      try {
+        await api('changeMyPassword', { currentPassword: curr, newPassword: n1 });
+        closeModal();
+        toast('Login password updated!');
+      } catch (err) { showMsg($('mpw-err'), err.message); $('m-save').disabled = false; }
+    };
+  }
+
+  function openVaultSecurityModal() {
+    openModal(`
+      <h2>Vault Password &amp; Hint</h2>
+      <div id="vsec-err" class="msg-box msg-err hidden"></div>
+
+      <form id="m-form-vhint" style="padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border);">
+        <div class="field" style="margin-bottom:0.6rem;">
+          <label>Master Password Hint (Optional)</label>
+          <input type="text" id="mv-sec-hint" maxlength="140" value="${esc(state.vaultHint)}" placeholder="Leave blank to remove">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <span style="font-size:0.75rem;color:var(--muted);">Stored unencrypted so it can be shown before unlock.</span>
+          <button type="submit" class="btn btn-secondary btn-sm" id="btn-save-vhint">Save Hint</button>
+        </div>
+      </form>
+
+      <form id="m-form-vpass">
+        <strong style="display:block;font-size:0.9rem;color:var(--primary);margin-bottom:0.3rem;">Change Vault Master Password</strong>
+        <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.85rem;">Re-encrypts all your vault entries in this browser with a fresh salt and saves them atomically.</p>
+        <div class="field"><label>Current Master Password</label><div class="pwd-wrap"><input type="password" id="mv-curr" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-curr">${ICO.eye}</button></div></div>
+        <div class="field"><label>New Master Password (min 8 chars)</label><div class="pwd-wrap"><input type="password" id="mv-n1" minlength="8" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-n1">${ICO.eye}</button></div></div>
+        <div class="field"><label>Confirm New Master Password</label><div class="pwd-wrap"><input type="password" id="mv-n2" minlength="8" required><button type="button" class="pwd-eye-btn" data-toggle-input="mv-n2">${ICO.eye}</button></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="m-cancel">Close</button>
+          <button type="submit" class="btn btn-primary" id="m-save-vpwd">Re-Encrypt &amp; Change</button>
+        </div>
+      </form>
+    `);
+    $('m-cancel').onclick = closeModal;
+
+    $('m-form-vhint').onsubmit = async (e) => {
+      e.preventDefault();
+      $('btn-save-vhint').disabled = true;
+      showMsg($('vsec-err'), '');
+      try {
+        const res = await api('updateVaultHint', { vaultHint: $('mv-sec-hint').value.trim() });
+        state.vaultHint = res.vaultHint || '';
+        toast(state.vaultHint ? 'Password hint saved.' : 'Password hint cleared.');
+      } catch (err) { showMsg($('vsec-err'), err.message); }
+      finally { $('btn-save-vhint').disabled = false; }
+    };
+
+    $('m-form-vpass').onsubmit = async (e) => {
+      e.preventDefault();
+      const curr = $('mv-curr').value, n1 = $('mv-n1').value, n2 = $('mv-n2').value;
+      if (n1 !== n2) { showMsg($('vsec-err'), 'New Master Passwords do not match.'); return; }
+      if (n1 === curr) { showMsg($('vsec-err'), 'New Master Password must be different.'); return; }
+      $('m-save-vpwd').disabled = true;
+      $('m-save-vpwd').textContent = 'Re-encrypting...';
+      showMsg($('vsec-err'), '');
+      try {
+        const oldKey = await deriveKey(curr, state.vaultSalt);
+        try {
+          if (await decField(state.vaultCheck, oldKey) !== VAULT_SENTINEL) throw new Error('bad');
+        } catch { throw new Error('Current Master Password is incorrect.'); }
+
+        const fresh = await api('getVaultData');
+        const plains = [];
+        for (const item of (fresh.passwords || [])) {
+          try {
+            plains.push({
+              ...item,
+              username: await decField(item.usernameEnc, oldKey),
+              password: await decField(item.passwordEnc, oldKey),
+              notes: await decField(item.notesEnc, oldKey)
+            });
+          } catch {
+            throw new Error(`Could not decrypt "${item.service}". Aborted safely.`);
+          }
+        }
+
+        const newSalt = makeSalt();
+        const newKey = await deriveKey(n1, newSalt);
+        const newCheck = await encField(VAULT_SENTINEL, newKey);
+        const reEncrypted = [], newRaw = [], newDec = [];
+        for (const p of plains) {
+          const usernameEnc = await encField(p.username, newKey);
+          const passwordEnc = await encField(p.password, newKey);
+          const notesEnc = await encField(p.notes, newKey);
+          reEncrypted.push({ entryId: p.entryId, usernameEnc, passwordEnc, notesEnc });
+          newRaw.push({ ...p, usernameEnc, passwordEnc, notesEnc });
+          newDec.push({ ...p, usernameEnc, passwordEnc, notesEnc, decryptError: false });
+        }
+
+        const res = await api('changeVaultPassword', {
+          vaultSalt: newSalt, vaultCheck: newCheck, vaultHint: $('mv-sec-hint').value.trim(), entries: reEncrypted
+        });
+
+        state.vaultSalt = newSalt;
+        state.vaultCheck = newCheck;
+        state.vaultKey = newKey;
+        state.vaultHint = res.vaultHint || '';
+        state.rawVaultEntries = newRaw.map(x => ({ ...x, lastUpdated: res.updatedAt || x.lastUpdated }));
+        state.decryptedVault = newDec.map(x => ({ ...x, lastUpdated: res.updatedAt || x.lastUpdated }));
+        closeModal();
+        renderVaultList();
+        toast(`Vault password changed (${res.updatedCount} entries re-encrypted).`);
+      } catch (err) {
+        showMsg($('vsec-err'), err.message);
+        $('m-save-vpwd').disabled = false;
+        $('m-save-vpwd').textContent = 'Re-Encrypt & Change';
+      }
+    };
+  }
+
+  async function openTeamModal() {
+    openModal(`<h2>Team Users</h2><div class="empty">Loading users...</div>`);
+    try { renderTeamModal((await api('listUsers')).users || []); }
+    catch (err) { closeModal(); toast(err.message, true); }
+  }
+
+  function renderTeamModal(users) {
+    openModal(`
+      <h2>Team Users</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin:-0.5rem 0 0.9rem;">Each user has their own isolated, encrypted Password Vault.</p>
+      <div style="margin-bottom:1rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        ${users.map(u => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.75rem;border-bottom:1px solid var(--border);font-size:0.86rem;">
+            <div>
+              <strong>${esc(u.displayName)}</strong> <span class="mono" style="color:var(--muted);font-size:0.78rem;">@${esc(u.username)}</span>
+              <div><span class="badge ${u.role === 'admin' ? 'badge-bill' : 'badge-empty'}">${esc(u.role)}</span> ${u.active ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-unpaid">Disabled</span>'}</div>
+            </div>
+            <button class="icon-btn" data-edit-u="${esc(u.username)}" title="Edit User">${ICO.edit}</button>
+          </div>
+        `).join('')}
+      </div>
+      <form id="m-form-user">
+        <strong style="font-size:0.86rem;color:var(--primary);display:block;margin-bottom:0.6rem;">Add or Update User</strong>
+        <div class="form-grid">
+          <div class="field"><label>Username</label><input type="text" id="mu-uname" required placeholder="e.g. rahul"></div>
+          <div class="field"><label>Display Name</label><input type="text" id="mu-name" required placeholder="e.g. Rahul"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Role</label><select id="mu-role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div>
+          <div class="field"><label>Status</label><select id="mu-active"><option value="true">Active</option><option value="false">Disabled</option></select></div>
+        </div>
+        <div class="field"><label>Password (min 6 chars; blank to keep existing)</label><div class="pwd-wrap"><input type="password" id="mu-pass" placeholder="Required for new user"><button type="button" class="pwd-eye-btn" data-toggle-input="mu-pass">${ICO.eye}</button></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="m-cancel">Close</button>
+          <button type="submit" class="btn btn-primary" id="m-save">Save User</button>
+        </div>
+      </form>
+    `);
+    $('m-cancel').onclick = closeModal;
+    $('modal-box').querySelectorAll('button[data-edit-u]').forEach(btn => {
+      btn.onclick = () => {
+        const u = users.find(x => x.username === btn.dataset.editU);
+        if (!u) return;
+        $('mu-uname').value = u.username; $('mu-name').value = u.displayName;
+        $('mu-role').value = u.role; $('mu-active').value = String(u.active); $('mu-pass').value = '';
+      };
+    });
+    $('m-form-user').onsubmit = async (e) => {
+      e.preventDefault();
+      $('m-save').disabled = true;
+      try {
+        const res = await api('saveUser', {
+          username: $('mu-uname').value.trim(), displayName: $('mu-name').value.trim(),
+          role: $('mu-role').value, active: $('mu-active').value === 'true', password: $('mu-pass').value
+        });
+        toast('User saved.');
+        renderTeamModal(res.users || []);
+      } catch (err) { toast(err.message, true); $('m-save').disabled = false; }
+    };
+  }
+
+  // =========================================================================
+  // EVENT WIRING
+  // =========================================================================
+  $('btn-save-url').onclick = async () => {
+    const raw = $('setup-url').value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(raw)) {
+      showMsg($('setup-err'), 'URL must start with https://script.google.com/macros/s/ and end with /exec');
+      return;
+    }
+    $('btn-save-url').disabled = true;
+    showMsg($('setup-err'), '');
+    try {
+      await api('ping', {}, raw);
+      const changed = raw !== state.backendUrl;
+      state.backendUrl = raw;
+      localStorage.setItem(URL_KEY, raw);
+      toast('Backend connected!');
+      if (changed) doLocalLogout();
+      else showView(state.token ? 'app' : 'login');
+    } catch (err) { showMsg($('setup-err'), err.message); }
+    finally { $('btn-save-url').disabled = false; }
+  };
+
+  $('btn-cancel-url').onclick = () => showView(state.token ? 'app' : 'login');
+  $('btn-change-url-pub').onclick = () => showView('setup');
+
+  $('form-login').onsubmit = async (e) => {
+    e.preventDefault();
+    $('btn-login').disabled = true;
+    showMsg($('login-err'), '');
+    try {
+      const data = await api('login', { username: $('login-user').value.trim(), password: $('login-pass').value });
+      state.token = data.token; state.user = data.user;
+      sessionStorage.setItem(TOKEN_KEY, data.token); sessionStorage.setItem(USER_KEY, JSON.stringify(data.user));
+      $('login-pass').value = '';
+      showView('app');
+      await loadVault();
+    } catch (err) { showMsg($('login-err'), err.message); }
+    finally { $('btn-login').disabled = false; }
+  };
+
+  $('btn-settings').onclick = () => {
+    openModal(`
+      <h2>Backend Connection</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">This device is connected to your Vault Apps Script backend. Changing the URL signs you out.</p>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button class="btn btn-danger btn-sm" id="m-clear-url">Disconnect</button>
+        <div class="toolbar-group" style="width:auto;">
+          <button class="btn btn-secondary" id="m-cancel">Close</button>
+          <button class="btn btn-primary" id="m-change-url">Enter New URL</button>
+        </div>
+      </div>
+    `);
+    $('m-cancel').onclick = closeModal;
+    $('m-change-url').onclick = () => { closeModal(); showView('setup'); };
+    $('m-clear-url').onclick = () => {
+      if (!confirm('Remove saved Backend URL from this device?')) return;
+      localStorage.removeItem(URL_KEY); state.backendUrl = ''; closeModal(); doLocalLogout();
+    };
+  };
+
+  $('btn-team').onclick = openTeamModal;
+  $('btn-my-pass').onclick = openMyPasswordModal;
+  $('hdr-user').onclick = openMyPasswordModal;
+  $('btn-v-security').onclick = openVaultSecurityModal;
+  $('btn-toggle-hint').onclick = () => {
+    const box = $('vault-hint-box');
+    const showing = !box.classList.contains('hidden');
+    if (showing) {
+      box.classList.add('hidden');
+      $('btn-toggle-hint').textContent = 'Show Password Hint';
+    } else {
+      box.textContent = 'Hint: ' + state.vaultHint;
+      box.classList.remove('hidden');
+      $('btn-toggle-hint').textContent = 'Hide Password Hint';
+    }
+  };
+  $('btn-logout').onclick = async () => { try { await api('logout'); } catch {} doLocalLogout(); };
+  $('btn-refresh').onclick = async () => {
+    const btn = $('btn-refresh');
+    btn.disabled = true; btn.classList.add('spinning');
+    try { await loadVault(); toast('Vault synced.'); }
+    finally { btn.disabled = false; btn.classList.remove('spinning'); }
+  };
+
+  $('form-vault-init').onsubmit = async (e) => {
+    e.preventDefault();
+    const p1 = $('v-init-p1').value, p2 = $('v-init-p2').value, hint = $('v-init-hint').value.trim();
+    if (p1 !== p2) { showMsg($('vault-init-err'), 'Passwords do not match.'); return; }
+    $('btn-v-init').disabled = true;
+    showMsg($('vault-init-err'), '');
+    try {
+      const salt = makeSalt(), key = await deriveKey(p1, salt), check = await encField(VAULT_SENTINEL, key);
+      await api('initVault', { vaultSalt: salt, vaultCheck: check, vaultHint: hint });
+      state.vaultSalt = salt; state.vaultCheck = check; state.vaultKey = key; state.vaultHint = hint;
+      $('v-init-p1').value = ''; $('v-init-p2').value = ''; $('v-init-hint').value = '';
+      toast('Private vault ready!');
+      await decryptAllVaultEntries();
+    } catch (err) { showMsg($('vault-init-err'), err.message); }
+    finally { $('btn-v-init').disabled = false; }
+  };
+
+  $('form-vault-unlock').onsubmit = async (e) => {
+    e.preventDefault();
+    $('btn-v-unlock').disabled = true;
+    showMsg($('vault-lock-err'), '');
+    try {
+      const key = await deriveKey($('v-unlock-pass').value, state.vaultSalt);
+      if (await decField(state.vaultCheck, key) !== VAULT_SENTINEL) throw new Error('Wrong Master Password.');
+      state.vaultKey = key; $('v-unlock-pass').value = '';
+      await decryptAllVaultEntries();
+    } catch (err) { showMsg($('vault-lock-err'), err.name === 'OperationError' ? 'Wrong Master Password.' : err.message); }
+    finally { $('btn-v-unlock').disabled = false; }
+  };
+
+  $('btn-v-lock').onclick = () => { state.vaultKey = null; state.decryptedVault = []; state.revealedPwdIds.clear(); renderVaultState(); };
+  $('btn-add-pwd').onclick = () => openPasswordModal();
+  $('v-search').oninput = renderVaultList;
+  $('v-filter-cat').onchange = renderVaultList;
+  $('vault-list').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const { act, id, val } = btn.dataset;
+    if (act === 'copy-val') copyText(val);
+    else if (act === 'toggle-pwd') {
+      if (state.revealedPwdIds.has(id)) state.revealedPwdIds.delete(id);
+      else state.revealedPwdIds.add(id);
+      renderVaultList();
+    } else if (act === 'edit-pwd') {
+      const entry = state.decryptedVault.find(x => x.entryId === id);
+      if (entry) openPasswordModal(entry);
+    } else if (act === 'del-pwd') {
+      if (!confirm('Delete this password entry?')) return;
+      btn.disabled = true;
+      try {
+        await api('deletePassword', { entryId: id });
+        state.rawVaultEntries = state.rawVaultEntries.filter(x => x.entryId !== id);
+        state.decryptedVault = state.decryptedVault.filter(x => x.entryId !== id);
+        renderVaultList();
+        toast('Password deleted.');
+      } catch (err) { toast(err.message, true); btn.disabled = false; }
+    }
+  });
+
+  // =========================================================================
+  // BOOT
+  // =========================================================================
+  if (!state.backendUrl) {
+    showView('setup');
+  } else if (!state.token || !state.user) {
+    showView('login');
+  } else {
+    showView('app');
+    loadVault();
+  }
+})();
+</script>
+</body>
+</html>
