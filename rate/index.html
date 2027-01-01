@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simple Product Pricing &amp; RTO Calculator</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --amber-bg: #fffbeb;
+    --amber-text: #92400e;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 16px 48px;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .top-bar h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .top-bar p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill:hover { border-color: #9ca3af; }
+  .pill.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 840px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .card h2 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+
+  .field-top label {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .field-top small {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  .prefix, .suffix {
+    padding: 9px 11px;
+    background: #f9fafb;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    border-right: 1px solid var(--border);
+  }
+
+  .suffix {
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .input-wrap input[type="number"],
+  .input-wrap input[type="text"] {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .qty-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .qty-btn {
+    padding: 9px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .qty-btn.active {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  details {
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  summary {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--blue);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 10px;
+  }
+
+  .toggle-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  /* HERO ANSWER CARD */
+  .hero {
+    background: var(--blue-bg);
+    border: 1.5px solid var(--blue-border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+
+  .hero-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+  }
+
+  .hero-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 14px;
+    margin: 6px 0 14px;
+  }
+
+  .hero-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+
+  .hero-tag {
+    background: #fff;
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .hero-subgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--blue-border);
+  }
+
+  @media (max-width: 520px) {
+    .hero-subgrid { grid-template-columns: 1fr; }
+  }
+
+  .mini-stat span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .mini-stat strong {
+    font-size: 1.08rem;
+    color: var(--text);
+  }
+
+  .mini-stat.green strong { color: var(--green); }
+
+  /* SIMPLE BREAKDOWN LIST */
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 0.88rem;
+  }
+
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row.total {
+    border-top: 1.5px solid var(--border);
+    border-bottom: none;
+    margin-top: 4px;
+    padding-top: 10px;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .breakdown-row span.note {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-left: 6px;
+  }
+
+  .proof-box {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 0.83rem;
+    color: #374151;
+  }
+
+  .warn-note {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    margin-top: 12px;
+    display: none;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th {
+    text-align: right;
+    padding: 9px 10px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: #f9fafb;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th:first-child, td:first-child { text-align: left; }
+
+  td {
+    text-align: right;
+    padding: 9px 10px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  tr.highlight-row {
+    background: var(--blue-bg);
+    font-weight: 600;
+  }
+
+  .actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>Simple Website Price &amp; Profit Calculator</h1>
+      <p>Enter your costs &amp; desired profit per item to get your exact website price.</p>
+    </div>
+    <div class="presets">
+      <button class="pill active" onclick="loadPreset('tshirt', this)">T-Shirt (₹250)</button>
+      <button class="pill" onclick="loadPreset('slot100', this)">₹100 Toy/Gift Slot</button>
+      <button class="pill" onclick="loadPreset('slot500', this)">₹500+ Gift Slot</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: SIMPLE INPUTS -->
+    <div class="card">
+      <h2>1. Your Numbers</h2>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Product Name / Slot</label>
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="prodName" value="T-Shirt (₹250 Slot)" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Buying Cost (per item)</label>
+          <small>Price you paid incl. GST</small>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">₹</span>
+          <input type="number" id="cogs" value="250" min="0" oninput="calc()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Shipping Cost (per order)</label>
+          <small>Courier charge</small>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">₹</span>
+          <input type="number" id="ship" value="80" min="0" oninput="calc()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Expected RTO Rate</label>
+          <small>Orders returned undelivered</small>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="rto" value="10" min="0" max="80" step="1" oninput="calc()" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Ad Spend (per order)</label>
+          <small>Meta / Meesho ads</small>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">₹</span>
+          <input type="number" id="ads" value="30" min="0" oninput="calc()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Profit You Want (per item)</label>
+          <small>Net pocket profit</small>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">₹</span>
+          <input type="number" id="profit" value="100" min="0" oninput="calc()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label>Items in 1 Order (Bundle / MOV)</label>
+          <small>Test 2-3 items to cut shipping cost</small>
+        </div>
+        <div class="qty-row">
+          <button class="qty-btn active" id="q1" onclick="setQty(1)">1 Item</button>
+          <button class="qty-btn" id="q2" onclick="setQty(2)">2 Items</button>
+          <button class="qty-btn" id="q3" onclick="setQty(3)">3 Items</button>
+          <button class="qty-btn" id="q4" onclick="setQty(4)">4 Items</button>
+        </div>
+      </div>
+
+      <details>
+        <summary>+ Optional Extras (Packaging, Meesho RTO, Gateway Fee, GST)</summary>
+
+        <div class="field">
+          <div class="field-top">
+            <label>Reverse Shipping on RTO?</label>
+          </div>
+          <div class="toggle-row">
+            <button class="toggle-btn active" id="revYes" onclick="setRev(true)">Own Website (Same ₹)</button>
+            <button class="toggle-btn" id="revNo" onclick="setRev(false)">Meesho (₹0 Return)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label>Packaging &amp; Tape (per item)</label>
+          </div>
+          <div class="input-wrap">
+            <span class="prefix">₹</span>
+            <input type="number" id="pack" value="0" min="0" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label>Payment Gateway Fee</label>
+            <small>Usually 2% on online pay</small>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="pg" value="0" min="0" max="15" step="0.5" oninput="calc()" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label>Extra Net GST Buffer</label>
+            <small>e.g. 0% if unregistered, or 3–5%</small>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="gst" value="0" min="0" max="28" step="1" oninput="calc()" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+      </details>
+
+      <div style="margin-top:16px;">
+        <button class="btn btn-primary" style="width:100%;" onclick="saveSlot()">+ Save This Product to Comparison List</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: CLEAR ANSWER & SIMPLE BREAKDOWN -->
+    <div>
+      <div class="hero">
+        <div class="hero-label">Recommended Website Price (Per Item)</div>
+        <div class="hero-main">
+          <div class="hero-price" id="heroPrice">₹481</div>
+          <div class="hero-tag" id="heroTag">Suggested Tag: ₹499</div>
+        </div>
+        <div class="hero-subgrid">
+          <div class="mini-stat">
+            <span id="cartLabel">Minimum Cart Value (1 item)</span>
+            <strong id="heroCart">₹481</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Break-Even Price (₹0 profit)</span>
+            <strong id="heroBreakeven">₹381</strong>
+          </div>
+          <div class="mini-stat green">
+            <span>Your Net Profit / Order</span>
+            <strong id="heroProfit">₹100</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Where Your Money Goes (Per Delivered Order)</h2>
+        <div id="breakdownList"></div>
+        <div class="proof-box" id="proofBox"></div>
+        <div class="warn-note" id="adWarn"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. How Bundling Lowers Your Website Price (Minimum Cart Value)</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+          If a buyer puts 2 or 3 items in the cart, you pay shipping &amp; ad cost only once—so you can price each item lower and still make your full profit per item.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Cart Size</th>
+              <th>Site Price / Item</th>
+              <th>Min Cart Value</th>
+              <th>Total Profit / Order</th>
+            </tr>
+          </thead>
+          <tbody id="bundleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED SLOTS COMPARISON -->
+  <div class="card">
+    <div class="actions-row">
+      <h2 style="margin:0;">4. My Product Slots Comparison</h2>
+      <button class="btn" onclick="exportCSV()">Download CSV</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Product / Slot</th>
+            <th>Buy Cost</th>
+            <th>Qty</th>
+            <th>Ads / Order</th>
+            <th>RTO</th>
+            <th>Site Price / Item</th>
+            <th>Min Cart Value</th>
+            <th>Profit / Order</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="savedBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let qty = 1;
+  let chargeReverseRto = true;
+
+  const presets = {
+    tshirt:  { name: 'T-Shirt (₹250 Slot)', cogs: 250, pack: 0,  ship: 80,  rto: 10, ads: 30,  profit: 100, qty: 1 },
+    slot100: { name: '₹100 Toy / Gift Slot', cogs: 100, pack: 20, ship: 80,  rto: 10, ads: 100, profit: 60,  qty: 2 },
+    slot500: { name: '₹500+ Gift Slot',      cogs: 500, pack: 30, ship: 100, rto: 10, ads: 150, profit: 200, qty: 1 }
+  };
+
+  let saved = [
+    { name: 'T-Shirt (₹250, ₹30 Ads)',  cogs: 250, pack: 0,  ship: 80,  rto: 10, ads: 30,  profit: 100, qty: 1, rev: true, pg: 0, gst: 0 },
+    { name: 'T-Shirt (₹250, ₹100 Ads)', cogs: 250, pack: 0,  ship: 80,  rto: 10, ads: 100, profit: 100, qty: 1, rev: true, pg: 0, gst: 0 },
+    { name: '₹100 Gift Slot (Pack of 3)', cogs: 100, pack: 20, ship: 80, rto: 10, ads: 100, profit: 50, qty: 3, rev: true, pg: 0, gst: 0 },
+    { name: '₹500+ Gift Slot (1 Item)', cogs: 500, pack: 30, ship: 100, rto: 10, ads: 150, profit: 200, qty: 1, rev: true, pg: 0, gst: 0 }
+  ];
+
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function suggestTag(price) {
+    // Round up cleanly to nearest *49 or *99 retail price point
+    const p = Math.ceil(price);
+    const rem50 = Math.ceil(p / 50) * 50 - 1;
+    return rem50 >= p ? rem50 : rem50 + 50;
+  }
+
+  function setQty(n) {
+    qty = n;
+    [1,2,3,4].forEach(i => document.getElementById('q'+i).classList.toggle('active', i === n));
+    calc();
+  }
+
+  function setRev(val) {
+    chargeReverseRto = val;
+    document.getElementById('revYes').classList.toggle('active', val);
+    document.getElementById('revNo').classList.toggle('active', !val);
+    calc();
+  }
+
+  function loadPreset(key, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const p = presets[key];
+    document.getElementById('prodName').value = p.name;
+    document.getElementById('cogs').value = p.cogs;
+    document.getElementById('pack').value = p.pack;
+    document.getElementById('ship').value = p.ship;
+    document.getElementById('rto').value = p.rto;
+    document.getElementById('ads').value = p.ads;
+    document.getElementById('profit').value = p.profit;
+    document.getElementById('pg').value = 0;
+    document.getElementById('gst').value = 0;
+    setRev(true);
+    setQty(p.qty);
+  }
+
+  function compute(d) {
+    const rto = Math.min(0.9, Math.max(0, d.rto / 100));
+    const deliv = 1 - rto;
+    const revShip = d.rev ? d.ship : 0;
+    const pg = Math.max(0, d.pg / 100);
+    const gst = Math.max(0, d.gst / 100);
+
+    const cogsTotal = d.cogs * d.qty;
+    const packTotal = (d.pack * d.qty) / deliv;
+    const shipFwdDeliv = d.ship / deliv;
+    const shipRevDeliv = (revShip * rto) / deliv;
+    const shipAllDeliv = shipFwdDeliv + shipRevDeliv;
+    const adsDeliv = d.ads / deliv;
+    const profitOrder = d.profit * d.qty;
+
+    const baseCost = cogsTotal + packTotal + shipAllDeliv + adsDeliv;
+    const preTaxCart = (baseCost + profitOrder) / Math.max(0.1, 1 - pg);
+    const pgFee = preTaxCart * pg;
+    const finalCart = preTaxCart * (1 + gst);
+    const gstFee = finalCart - preTaxCart;
+
+    const breakevenCart = (baseCost / Math.max(0.1, 1 - pg)) * (1 + gst);
+
+    return {
+      cogsTotal, packTotal, shipFwdDeliv, shipRevDeliv, shipAllDeliv,
+      adsDeliv, pgFee, gstFee, profitOrder,
+      totalCost: baseCost + pgFee + gstFee,
+      breakevenCart,
+      breakevenUnit: breakevenCart / d.qty,
+      finalCart,
+      unitPrice: finalCart / d.qty
+    };
+  }
+
+  function getInputs() {
+    return {
+      name: document.getElementById('prodName').value || 'Product',
+      cogs: parseFloat(document.getElementById('cogs').value) || 0,
+      pack: parseFloat(document.getElementById('pack').value) || 0,
+      ship: parseFloat(document.getElementById('ship').value) || 0,
+      rto: parseFloat(document.getElementById('rto').value) || 0,
+      ads: parseFloat(document.getElementById('ads').value) || 0,
+      profit: parseFloat(document.getElementById('profit').value) || 0,
+      qty: qty,
+      rev: chargeReverseRto,
+      pg: parseFloat(document.getElementById('pg').value) || 0,
+      gst: parseFloat(document.getElementById('gst').value) || 0
+    };
+  }
+
+  function calc() {
+    const d = getInputs();
+    const r = compute(d);
+
+    document.getElementById('heroPrice').textContent = fmt(r.unitPrice);
+    document.getElementById('heroTag').textContent = 'Suggested Tag: ' + fmt(suggestTag(r.unitPrice));
+    document.getElementById('cartLabel').textContent = `Minimum Cart Value (${d.qty} item${d.qty>1?'s':''})`;
+    document.getElementById('heroCart').textContent = fmt(r.finalCart);
+    document.getElementById('heroBreakeven').textContent = fmt(r.breakevenUnit) + ' / item';
+    document.getElementById('heroProfit').textContent = fmt(r.profitOrder);
+
+    // Breakdown list
+    let rows = [
+      { label: `Product Cost (${d.qty} × ${fmt(d.cogs)})`, note: 'RTO returns to stock', val: r.cogsTotal },
+      { label: `Shipping + RTO Loss`, note: `Fwd ${fmt(r.shipFwdDeliv)} + Return ${fmt(r.shipRevDeliv)}`, val: r.shipAllDeliv },
+      { label: `Effective Ad Cost`, note: `₹${d.ads} spread over ${100 - d.rto}% delivered`, val: r.adsDeliv }
+    ];
+    if (r.packTotal > 0) rows.push({ label: 'Packaging (incl. RTO loss)', note: '', val: r.packTotal });
+    if (r.pgFee > 0) rows.push({ label: `Payment Gateway (${d.pg}%)`, note: '', val: r.pgFee });
+    if (r.gstFee > 0) rows.push({ label: `Extra GST Buffer (${d.gst}%)`, note: '', val: r.gstFee });
+    rows.push({ label: `Your Target Profit (${d.qty} × ${fmt(d.profit)})`, note: 'Net pocket profit', val: r.profitOrder, green: true });
+
+    let html = rows.map(row => `
+      <div class="breakdown-row">
+        <div>${row.label} ${row.note ? `<span class="note">(${row.note})</span>` : ''}</div>
+        <div style="${row.green ? 'color:var(--green);font-weight:700;' : 'font-weight:600;'}">${fmt(row.val)}</div>
+      </div>
+    `).join('');
+    html += `
+      <div class="breakdown-row total">
+        <div>Total Cart Price (${d.qty} item${d.qty>1?'s':''})</div>
+        <div>${fmt(r.finalCart)}</div>
+      </div>
+    `;
+    document.getElementById('breakdownList').innerHTML = html;
+
+    // Simple 10-order or 100-order proof
+    const batch = (d.rto % 10 === 0) ? 10 : 100;
+    const rtoCount = Math.round(batch * (d.rto / 100));
+    const delivCount = batch - rtoCount;
+    const revShip = d.rev ? d.ship : 0;
+    const spentCogs = delivCount * d.cogs * d.qty;
+    const spentPack = batch * d.pack * d.qty;
+    const spentShip = (batch * d.ship) + (rtoCount * revShip);
+    const spentAds = batch * d.ads;
+    const totalSpent = spentCogs + spentPack + spentShip + spentAds;
+    const totalProfitWanted = delivCount * d.profit * d.qty;
+
+    document.getElementById('proofBox').innerHTML = `
+      <strong>Simple ${batch}-Order Check:</strong> Out of <strong>${batch}</strong> orders, <strong>${delivCount}</strong> deliver and <strong>${rtoCount}</strong> return as RTO.
+      You spend <strong>${fmt(spentCogs)}</strong> on goods${spentPack > 0 ? ` + <strong>${fmt(spentPack)}</strong> packaging` : ''} + <strong>${fmt(spentShip)}</strong> shipping/RTO + <strong>${fmt(spentAds)}</strong> ads = <strong>${fmt(totalSpent)}</strong>.
+      Add <strong>${fmt(totalProfitWanted)}</strong> profit → collect <strong>${fmt(totalSpent + totalProfitWanted)}</strong> across <strong>${delivCount}</strong> delivered orders${(d.pg > 0 || d.gst > 0) ? ' (plus gateway/GST buffer)' : ''}.
+    `;
+
+    // Realistic Ad Spend Warning
+    const warn = document.getElementById('adWarn');
+    if (d.ads > 0 && d.ads < 60 && d.rev) {
+      const r100 = compute({ ...d, ads: 100 });
+      warn.style.display = 'block';
+      warn.innerHTML = `<strong>Reality Check on ₹${d.ads} Ads:</strong> Getting orders at ₹${d.ads} on Meta Ads for a new website is rare (typically ₹100–₹150/order). If your ad cost hits <strong>₹100/order</strong>, your website price needs to be <strong>${fmt(r100.unitPrice)}/item</strong> to protect your ₹${d.profit} profit.`;
+    } else {
+      warn.style.display = 'none';
+    }
+
+    // Bundle Table
+    const bBody = document.getElementById('bundleBody');
+    bBody.innerHTML = [1, 2, 3, 4].map(q => {
+      const bm = compute({ ...d, qty: q });
+      return `
+        <tr class="${q === d.qty ? 'highlight-row' : ''}">
+          <td>${q} Item${q>1?'s':''} ${q === d.qty ? '(Selected)' : ''}</td>
+          <td><strong>${fmt(bm.unitPrice)}</strong></td>
+          <td>${fmt(bm.finalCart)}</td>
+          <td style="color:var(--green); font-weight:700;">${fmt(bm.profitOrder)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    renderSaved();
+  }
+
+  function saveSlot() {
+    saved.push(getInputs());
+    renderSaved();
+  }
+
+  function removeSlot(idx) {
+    saved.splice(idx, 1);
+    renderSaved();
+  }
+
+  function renderSaved() {
+    const body = document.getElementById('savedBody');
+    body.innerHTML = saved.map((s, idx) => {
+      const m = compute(s);
+      return `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${fmt(s.cogs)}</td>
+          <td>${s.qty}</td>
+          <td>${fmt(s.ads)}</td>
+          <td>${s.rto}%</td>
+          <td><strong>${fmt(m.unitPrice)}</strong></td>
+          <td>${fmt(m.finalCart)}</td>
+          <td style="color:var(--green); font-weight:700;">${fmt(m.profitOrder)}</td>
+          <td><button class="btn btn-sm" onclick="removeSlot(${idx})">Remove</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function exportCSV() {
+    const header = ['Product/Slot','Buy_Cost','Qty','Ads_Per_Order','RTO_Pct','Site_Price_Per_Item','Min_Cart_Value','Profit_Per_Order'];
+    const lines = [header.join(',')];
+    saved.forEach(s => {
+      const m = compute(s);
+      lines.push([`"${s.name}"`, s.cogs, s.qty, s.ads, s.rto, Math.round(m.unitPrice), Math.round(m.finalCart), Math.round(m.profitOrder)].join(','));
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-website-pricing-list.csv';
+    a.click();
+  }
+
+  calc();
+</script>
+</body>
+</html>
